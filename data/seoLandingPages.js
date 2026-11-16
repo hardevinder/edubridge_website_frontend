@@ -25,6 +25,85 @@ const commonFaq = [
 ];
 
 export const seoLandingPages = {
+  "school-substitution-management-software": {
+  "path": "/school-substitution-management-software",
+  "eyebrow": "Smart Substitution Management",
+  "title": "School Substitution Management Software | EduBridge ERP",
+  "h1": "Smart Teacher Substitution Management for Schools",
+  "description": "Manage teacher absences with EduBridge: Smart Pick recommendations, subject and timetable matching, teacher notifications and daily substitution reports.",
+  "intro": "When a teacher is absent, coordinators need to arrange classroom cover with confidence. EduBridge Smart Substitution Management brings subject matching, timetable availability, teaching load and recent substitution history together, helping staff review recommended teachers before confirming a replacement.",
+  "audience": "Academic coordinators arranging daily cover, principals checking teacher availability and teachers receiving substitution duties.",
+  "coverageHeading": "From teacher absence to confirmed classroom cover",
+  "substitutionVideo": true,
+  "highlights": [
+    "Subject matching to help find a suitable replacement teacher",
+    "Timetable availability checks for the affected period",
+    "Current teaching load and recent substitution history considered together",
+    "Smart Pick recommendations with reasons for the selection",
+    "Visibility into why other teachers were excluded",
+    "Coordinator confirmation before assigning a substitute",
+    "Mobile notifications with class and period details",
+    "AI-assisted teacher availability checks for principals and daily substitution reports"
+  ],
+  "keywords": [
+    "school substitution management software",
+    "teacher substitution management",
+    "substitute teacher scheduling",
+    "school period arrangement software",
+    "teacher absence management",
+    "Smart Pick teacher substitution"
+  ],
+  "detailHeading": "How smart substitution management works",
+  "detailSections": [
+    {
+      "title": "1. Start with the absent teacher and period",
+      "text": "Identify the teacher absence and the affected date and periods. Use the existing timetable to review the class, subject and available staff for each replacement.",
+      "href": "/school-timetable-software",
+      "label": "Explore school timetable planning"
+    },
+    {
+      "title": "2. Review the Smart Pick recommendation",
+      "text": "Compare subject fit, timetable availability, current teaching load and recent substitution history. Smart Pick explains recommended choices and lets coordinators see why other teachers were excluded. The coordinator reviews the options and confirms the assignment.",
+      "href": "/modules/teacher-substitution",
+      "label": "Explore the substitution module"
+    },
+    {
+      "title": "3. Notify the selected teacher",
+      "text": "After confirmation, the selected teacher receives a mobile notification with class and period details. Teachers can review their substitution duties alongside their schedule.",
+      "href": "/modules/teacher-app",
+      "label": "Explore the teacher mobile app"
+    },
+    {
+      "title": "4. Review availability and daily coverage",
+      "text": "Principals can use AI to check teacher availability. Coordinators can generate daily substitution reports to review classroom cover and communicate arrangements.",
+      "href": "/roles/principal",
+      "label": "Explore principal workflows"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is school substitution management software?",
+      "a": "It helps schools arrange replacement teachers when scheduled teachers are unavailable. EduBridge connects the absence, affected periods, substitute selection, notification and daily reporting workflow."
+    },
+    {
+      "q": "How does EduBridge Smart Pick recommend substitute teachers?",
+      "a": "Smart Pick considers subject matching, timetable availability, current teaching load and recent substitution history. Coordinators can review the recommendation reasons and why other teachers were excluded."
+    },
+    {
+      "q": "Are substitutes assigned without coordinator review?",
+      "a": "The coordinator reviews the available options and confirms the substitute assignment. Smart Pick supports that decision with recommendations and explanations."
+    },
+    {
+      "q": "How does a teacher know about a substitution assignment?",
+      "a": "Once the assignment is confirmed, the selected teacher receives a mobile notification with the class and period details."
+    },
+    {
+      "q": "Can principals check availability and coordinators generate reports?",
+      "a": "Yes. Principals can use AI to check teacher availability, while coordinators can generate daily substitution reports."
+    }
+  ],
+  "videos": []
+},
   'school-management-software': {
     detailHeading: "What to evaluate before choosing school management software",
     detailSections: [
@@ -857,6 +936,7 @@ export const seoLandingPages = {
     ],
   },
   'school-timetable-software': {
+    substitutionVideo: true,
     path: '/school-timetable-software',
     eyebrow: 'School Timetable Software',
     title: 'School Timetable Software for Teachers, Classes & Periods | EduBridge ERP',

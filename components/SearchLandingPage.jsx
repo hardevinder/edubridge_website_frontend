@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import TransportVideo from './TransportVideo';
+import SubstitutionVideo from './SubstitutionVideo';
 import { ArrowRight, BrainCircuit, CheckCircle2, GraduationCap, Layers3, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -145,6 +146,8 @@ export default function SearchLandingPage({ data }) {
           </div>
         </section>
 
+        {data.substitutionVideo && <SubstitutionVideo />}
+
         <section className="border-b border-slate-100 py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -168,7 +171,7 @@ export default function SearchLandingPage({ data }) {
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <div className="max-w-3xl">
               <span className="brand-kicker">What EduBridge covers</span>
-              <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">{data.transportSections ? "GPS tracking, bus arrival alerts, fuel expense records and transport fees in one system." : "A connected education platform, not another isolated tool."}</h2>
+              <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">{data.coverageHeading || (data.transportSections ? "GPS tracking, bus arrival alerts, fuel expense records and transport fees in one system." : "A connected education platform, not another isolated tool.")}</h2>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               {data.highlights.map((item, index) => (

@@ -68,6 +68,17 @@ export const categoryExperience = {
 };
 
 export const deepDive = {
+  'teacher-substitution': {
+    title: 'Make informed decisions about classroom cover',
+    intro: 'Smart Substitution Management helps coordinators review suitable replacements and keep teachers informed when a colleague is unavailable.',
+    groups: [
+      { title: 'Smart teacher matching', items: ['Review subject matching and timetable availability', 'Consider current teaching load and recent substitution history'] },
+      { title: 'Explainable Smart Pick', items: ['See recommended teachers and the reasons for selection', 'Review why other teachers were excluded before confirming an assignment'] },
+      { title: 'Teacher communication', items: ['Send the selected teacher a mobile notification after confirmation', 'Include the assigned class and period details'] },
+      { title: 'Leadership and daily reporting', items: ['Principals can use AI to check teacher availability', 'Coordinators can generate daily substitution reports'] },
+    ],
+    reports: ['Daily substitution reports', 'Printable substitution lists', 'Original and substitute teacher tracking'],
+  },
   'department-hod': {
     title: 'A real operating system for every department',
     intro: 'The HOD workspace combines academic monitoring with department administration, activities, people, inventory and reporting — so departmental ownership is visible to both the HOD and leadership.',
