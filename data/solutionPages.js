@@ -40,17 +40,17 @@ export const solutions = {
     seo:'Library management software for schools and colleges with catalogue, circulation, borrower history and student/teacher access.'
   },
   'admission-crm': {
-    title: 'School Admission CRM & Enquiry Follow-up Software', kicker:'Enquiry to Admission · One Connected Workflow',
-    description: 'Track every school admission enquiry and follow-up, schedule the next contact, prepare AI-assisted entrance tests, run online attempts, review objective results and convert admitted applicants directly into ERP student records.',
+    title: 'Admissions CRM for Colleges & Universities', kicker:'Enquiry to Admission · One Connected Workflow',
+    description: 'Connect enquiries, QR registrations, counsellor follow-ups, field outreach, marketing budgets and leadership reporting in one admissions workspace. Explore AI-assisted insights and connected ERP admission workflows.',
     image:'/images/screenshots/admission-crm.png', imageAlt:'EduBridge school admission CRM and enquiry management dashboard',
     modules:['admission-crm','entrance-assessment','student-information-system','visitor-management','gate-pass'],
     bullets: [
-      'Enquiry and complete staff follow-up history',
-      'Next follow-up dates, notes and admission statuses',
-      'AI entrance tests, online attempts and automatic objective results',
+      'Lead ownership, QR registration and complete follow-up history',
+      'Counsellor workspaces, field outreach and marketing budgets',
+      'AI Admission Advisor, targets and management reporting',
       'Convert to Admission creates ERP student record',
     ],
-    seo: 'School admission CRM software for enquiries, follow-up records, AI entrance tests, online assessments, automatic objective results and enquiry-to-student conversion.',},
+    seo: 'Admissions CRM for colleges and universities: QR enquiries, counsellor follow-ups, outreach, marketing budgets and AI insights. Download the EduBridge brochure.',},
   'mobile-app': {
     title:'Institution-Branded iOS & Android Apps', kicker:'Your Institution in Every Pocket',
     description:'Extend EduBridge through role-based mobile experiences carrying your institution name, logo and visual identity for students, parents, teachers and operational teams.',

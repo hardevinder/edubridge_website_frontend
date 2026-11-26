@@ -281,6 +281,13 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="border-y border-orange-100 bg-orange-50/60 py-16">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.3fr_1fr]">
+            <div><span className="brand-kicker">Updated Admissions CRM</span><h2 className="mt-4 text-3xl font-black text-slate-950 md:text-4xl">Connect your entire admissions journey.</h2><p className="mt-5 leading-7 text-slate-600">Bring college and university enquiries, QR registration, counsellor follow-ups, field outreach, marketing budgets and AI-assisted admission insights into one workspace.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/admission-crm" className="btn-primary">Explore Admissions CRM <ArrowRight size={18}/></Link><a href="/brochures/edubridge-admissions-crm-brochure.pdf" download className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-800">Download CRM brochure (PDF)</a></div></div>
+            <Link href="/admission-crm"><Image src="/images/admissions-crm-brochure-cover.png" alt="EduBridge Admissions CRM brochure for colleges and universities; illustrative dashboard with sample data" width={1000} height={667} className="w-full rounded-2xl shadow-lg" sizes="(max-width: 1023px) 100vw, 40vw" /></Link>
+          </div>
+        </section>
+
         <section className="bg-slate-950 py-16 text-white md:py-24">
           <div className="mx-auto grid max-w-7xl gap-6 px-5 md:px-8 lg:grid-cols-2">
             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[.055] p-7 md:p-10">

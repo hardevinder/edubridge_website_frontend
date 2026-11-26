@@ -1,3 +1,4 @@
+import AdmissionsCRMFeatures from '../../components/AdmissionsCRMFeatures';
 import Link from 'next/link';
 import TransportVideo from '../../components/TransportVideo';
 import SubstitutionVideo from '../../components/SubstitutionVideo';
@@ -19,7 +20,7 @@ export default function ModuleDetail({ module, related }) {
   const deep = deepDive[module.slug];
   const schema = {
     '@context':'https://schema.org','@type':'SoftwareApplication',name:`EduBridge ${module.title}`,
-    applicationCategory:'EducationalApplication',operatingSystem:'Web, iOS, Android',
+    applicationCategory:'EducationalApplication',operatingSystem:module.slug === 'admission-crm' ? 'Web' : 'Web, iOS, Android',
     description:module.summary,url:`https://www.edubridgeerp.in/modules/${module.slug}`,
     brand:{'@type':'Brand',name:'EduBridge ERP'}
   };
@@ -48,6 +49,7 @@ export default function ModuleDetail({ module, related }) {
         [ShieldCheck,'Governed access','Institution-scoped data & controls'],
       ].map(([Icon,label,value])=><div key={label} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-600 shadow-sm"><Icon size={19}/></span><div><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{label}</p><p className="mt-1 text-sm font-bold text-slate-900">{value}</p></div></div>)}</div></section>
 
+      {module.slug === 'admission-crm' && <AdmissionsCRMFeatures path="/modules/admission-crm" />}
       {module.slug === 'transport-management' && <TransportVideo />}
       {['teacher-substitution', 'timetable'].includes(module.slug) && <SubstitutionVideo />}
 
