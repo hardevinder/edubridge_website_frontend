@@ -79,6 +79,10 @@ export const crmFeatures = [
 ];
 export const crmFAQs = [
   [
+    "Where can I watch the EduBridge Admissions CRM demo?",
+    "Watch the product demo on this page or on YouTube. Timestamped chapters cover the Director Command Centre, AI Admission Advisor, daily briefings, counsellor assignment, admission targets, field operations, marketing analytics, cloud telephony and QR registration."
+  ],
+  [
     "What does EduBridge Admissions CRM include?",
     "It connects lead and enquiry management, QR registration, counsellor follow-ups, field outreach, marketing budgets, source performance, AI-assisted insights and admission reporting for colleges and universities."
   ],

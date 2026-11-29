@@ -1,3 +1,4 @@
+import AdmissionsCRMDemo from './AdmissionsCRMDemo';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { crmBrochure, crmFeatures, crmFAQs } from '../data/admissionsCRM';
@@ -7,6 +8,7 @@ export default function AdmissionsCRMFeatures({ path = '/admission-crm' }) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...(path === '/admission-crm' ? [{ '@type': 'SoftwareApplication', name: 'EduBridge Admissions CRM', applicationCategory: 'EducationalApplication', operatingSystem: 'Web', url: `${base}${path}`, description: 'AI-powered admissions CRM for colleges and universities with student enquiry management, counsellor follow-ups, QR registration, field outreach and marketing analytics.', featureList: crmFeatures.map(([title]) => title) }] : []),
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
         { '@type': 'ListItem', position: 2, name: 'Admissions CRM', item: `${base}${path}` },
@@ -17,6 +19,7 @@ export default function AdmissionsCRMFeatures({ path = '/admission-crm' }) {
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <AdmissionsCRMDemo showPlayer={path !== '/admission-crm'} />
     <section id="crm-capabilities" className="bg-slate-50 py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-slate-600"><Link href="/" className="underline underline-offset-4">Home</Link><span aria-hidden="true"> / </span><span>Admissions CRM</span></nav>
