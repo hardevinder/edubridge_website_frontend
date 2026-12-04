@@ -1,28 +1,40 @@
 // components/RequestDemoForm.jsx
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
-import { submitDemoRequest } from "../services/api";
+import { submitDemoRequest, getEnquiryChallenge } from "../services/api";
 
 export default function RequestDemoForm({ onSuccess }) {
-  const [captcha, setCaptcha] = useState({ a: 0, b: 0 });
+  const [captcha, setCaptcha] = useState(null);
+  const requestRef = useRef(null);
+  const busy = useRef(false);
+  const [captchaError, setCaptchaError] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     school_name: "",
+    institutionGroup: "",
+    state: "",
+    product: "",
     message: "",
     captchaAnswer: ""
   });
   const [loading, setLoading] = useState(false);
 
-  const generateCaptcha = () => {
-    const a = Math.floor(Math.random() * 10);
-    const b = Math.floor(Math.random() * 10);
-    setCaptcha({ a, b });
+  const generateCaptcha = async () => {
+    setCaptcha(null);
+    setCaptchaError(false);
     setFormData(fd => ({ ...fd, captchaAnswer: "" }));
+    try { setCaptcha(await getEnquiryChallenge()); }
+    catch { setCaptchaError(true); }
   };
 
   useEffect(() => {
+    const path = window.location.pathname;
+    const product = /admission-crm/.test(path) ? "Admissions CRM" :
+      /college/.test(path) && !/school/.test(path) ? "College ERP" :
+      /school/.test(path) && !/college/.test(path) ? "School ERP" : "";
+    setFormData(fd => ({ ...fd, product }));
     generateCaptcha();
   }, []);
 
@@ -32,6 +44,7 @@ export default function RequestDemoForm({ onSuccess }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (busy.current || !captcha) return;
     const expected = captcha.a + captcha.b;
     if (parseInt(formData.captchaAnswer, 10) !== expected) {
       toast.error("Incorrect CAPTCHA, please try again.");
@@ -39,20 +52,34 @@ export default function RequestDemoForm({ onSuccess }) {
       return;
     }
 
+    busy.current = true;
     setLoading(true);
     try {
-      await submitDemoRequest({
-        ...formData,
-        captchaA: captcha.a,
-        captchaB: captcha.b,
-      });
-      toast.success("Your demo request has been sent!");
+      const params = new URLSearchParams(window.location.search);
+      const payload = {
+        contactName: formData.name.trim(), institutionName: formData.school_name.trim(),
+        institutionGroup: formData.institutionGroup, state: formData.state.trim(),
+        email: formData.email.trim(), phone: formData.phone.trim(),
+        product: formData.product, message: formData.message.trim(),
+        sourcePage: window.location.pathname.slice(0, 1024),
+        utmSource: (params.get("utm_source") || "").slice(0, 255),
+        utmCampaign: (params.get("utm_campaign") || "").slice(0, 255),
+      };
+      const key = JSON.stringify(payload);
+      if (requestRef.current?.key !== key) requestRef.current = { key, id: crypto.randomUUID() };
+      await submitDemoRequest({ ...payload, requestId: requestRef.current.id,
+        captchaToken: captcha.token, captchaAnswer: formData.captchaAnswer });
+      requestRef.current = null;
+      toast.success("Thank you! Our team has received your demo request.");
       onSuccess?.();          // close modal or notify parent
       setFormData({
         name: "",
         email: "",
         phone: "",
         school_name: "",
+    institutionGroup: "",
+    state: "",
+    product: "",
         message: "",
         captchaAnswer: ""
       });
@@ -61,6 +88,7 @@ export default function RequestDemoForm({ onSuccess }) {
       toast.error(err.response?.data?.message || "Failed to send request.");
       generateCaptcha();
     } finally {
+      busy.current = false;
       setLoading(false);
     }
   };
@@ -76,6 +104,7 @@ export default function RequestDemoForm({ onSuccess }) {
         <input
           type="text"
           name="name"
+          maxLength={255}
           value={formData.name}
           onChange={handleChange}
           required
@@ -89,6 +118,7 @@ export default function RequestDemoForm({ onSuccess }) {
         <input
           type="email"
           name="email"
+          maxLength={255}
           value={formData.email}
           onChange={handleChange}
           required
@@ -102,6 +132,7 @@ export default function RequestDemoForm({ onSuccess }) {
         <input
           type="tel"
           name="phone"
+          maxLength={30}
           value={formData.phone}
           onChange={handleChange}
           required
@@ -115,6 +146,7 @@ export default function RequestDemoForm({ onSuccess }) {
         <input
           type="text"
           name="school_name"
+          maxLength={255}
           value={formData.school_name}
           onChange={handleChange}
           required
@@ -122,11 +154,30 @@ export default function RequestDemoForm({ onSuccess }) {
         />
       </div>
 
+      <div className="flex flex-col">
+        <label htmlFor="demo-type" className="mb-1 font-medium">Institution Type</label>
+        <select id="demo-type" name="institutionGroup" value={formData.institutionGroup} onChange={handleChange} required className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
+          <option value="">Select institution type</option>
+          <option value="SCHOOL">School</option><option value="COLLEGE">College / University</option>
+        </select>
+      </div>
+      <div className="flex flex-col">
+        <label htmlFor="demo-state" className="mb-1 font-medium">State / Region</label>
+        <input id="demo-state" name="state" value={formData.state} onChange={handleChange} required maxLength={100} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" placeholder="e.g. Punjab" />
+      </div>
+      <div className="flex flex-col md:col-span-2">
+        <label htmlFor="demo-product" className="mb-1 font-medium">Product Interest</label>
+        <select id="demo-product" name="product" value={formData.product} onChange={handleChange} required className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
+          <option value="">Select product</option>
+          {["School ERP", "College ERP", "Admissions CRM", "Transport Management", "Examination Management", "LMS", "Other / Not sure"].map(product => <option key={product}>{product}</option>)}
+        </select>
+      </div>
       {/* Message (full width) */}
       <div className="flex flex-col md:col-span-2">
         <label className="mb-1 font-medium">Message (Optional)</label>
         <textarea
           name="message"
+          maxLength={4000}
           value={formData.message}
           onChange={handleChange}
           rows={4}
@@ -137,7 +188,7 @@ export default function RequestDemoForm({ onSuccess }) {
       {/* CAPTCHA */}
       <div className="flex flex-col md:col-span-2">
         <label className="mb-1 font-medium">
-          What is {captcha.a} + {captcha.b}?
+          {captcha ? `What is ${captcha.a} + ${captcha.b}?` : captchaError ? "Verification unavailable" : "Loading verification…"}
         </label>
         <input
           type="number"
@@ -146,15 +197,18 @@ export default function RequestDemoForm({ onSuccess }) {
           onChange={handleChange}
           required
           className="w-full sm:w-1/3 px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-100 focus:border-orange-300"
+          disabled={!captcha}
           placeholder="Answer"
         />
       </div>
 
+      {captchaError && <button type="button" onClick={generateCaptcha} className="text-orange-700">Retry verification</button>}
+      <p className="md:col-span-2 text-sm text-slate-600">We will use your details to respond to this enquiry and arrange a demo.</p>
       {/* Submit */}
       <div className="md:col-span-2 text-center">
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || !captcha}
           className={`w-full md:w-auto px-7 py-3 rounded-full bg-slate-950 text-white font-bold transition hover:bg-orange-600 ${
             loading ? "opacity-70 cursor-not-allowed" : ""
           }`}

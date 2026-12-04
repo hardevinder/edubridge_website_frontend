@@ -14,7 +14,7 @@ const api = axios.create({
 
 // 🟠 Submit Request a Demo
 export const submitDemoRequest = async (payload) => {
-  return await api.post("/request-demo", payload);
+  return await axios.post("/website-enquiry-api", payload, { timeout: 65000 });
 };
 
 // 🔵 Example: Auth (if needed later)
@@ -23,3 +23,5 @@ export const registerAdmin = (data) => {
 };
 
 export default api;
+
+export const getEnquiryChallenge = async () => (await axios.get("/website-enquiry-api", { timeout: 10000 })).data;
