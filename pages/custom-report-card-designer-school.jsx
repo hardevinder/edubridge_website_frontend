@@ -142,7 +142,7 @@ export default function CustomReportCardDesignerSchool() {
                 {[
                   ['/school-exam-marks-entry-software','Marks Entry Software'],
                   ['/school-exam-scheduling-software','Exam Scheduling'],
-                  ['/exam-seating-plan-software','Seating Plan Software'],
+                  ['/modules/exam-seating','Seating Plan Software'],
                   ['/exam-invigilation-management-software','Invigilation Management'],
                   ['/school-answer-script-management-software','Answer Script Management'],
                   ['/school-result-report-card-software','Result & Report Cards'],

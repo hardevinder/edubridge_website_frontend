@@ -44,17 +44,21 @@ export default async function handler(req, res) {
   const data = req.body || {};
   if (!checkChallenge(data.captchaToken, data.captchaAnswer, secret)) return fail(res, 400, 'Verification expired or incorrect. Please try again.');
   const payload = {};
-  for (const [key, max] of Object.entries({ requestId: 36, contactName: 255, institutionName: 255, institutionGroup: 16, state: 100, email: 255, phone: 30, product: 255 })) {
+  // Required: name, phone and institution name.
+  for (const [key, max] of Object.entries({ requestId: 36, contactName: 255, institutionName: 255, phone: 30 })) {
     const value = text(data[key], max);
     if (!value) return fail(res, 400, 'Please check all required fields.');
     payload[key] = value;
   }
-  if (!/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(payload.requestId) || !['SCHOOL','COLLEGE'].includes(payload.institutionGroup) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || !/^\+?[0-9 ()-]{7,30}$/.test(payload.phone) || payload.phone.replace(/\D/g, '').length < 7 || payload.phone.replace(/\D/g, '').length > 15) return fail(res, 400, 'Please check your email, phone and institution details.');
-  for (const [key, max] of Object.entries({ message: 4000, sourcePage: 1024, utmSource: 255, utmCampaign: 255 })) {
+  if (!/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(payload.requestId) || !/^\+?[0-9 ()-]{7,30}$/.test(payload.phone) || payload.phone.replace(/\D/g, '').length < 7 || payload.phone.replace(/\D/g, '').length > 15) return fail(res, 400, 'Please check your phone number.');
+  // Optional: sent on only when filled in, and validated when present.
+  for (const [key, max] of Object.entries({ institutionGroup: 16, state: 100, email: 255, product: 255, message: 4000, sourcePage: 1024, utmSource: 255, utmCampaign: 255 })) {
     const value = text(data[key] ?? '', max);
     if (value === null) return fail(res, 400, 'Enquiry field is too long.');
     if (value) payload[key] = value;
   }
+  if (payload.institutionGroup && !['SCHOOL','COLLEGE'].includes(payload.institutionGroup)) return fail(res, 400, 'Please check your institution type.');
+  if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return fail(res, 400, 'Please check your email address.');
   try {
     const url = new URL(base.replace(/\/+$/, '') + '/integrations/website-enquiries');
     if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname))) throw Error('Invalid CRM URL');

@@ -104,76 +104,9 @@ export const seoLandingPages = {
   ],
   "videos": []
 },
-  'school-management-software': {
-    detailHeading: "What to evaluate before choosing school management software",
-    detailSections: [
-      {
-            "title": "Choose modules around your school\u2019s daily work",
-            "text": "Start with the tasks your teams handle every day: student records, fee collection, attendance and examinations. EduBridge also connects LMS, transport and role-based mobile access. Use the demo to check a complete workflow, including the records and reports each team needs.",
-            "href": "/modules",
-            "label": "Explore school management modules"
-      },
-      {
-            "title": "Evaluate fee collection and financial reporting",
-            "text": "Ask to see how a fee structure becomes a student due, how a payment is recorded and how the accounts team reviews collections. Include your concession rules, receipt requirements and transport charges in the discussion.",
-            "href": "/school-fee-management-software",
-            "label": "Review fee management workflows"
-      },
-      {
-            "title": "Check examinations against your reporting requirements",
-            "text": "Bring a sample examination scheme and report card to the demo. Review scheduling, marks entry, grading and report-card configuration together so the evaluation reflects your school\u2019s academic process.",
-            "href": "/school-examination-management-software",
-            "label": "Explore examination management"
-      },
-      {
-            "title": "Plan implementation before choosing software",
-            "text": "Prepare a list of campuses, classes, user roles and existing records. Agree which data needs to move, how it will be checked, who will approve configuration and how staff will learn each workflow. Confirm responsibilities and the rollout schedule with the implementation team.",
-            "href": "/school-management-system",
-            "label": "Read the school system workflow guide"
-      },
-      {
-            "title": "Ask for a quote with a clear scope",
-            "text": "When requesting pricing, describe your student numbers, campuses, required modules, mobile app needs and integrations. Ask which setup, migration, training and ongoing support services are included, and confirm any recurring or third-party charges in the proposal.",
-            "href": "/contact",
-            "label": "Request a scoped demo and quote"
-      },
-      {
-            "title": "Make your demo a practical evaluation",
-            "text": "Choose one scenario for each team: an admission enquiry, a fee payment, a teacher\u2019s marks entry and a parent update. Ask the demonstrator to follow each scenario through to its final record or report, then note any configuration questions before deciding.",
-            "href": "/how-to-choose-school-erp",
-            "label": "Use the school ERP selection guide"
-      }
-],
-
-    path: '/school-management-software',
-    eyebrow: 'School Management Software',
-    title: 'School Management Software for Indian Schools | EduBridge',
-    h1: 'Complete School Management Software with ERP, LMS and Practical AI',
-    description:
-      'EduBridge school management software connects academics, LMS, fees, attendance, exams, transport, communication, mobile apps and AI-assisted workflows in one platform.',
-    intro:
-      'EduBridge is a complete school management software platform for institutions that want academics, administration, communication and campus operations to work from one connected system. Instead of managing separate tools for fees, attendance, examinations, LMS, transport and mobile apps, schools can bring these workflows together with role-based access and practical AI assistance.',
-    audience: 'Schools and school groups comparing modern school management software that combines ERP, LMS, mobile apps and AI-assisted academic workflows.',
-    highlights: [
-      'Student information, admissions, attendance and complete academic records',
-      'Fees, online payments, receipts, concessions and finance workflows',
-      'LMS, syllabus breakup, lesson plans, homework, worksheets and assessments',
-      'Examination scheduling, seating plans, invigilation, marks and report cards',
-      'School transport, route, pickup/drop, live tracking and driver workflows',
-      'Parent, student, teacher and management dashboards with role-based access',
-      'Branded web, Android and iOS experiences for the institution community',
-      'AI-assisted planning, assessment, evaluation and management insight with human review',
-    ],
-    keywords: ['school management software', 'school management system', 'school ERP software', 'school ERP LMS', 'AI school management software', 'school administration software India'],
-    faqs: [
-      { q: 'What is school management software?', a: 'School management software is a digital platform used to manage student records, academics, attendance, examinations, fees, staff, transport, communication and other institutional operations from a connected system.' },
-      { q: 'How is EduBridge different from basic school administration software?', a: 'EduBridge combines operational ERP functions with LMS, academic planning, examination workflows, transport, mobile apps and AI-assisted educational workflows instead of limiting the platform to administrative data entry.' },
-      { q: 'Can parents, students, teachers and management use the same platform?', a: 'Yes. EduBridge provides role-based experiences so each user sees the information, actions and dashboards relevant to their responsibilities.' },
-      ...commonFaq,
-    ],
-    videos: ['Mrq-GG5RZnQ', 'jX8am6fMDHk', 'JGlX1PpvmOI'],
-  },
   'school-management-system': {
+    exactTitle: true,
+    topLink: { href: '/school-management-software', label: 'Looking for software? See EduBridge School Management Software' },
     detailHeading: "How information moves between school departments",
     detailSections: [
       {
@@ -216,10 +149,10 @@ export const seoLandingPages = {
 
     path: '/school-management-system',
     eyebrow: 'School Management System',
-    title: 'School Management System: Workflows & Setup | EduBridge',
+    title: "What Is a School Management System? Guide for Indian Schools",
     h1: 'How a Connected School Management System Works',
     description:
-      'Manage students, teachers, academics, fees, exams, attendance, transport, communication, LMS and mobile apps with the EduBridge school management system.',
+      "How a school management system connects admissions, academics, exams, fees and transport, and what to check before you buy one.",
     intro:
       'A modern school management system should do more than maintain student records. EduBridge connects the school office, teachers, examination team, accounts, transport staff, students and parents through coordinated workflows so information moves across departments without repeated manual entry.',
     audience: 'Schools replacing disconnected software, spreadsheets or manual processes with a centralized school management system.',
@@ -240,34 +173,6 @@ export const seoLandingPages = {
       ...commonFaq,
     ],
     videos: ['Mrq-GG5RZnQ', 'JGlX1PpvmOI'],
-  },
-  'erp-software-for-schools': {
-    path: '/erp-software-for-schools',
-    eyebrow: 'ERP Software for Schools',
-    title: 'ERP Software for Schools with LMS, Apps & AI | EduBridge ERP',
-    h1: 'ERP Software for Schools That Connects Administration with Academics',
-    description:
-      'EduBridge ERP software for schools integrates student management, fees, attendance, exams, transport, LMS, mobile apps and AI-assisted academic workflows.',
-    intro:
-      'ERP software for schools is most useful when departments are not forced to work in isolation. EduBridge connects admissions, academics, examination, accounts, transport, HR, communication and LMS workflows around shared institutional data, reducing duplicate work and improving visibility for authorized users.',
-    audience: 'Schools evaluating ERP software to replace fragmented administration, academic and communication tools.',
-    highlights: [
-      'Admissions and student lifecycle records connected to academic and fee data',
-      'Fees, dues, online payments, receipts and finance-related workflows',
-      'Attendance for students and staff with dashboards and reports',
-      'Examination management from scheduling to marks and report cards',
-      'LMS and academic planning connected with classes, subjects and teachers',
-      'Transport routes, vehicles, stops, student assignments and tracking workflows',
-      'HR, payroll, library, visitor and other campus administration modules',
-      'Branded mobile access and AI-assisted workflows within the same ecosystem',
-    ],
-    keywords: ['ERP software for schools', 'school ERP software', 'ERP for school', 'school ERP system India', 'school ERP LMS software', 'education ERP software'],
-    faqs: [
-      { q: 'Why do schools use ERP software?', a: 'Schools use ERP software to connect information and workflows across departments such as admissions, academics, fees, attendance, examinations, HR and transport, reducing repeated data entry and improving operational visibility.' },
-      { q: 'Does EduBridge ERP include an LMS?', a: 'Yes. EduBridge combines ERP operations with learning and academic workflows including lesson planning, assignments, assessments and related teacher/student experiences.' },
-      ...commonFaq,
-    ],
-    videos: ['jX8am6fMDHk'],
   },
   'school-erp-software-india': {
     path: '/school-erp-software-india',
@@ -300,10 +205,10 @@ export const seoLandingPages = {
   'school-college-transport-management-software': {
     path: '/school-college-transport-management-software',
     eyebrow: 'Intelligent School & College Transport Management',
-    title: 'School Transport Management Software & GPS | EduBridge',
-    h1: 'School Transport Management Software for GPS, Attendance, Routes & Fees',
+    title: "School Transport Management System with GPS | EduBridge",
+    h1: "School Transport Management System for GPS, Attendance, Routes & Fees",
     description:
-      'Manage school bus GPS tracking, routes, fees, maintenance and parent alerts with EduBridge. Watch the smart transport demo and explore AI delay summaries.',
+      "Live bus tracking, route planning, pickup and drop attendance, transport fees and parent alerts in one school transport system. Book a demo.",
     intro:
       'EduBridge connects school and college transport operations from the first pickup to the final drop: administrators monitor buses on a live map, assigned students view their bus location, and proximity-based alerts notify students as their bus approaches a configured radius. Drivers see their assigned stops and student pickup lists, record pickup and drop attendance, and follow mapped routes. Administrators can review shortest-path options, route distance in kilometres, transport fees and skipped months. Fuel records include driver-uploaded odometer photographs and fuel receipts for administrative review.',
     audience: 'Schools, colleges and multi-campus institutions that need safer, clearer and more efficient daily transport operations with live information for transport teams, drivers, students and parents.',
@@ -573,31 +478,6 @@ export const seoLandingPages = {
     ],
     videos: ['jX8am6fMDHk'],
   },
-  'exam-seating-plan-software': {
-    path: '/exam-seating-plan-software',
-    eyebrow: 'Examination Operations',
-    title: 'AI Exam Seating Plan & Invigilator Allocation Software | EduBridge ERP',
-    h1: 'Smart Exam Seating Plans and Invigilator Allocation for Schools',
-    description:
-      'Create exam seating plans with room capacity, student allocation, separation rules, conflict checks, invigilator assignment, printable layouts and publishing in EduBridge ERP.',
-    intro:
-      'Examination seating is a high-effort operational task when rooms, capacities, classes, schedules and invigilators are managed separately. EduBridge connects these inputs and provides smart rules to help examination teams build, review and publish seating arrangements efficiently.',
-    audience: 'Examination departments that need faster room, student and invigilator planning with clear conflict visibility.',
-    highlights: [
-      'Room and capacity-aware seating allocation',
-      'Rules to reduce same-class adjacency and seating conflicts',
-      'Invigilator allocation and examination duty workflows',
-      'Visual room layouts and printable seating-plan outputs',
-      'Connected exam schedules, student records and publishing workflows',
-    ],
-    keywords: ['exam seating plan software', 'school exam seating software', 'AI seating arrangement school', 'invigilator allocation software', 'examination management ERP'],
-    faqs: [
-      { q: 'Can EduBridge use exam schedules while building seating plans?', a: 'Yes. Seating workflows are designed to work with examination schedules, students, rooms and capacity information already available in the ERP.' },
-      { q: 'Does the system support invigilator duties?', a: 'Yes. Examination workflows include invigilator allocation and related duty-management processes alongside seating and room planning.' },
-      ...commonFaq,
-    ],
-    videos: ['JGlX1PpvmOI'],
-  },
   'ai-entrance-exam-software': {
     path: '/ai-entrance-exam-software',
     eyebrow: 'Admissions + AI Assessment',
@@ -639,50 +519,6 @@ export const seoLandingPages = {
     ],
   },
 
-  'college-management-software': {
-    path: '/college-management-software',
-    eyebrow: 'AI-Powered College ERP + LMS',
-    title: 'Best College ERP & LMS Software with AI | EduBridge ERP',
-    h1: 'Intelligent AI-Powered College ERP + LMS Software for Colleges and Institutions',
-    description: 'Explore EduBridge college ERP + LMS software: lecture attendance, assignments, online classes, AI assessments, fees, exams, progress reports and multi-campus management.',
-    intro: 'Looking for the best college ERP software with an integrated learning management system? EduBridge connects college administration, faculty teaching, student learning and campus services in one configurable platform. Deliver assignments and online classes, record attendance for each lecture, manage semester examinations and fee collection, and give students progress visibility. AI assists educators with lesson planning, questions and assessment evaluation under human review.',
-    audience: 'Degree colleges, professional and technical institutes, inter colleges, higher education institutions and college groups evaluating one connected ERP + LMS platform in India.',
-    highlights: [
-      'Lecture-wise and subject-wise student attendance with faculty and student access',
-      'LMS assignments: publish tasks, share study materials, collect student submissions and review work',
-      'Online classes and Zoom-linked teaching with timetables and learning resources',
-      'Online tests, question generation, smart assessments and AI-assisted evaluation with teacher review',
-      'Semester, course, department and subject management with HOD and faculty dashboards',
-      'Student performance and progress reports across attendance, learning and examination results',
-      'Fee structures, online and offline fee collection, student dues and payment reporting',
-      'Examinations, marks, results, seating plans, answer scripts and invigilation workflows',
-      'GPS-enabled college transport, routes, attendance, notifications and transport fee workflows',
-      'Admissions, HR, payroll, inventory, library, hostel, placement and alumni workflows',
-      'Institution-specific Android and iOS apps with role-based faculty, student and administrative access',
-      'Multi-branch and group-of-colleges management with controlled campus and department access',
-    ],
-    collegeSections: [
-      {title:'College LMS, digital assignments and online classes',text:'Faculty can share course resources, publish assignments, accept submissions and connect live online classes with everyday academic workflows.',bullets:['Assignments and teacher feedback','Study material and lecture resources','Zoom-linked online classes','Student learning dashboard']},
-      {title:'Lecture-wise attendance and student progress',text:'Record attendance by lecture and subject, connect attendance records with student and faculty views, and understand academic progress without separate registers.',bullets:['Lecture-wise attendance','Subject and faculty tracking','Student progress reports','Academic oversight dashboards']},
-      {title:'Exams, tests and practical AI assistance',text:'Manage tests, semester examinations and academic evaluation. AI can assist with lesson plans, question generation and reviewable assessment workflows.',bullets:['Online tests and assessments','Semester marks and results','AI-assisted question creation','Teacher-reviewed evaluation']},
-      {title:'Finance, transport and campus administration',text:'Run collections, monitor fee dues, manage campus transport and serve administrators and HODs from consistent role-based workflows.',bullets:['Online/offline fee payments','Pending-dues monitoring','College transport management','Department and campus access']},
-    ],
-    relatedSlugs: ['college-erp-lms-software','group-of-colleges-management-software','college-lecture-attendance-software','college-management-software'],
-    keywords: ['best college ERP software','college ERP software India','AI powered college ERP','college ERP LMS','college management software','college learning management system','higher education ERP software','college online classes software','college fee management software','college student progress report software'],
-    faqs: [
-      {q:'What is the best college ERP and LMS software for institutions in India?',a:'Choose software that fits your academic processes and combines admissions, lecture-wise attendance, learning, assignments, examinations, fees and reporting. EduBridge is one option designed to combine college ERP, LMS and AI-assisted teaching workflows.'},
-      {q:'Can faculty assign work to students and collect submissions online?',a:'Yes. EduBridge LMS supports sharing assignments and resources, student submissions and teacher review in connected academic workflows.'},
-      {q:'Does EduBridge support lecture-wise and subject-wise attendance?',a:'Yes. Faculty can manage attendance at lecture and subject level, with role-based academic visibility.'},
-      {q:'Can colleges conduct online classes and online tests?',a:'EduBridge supports Zoom-linked online classes, learning resources, assessments and online test workflows.'},
-      {q:'Can colleges collect fees online and offline?',a:'Yes. EduBridge supports college fee collection, payment records, dues and related reporting according to the institution setup.'},
-      {q:'Does the college software provide student progress reports?',a:'Student academic visibility can bring together attendance, assessments and examination outcomes through configurable dashboards and reports.'},
-      {q:'Is EduBridge AI-powered college management software?',a:'EduBridge offers AI-assisted lesson planning, question and assessment creation, and evaluation support. Educators review important academic outputs; AI does not replace faculty judgement.'},
-      {q:'Can one system serve a college and a group of colleges?',a:'The platform supports configurable branches, institutions, departments and permission-based views. Specific group-wide reporting needs should be confirmed during implementation.'},
-      {q:'Does EduBridge provide college transport and GPS tracking?',a:'Transport workflows cover routes, stops, buses, tracking, pickup/drop attendance and related fee administration. See the dedicated transport page for full details.'},
-      {q:'Does the ERP include placement, hostel, alumni and NAAC workflows?',a:'These areas are covered as configurable institutional workflows. Ask for a demonstration of the specific modules and implementation scope you require.'},
-    ],
-    videos: ['jX8am6fMDHk'],
-  },
   'college-erp-lms-software': {
     path:'/college-erp-lms-software', eyebrow:'College ERP + Learning Management System',
     title:'College ERP & LMS Software | AI Learning Platform | EduBridge',
@@ -692,7 +528,7 @@ export const seoLandingPages = {
     audience:'Colleges, teaching departments and institutes searching for a college LMS integrated with administration and student information.',
     highlights:['Course and subject-linked study material and learning resources','Assignments to students with submissions and faculty review','Online classes with Zoom-linked scheduling and learning support','Online tests, quizzes and assessment workflows','Lecture and faculty attendance connected to student profiles','AI-assisted lesson plans, worksheets, question generation and evaluation','Performance tracking and student progress visibility','Semester examination and marks workflows','Faculty, HOD and student portals and mobile-friendly access','Fees and college operations integrated into the ERP'],
     collegeSections:[{title:'From coursework to progress',text:'Connect teaching materials, student work, attendance and evaluation within the same course context.',bullets:['Publish assignments','Collect submissions','Run online classes','Track academic progress']},{title:'AI assistance with academic control',text:'AI supports planning and assessments; teachers remain responsible for reviewing results and publication.',bullets:['Lesson-plan assistance','Assessment drafting','Question generation','Reviewed evaluation']}],
-    relatedSlugs:['college-management-software','college-lecture-attendance-software','group-of-colleges-management-software'],
+    relatedSlugs:['college-lecture-attendance-software','group-of-colleges-management-software'],
     keywords:['college LMS software','college ERP LMS software','learning management system for colleges','college online class software','college assignment management system','AI powered college LMS','college online test software'],
     faqs:[{q:'What is the difference between college ERP and LMS?',a:'ERP covers institutional operations such as admissions, fees, examinations and administration. An LMS supports teaching, course materials, assignments, online classes and tests. EduBridge connects both.'},{q:'Can a college use a combined ERP and LMS?',a:'Yes. A connected platform lets colleges reduce duplicate student and course data while linking learning and administration.'},{q:'Can students submit assignments online?',a:'Yes. Assignment workflows support student submissions and faculty review.'},{q:'Does the LMS support AI evaluation?',a:'EduBridge offers AI-assisted assessment workflows with teacher review and control over outcomes.'}], videos:['jX8am6fMDHk'],
   },
@@ -705,7 +541,7 @@ export const seoLandingPages = {
     audience:'Education groups, societies and trusts operating multiple colleges, colleges with several branches and growing higher-education institutions.',
     highlights:['Multiple college and branch structures with permission-based access','Separate academic departments, courses, subjects and faculty assignments','HOD, principal, institution administrator and group management roles','Campus-specific admissions, student and staff records','Lecture attendance, courses, LMS assignments and online classes','College-wise fees, payment records and pending dues','Semester examinations, results and academic reporting','Transport, hostels, library, placement and alumni workflows','Branded college student and staff mobile experiences','AI-assisted academic planning and assessments with human review'],
     collegeSections:[{title:'Campus autonomy and central oversight',text:'Configure roles, branch assignments and departmental responsibility while keeping management access controlled.',bullets:['Branch-specific roles','Department assignments','Institution dashboards','Academic process consistency']},{title:'Teaching and administration together',text:'Serve each college with ERP operations and faculty/student learning tools.',bullets:['LMS and assignments','Lecture-wise attendance','Fee tracking','Examination workflows']}],
-    relatedSlugs:['college-management-software','college-erp-lms-software','college-lecture-attendance-software'],
+    relatedSlugs:['college-erp-lms-software','college-lecture-attendance-software'],
     keywords:['group of colleges ERP software','multi campus college ERP','multi college management software','institution management system','college group management software','multi branch college ERP LMS','education group ERP'],
     faqs:[{q:'Can EduBridge manage more than one college?',a:'EduBridge supports multiple branches and configurable institutional structures. A demonstration can establish the campus-level permissions and reporting needed for your group.'},{q:'Can each college have its own departments and users?',a:'Yes. Institution, department and role setups can be configured for authorized staff and faculty.'},{q:'Can college groups use a shared LMS?',a:'The college ERP and LMS work in the same ecosystem while course, branch and user permissions are configurable.'},{q:'Can management view data for the whole group?',a:'Management visibility depends on the roles and institution structure configured during implementation; specific consolidated reports can be reviewed in a demo.'}], videos:[],
   },
@@ -718,11 +554,62 @@ export const seoLandingPages = {
     audience:'Colleges and institutes managing faculty-led lectures, subject-wise attendance and student academic follow-up.',
     highlights:['Lecture-wise student attendance marking','Subject, class and faculty academic context','Attendance visibility for relevant users','Student attendance monitoring and reporting','Connected timetable and course structures','Attendance alongside LMS assignments and assessments','Academic dashboards and student progress visibility','Role-based faculty, HOD and administrator access'],
     collegeSections:[{title:'Attendance as part of academic management',text:'Track lecture-level attendance in context of the taught subject, faculty and student academic journey.',bullets:['Lecture attendance','Student profiles','Subject-linked tracking','Progress visibility']}],
-    relatedSlugs:['college-management-software','college-erp-lms-software','group-of-colleges-management-software'],
+    relatedSlugs:['college-erp-lms-software','group-of-colleges-management-software'],
     keywords:['college lecture attendance software','lecture wise attendance management system','college attendance management system','subject wise attendance college','college student progress report software','faculty lecture attendance software'],
     faqs:[{q:'What is lecture-wise attendance in college ERP?',a:'Lecture-wise attendance records student presence for individual teaching sessions rather than recording only a single daily status.'},{q:'Can lecturers mark subject-wise student attendance?',a:'EduBridge supports lecture and subject-context attendance workflows for the authorized faculty.'},{q:'Can attendance be connected to student performance?',a:'Attendance can be viewed with other academic information using role-based reporting and progress views.'}], videos:[],
   },
   'ai-school-management-software': {
+    detailHeading: 'What makes EduBridge an AI-powered school ERP in practice?',
+    detailSections: [
+      {
+            "title": "Academic Calendar Import",
+            "text": "Upload academic calendar documents, let AI identify useful event details, then review the extracted information before it becomes part of the ERP calendar.",
+            "href": "/modules/academic-calendar",
+            "label": "Explore academic calendar"
+      },
+      {
+            "title": "Lesson Plan Assistance",
+            "text": "Help teachers create and improve lesson-plan drafts using academic context while keeping the final plan editable and teacher-controlled.",
+            "href": "/modules/lesson-plans",
+            "label": "Explore lesson plans"
+      },
+      {
+            "title": "Assessments & Questions",
+            "text": "Generate assessment and question drafts faster, then let educators review difficulty, relevance and the final paper before use.",
+            "href": "/questionforge",
+            "label": "Explore QuestionForge AI"
+      },
+      {
+            "title": "Evaluation Support",
+            "text": "Use AI as an assistive evaluation layer for supported assessment workflows while the teacher retains review, correction and final control.",
+            "href": "/modules/smart-assessments",
+            "label": "Explore smart assessments"
+      },
+      {
+            "title": "Academic Planning",
+            "text": "Connect lesson plans, syllabus progress, assignments and academic records so AI assistance works around the school’s real teaching context.",
+            "href": "/modules/syllabus-monitoring",
+            "label": "Explore syllabus monitoring"
+      },
+      {
+            "title": "Teacher Performance Insight",
+            "text": "Combine authorized ERP records and configured performance context to support structured management review and improvement conversations.",
+            "href": "/modules/teacher-performance",
+            "label": "Explore teacher performance"
+      },
+      {
+            "title": "Institution-Aware AI Assistant",
+            "text": "Give authorized users AI assistance around institution context instead of treating AI as a separate public chatbot disconnected from school operations.",
+            "href": "/modules/ai-assistant",
+            "label": "Explore the AI assistant"
+      },
+      {
+            "title": "Human Review & Governance",
+            "text": "AI drafts and insights stay inside role-aware workflows so staff can verify, edit and approve important academic or administrative outcomes.",
+            "href": "/modules/ai-assistant",
+            "label": "Explore the AI assistant"
+      }
+    ],
     path: '/ai-school-management-software',
     eyebrow: 'AI School Management Software',
     title: 'AI School Management Software with ERP + LMS | EduBridge ERP',
@@ -744,6 +631,8 @@ export const seoLandingPages = {
     ],
     keywords: ['AI school management software', 'AI school ERP', 'AI ERP for schools', 'AI powered school management system', 'school ERP with AI', 'AI LMS school India'],
     faqs: [
+      { q: "What is an AI-powered school ERP?", a: "An AI-powered school ERP combines normal school-management workflows with practical AI assistance. In EduBridge, AI can support academic planning, assessment creation, evaluation assistance and management insight while the underlying ERP remains the source of operational records." },
+      { q: "Does EduBridge support mobile apps?", a: "Yes. EduBridge supports role-based web experiences and institution-branded iOS and Android apps for supported student, parent, teacher and operational workflows." },
       { q: 'What does AI school management software do?', a: 'AI-enabled school management software can assist teachers and administrators with tasks such as syllabus planning, lesson plans, assessments, question creation, evaluation and analysis while core ERP and LMS workflows manage the institution.' },
       { q: 'Does EduBridge automatically replace teacher decisions with AI?', a: 'No. EduBridge uses AI as an assistive layer. Teachers and authorized users can review important academic outputs before final use or publication.' },
       { q: 'Is AI separate from the EduBridge ERP?', a: 'No. The key advantage is that AI-assisted workflows are connected with classes, subjects, teachers, assessments and other institutional data already available in the ERP + LMS.' },
@@ -1260,9 +1149,9 @@ export const seoLandingPages = {
   "school-exam-marks-entry-software": {
   "path": "/school-exam-marks-entry-software",
   "eyebrow": "Examination Management",
-  "title": "School Exam Marks Entry, Grading & Locking Software | EduBridge",
-  "h1": "Manage Exam Marks, Assessment Components and Grade Controls",
-  "description": "Manage class-wise marks entry, grades, assessment schemes, Excel imports, marks locks and connected school report cards in EduBridge ERP.",
+  "title": "Marks Entry Software for Schools: Grades & Locking | EduBridge",
+  "h1": "Marks Entry Software for Schools: Assessment Components and Grade Controls",
+  "description": "Teachers enter marks by subject and component, grades calculate automatically and marks can be locked. Report cards generate in one click.",
   "intro": "Examination teams can configure assessment components and control entry, review and publication. Teacher permissions, mark locks and exports help reduce isolated spreadsheets and uncontrolled changes.",
   "audience": "School principals, examination controllers, coordinators and teachers evaluating connected examination software.",
   "highlights": [
@@ -1494,9 +1383,9 @@ export const seoLandingPages = {
   "school-examination-management-software": {
   "path": "/school-examination-management-software",
   "eyebrow": "Examination Management",
-  "title": "School Examination Management Software | AI Seating, Invigilation & Report Cards | EduBridge",
+  "title": "Exam Management Software for Schools & Colleges | EduBridge",
   "h1": "School Examination Management Software: From Exam Schedules to Custom Report Cards",
-  "description": "Run school exams with EduBridge: scheduling, AI-assisted seating, invigilator duties, answer scripts, marks, results and custom report cards.",
+  "description": "Date sheets, seating plans, invigilation, marks entry and report cards in one exam management system. See it live in a free demo.",
   "intro": "Examination operations should not depend on disconnected registers. EduBridge brings schedules, rooms, invigilation, answer-script accountability, marks and report-card workflows together. AI supports seating and academic tasks while authorized staff review important decisions.",
   "audience": "School principals, examination controllers, coordinators and teachers evaluating connected examination software.",
   "highlights": [
@@ -1536,7 +1425,8 @@ export const seoLandingPages = {
     }
   ],
   "videos": [
-    "JGlX1PpvmOI"
+    "JGlX1PpvmOI",
+    "ObbbYkWbT5U"
   ],
   "examSections": [
     {
@@ -1622,7 +1512,7 @@ export const seoLandingPages = {
   ],
   "examRelated": [
     "/school-exam-scheduling-software",
-    "/exam-seating-plan-software",
+    "/modules/exam-seating",
     "/exam-invigilation-management-software",
     "/school-answer-script-management-software",
     "/school-exam-marks-entry-software",
@@ -1634,9 +1524,9 @@ export const seoLandingPages = {
   /* INVENTORY_SEO_START:school-college-inventory-management-software */
   "school-college-inventory-management-software": {
   "eyebrow": "School & College Inventory Management",
-  "title": "School & College Inventory Management Software | EduBridge ERP",
+  "title": "Inventory Management Software for Colleges & Schools | EduBridge",
   "h1": "School & College Inventory Management Software for Stores, Stock and Departments",
-  "description": "Track school and college stock, store locations, laboratory inventory, item issue and returns, transfers, adjustments and low-stock reports with EduBridge ERP.",
+  "description": "Track stock, assets, purchases and issues across labs, hostels, departments and campuses. Built for colleges, universities and schools.",
   "intro": "EduBridge ERP helps schools and colleges organize inventory across stores, laboratories, offices and academic departments. Track incoming stock, maintain item-wise balances, record issues to staff or departments, accept returns and monitor low-stock items with controlled access and transaction history. Keep stock administration connected to your institution instead of scattered spreadsheets.",
   "audience": "School administrators, college departments, store in-charges, lab in-charges and inventory teams managing supplies and returnable equipment.",
   "highlights": [

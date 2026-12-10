@@ -114,14 +114,13 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* Email */}
       <div className="flex flex-col">
-        <label className="mb-1 font-medium">Email</label>
+        <label className="mb-1 font-medium">Email (Optional)</label>
         <input
           type="email"
           name="email"
           maxLength={255}
           value={formData.email}
           onChange={handleChange}
-          required
           className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-orange-100 focus:border-orange-300"
         />
       </div>
@@ -155,19 +154,19 @@ export default function RequestDemoForm({ onSuccess }) {
       </div>
 
       <div className="flex flex-col">
-        <label htmlFor="demo-type" className="mb-1 font-medium">Institution Type</label>
-        <select id="demo-type" name="institutionGroup" value={formData.institutionGroup} onChange={handleChange} required className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
+        <label htmlFor="demo-type" className="mb-1 font-medium">Institution Type (Optional)</label>
+        <select id="demo-type" name="institutionGroup" value={formData.institutionGroup} onChange={handleChange} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
           <option value="">Select institution type</option>
           <option value="SCHOOL">School</option><option value="COLLEGE">College / University</option>
         </select>
       </div>
       <div className="flex flex-col">
-        <label htmlFor="demo-state" className="mb-1 font-medium">State / Region</label>
-        <input id="demo-state" name="state" value={formData.state} onChange={handleChange} required maxLength={100} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" placeholder="e.g. Punjab" />
+        <label htmlFor="demo-state" className="mb-1 font-medium">State / Region (Optional)</label>
+        <input id="demo-state" name="state" value={formData.state} onChange={handleChange} maxLength={100} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" placeholder="e.g. Punjab" />
       </div>
       <div className="flex flex-col md:col-span-2">
-        <label htmlFor="demo-product" className="mb-1 font-medium">Product Interest</label>
-        <select id="demo-product" name="product" value={formData.product} onChange={handleChange} required className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
+        <label htmlFor="demo-product" className="mb-1 font-medium">Product Interest (Optional)</label>
+        <select id="demo-product" name="product" value={formData.product} onChange={handleChange} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
           <option value="">Select product</option>
           {["School ERP", "College ERP", "Admissions CRM", "Transport Management", "Examination Management", "LMS", "Other / Not sure"].map(product => <option key={product}>{product}</option>)}
         </select>

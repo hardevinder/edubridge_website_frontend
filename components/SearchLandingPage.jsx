@@ -24,6 +24,21 @@ const videoMeta = {
       { href: '/school-report-card-software', label: 'Explore report-card workflows' },
     ],
   },
+  ObbbYkWbT5U: {
+    title: 'Connected Examination Management Workflow',
+    description: 'See how EduBridge brings examination schedules, assessments, marks entry and performance analytics into one platform. This overview demonstrates AI-assisted seating plans with mobile seat assignments, invigilator tools for attendance and student verification, evaluation progress tracking, and customized, branded report cards.',
+    chapters: [
+      { seconds: 0, time: '0:00', label: 'Examination planning and assessment schedules' },
+      { seconds: 13, time: '0:13', label: 'Student and class performance insights' },
+      { seconds: 22, time: '0:22', label: 'Smart seating plans and mobile seat assignments' },
+      { seconds: 34, time: '0:34', label: 'Invigilator tools and evaluation progress' },
+      { seconds: 48, time: '0:48', label: 'Customized, branded report cards' },
+    ],
+    links: [
+      { href: '/modules/exam-seating', label: 'Explore examination seating plans' },
+      { href: '/school-report-card-software', label: 'Explore report-card workflows' },
+    ],
+  },
   jX8am6fMDHk: {
     title: 'AI-Assisted Assessment & Answer Evaluation',
     description: 'Create tests, scan handwritten answer sheets, review AI-assisted evaluation and publish detailed student results.',
@@ -105,7 +120,7 @@ export default function SearchLandingPage({ data }) {
 
   return (
     <div className="bg-white text-slate-800">
-      <SEOHead title={data.title} description={data.description} path={data.path} keywords={data.keywords} />
+      <SEOHead title={data.title} description={data.description} path={data.path} keywords={data.keywords} exactTitle={data.exactTitle} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -119,6 +134,11 @@ export default function SearchLandingPage({ data }) {
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-400">
               <Link href="/" className="hover:text-white">Home</Link><span>/</span><span className="text-orange-300">{data.eyebrow}</span>
             </div>
+            {data.topLink && (
+              <Link href={data.topLink.href} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 font-black text-white hover:bg-orange-600">
+                {data.topLink.label} <ArrowRight size={18} />
+              </Link>
+            )}
             <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-orange-400/10 px-4 py-2 text-xs font-black uppercase tracking-[.15em] text-orange-300">
@@ -129,7 +149,7 @@ export default function SearchLandingPage({ data }) {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 font-black text-white hover:bg-orange-600">Request a Live Demo <ArrowRight size={18} /></Link>
                   {data.transportSections && <a href="#transport-video" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">Watch Transport Video</a>}
-                  <Link href={data.transportSections ? "/school-erp" : "/ai-powered-school-erp"} className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">{data.transportSections ? "Explore School ERP" : "Explore AI Workflows"}</Link>
+                  <Link href={data.transportSections ? "/school-erp" : data.path === "/ai-school-management-software" ? "/modules/ai-assistant" : "/ai-school-management-software"} className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">{data.transportSections ? "Explore School ERP" : "Explore AI Workflows"}</Link>
                 </div>
               </div>
               <div className="rounded-[2rem] border border-white/10 bg-white/[.055] p-7 shadow-2xl backdrop-blur md:p-8">
@@ -214,7 +234,7 @@ export default function SearchLandingPage({ data }) {
               <div className="mt-10 grid gap-6 md:grid-cols-2">
                 {data.examSections.map((section, index) => <article key={section.title} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm"><span className="text-sm font-black text-orange-600">STEP {String(index + 1).padStart(2, '0')}</span><h3 className="mt-3 text-xl font-black text-slate-950">{section.title}</h3><p className="mt-3 leading-7 text-slate-600">{section.text}</p><ul className="mt-5 space-y-3">{section.bullets.map((item) => <li key={item} className="flex gap-2 text-sm font-semibold text-slate-700"><CheckCircle2 className="mt-0.5 shrink-0 text-orange-500" size={16} />{item}</li>)}</ul></article>)}
               </div>
-              <div className="mt-10 rounded-3xl bg-slate-950 p-7 text-white"><h3 className="text-xl font-black">Explore each examination workflow</h3><div className="mt-5 flex flex-wrap gap-3">{(data.examRelated || []).map((path) => <Link key={path} href={path} className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold text-white hover:bg-white/10">{path.replaceAll('-', ' ').replaceAll('/', '').replace('software', '').trim()} →</Link>)}</div></div>
+              <div className="mt-10 rounded-3xl bg-slate-950 p-7 text-white"><h3 className="text-xl font-black">Explore each examination workflow</h3><div className="mt-5 flex flex-wrap gap-3">{(data.examRelated || []).map((path) => <Link key={path} href={path} className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold text-white hover:bg-white/10">{path.split('/').pop().replaceAll('-', ' ').replace('software', '').trim()} →</Link>)}</div></div>
             </div>
           </section>
         )}

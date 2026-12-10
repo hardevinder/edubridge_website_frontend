@@ -81,11 +81,18 @@ const dynamicRoutes = [
   { prefix: '/modules', page: 'modules/[slug].jsx', data: 'data/moduleCatalog.js', key: 'modules' },
   { prefix: '/roles', page: 'roles/[slug].jsx', data: 'data/roleCatalog.js', key: 'roles' },
 ];
+// Module pages whose canonical points at another page are not listed (only canonical URLs belong here).
+const { moduleSeo } = await import(pathToFileURL(join(ROOT, 'data/moduleSeo.js')).href);
+const nonCanonical = new Set(Object.entries(moduleSeo).filter(([, v]) => v.canonicalPath).map(([slug]) => `/modules/${slug}`));
+
 for (const { prefix, page, data, key } of dynamicRoutes) {
   const pageFile = join(PAGES_DIR, page);
   const mod = await import(pathToFileURL(join(ROOT, data)).href);
   const lastmod = lastCommitDate([pageFile, ...dataImports(pageFile)]);
-  for (const item of mod[key]) entries.push({ route: `${prefix}/${item.slug}`, lastmod });
+  for (const item of mod[key]) {
+    const route = `${prefix}/${item.slug}`;
+    if (!nonCanonical.has(route)) entries.push({ route, lastmod });
+  }
 }
 
 entries.sort((a, b) => (a.route === '/' ? -1 : b.route === '/' ? 1 : a.route.localeCompare(b.route)));

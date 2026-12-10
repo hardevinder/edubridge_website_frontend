@@ -1,6 +1,8 @@
 import Head from 'next/head';
 
-export default function SEOHead({ title, description, path = '/', image = '/og-image.png', keywords = [] }) {
+// canonicalPath: point the canonical at another page (e.g. a module page that duplicates a main page).
+// exactTitle: use the title as given, without appending the brand.
+export default function SEOHead({ title, description, path = '/', image = '/og-image.png', keywords = [], canonicalPath, exactTitle = false }) {
   const normalizedKeywords = Array.isArray(keywords)
     ? keywords
     : String(keywords || '')
@@ -8,8 +10,9 @@ export default function SEOHead({ title, description, path = '/', image = '/og-i
         .map((keyword) => keyword.trim())
         .filter(Boolean);
   const base = 'https://www.edubridgeerp.in';
-  const canonical = `${base}${path === '/' ? '/' : path}`;
-  const fullTitle = title.includes('EduBridge') ? title : `${title} | EduBridge ERP`;
+  const target = canonicalPath || path;
+  const canonical = `${base}${target === '/' ? '/' : target}`;
+  const fullTitle = exactTitle || title.includes('EduBridge') ? title : `${title} | EduBridge ERP`;
   return (
     <Head>
       <title>{fullTitle}</title>

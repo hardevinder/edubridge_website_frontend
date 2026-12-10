@@ -6,19 +6,19 @@ import DemoModal from './DemoModal';
 const solutions = [
   { title: 'School ERP', href: '/school-erp', desc: 'Connected management for K-12 institutions', icon: Building2 },
   { title: 'College ERP', href: '/college-erp', desc: 'Academic, administrative and campus workflows', icon: GraduationCap },
-  { title: 'AI-Powered School ERP', href: '/ai-powered-school-erp', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
+  { title: 'AI-Powered School ERP', href: '/ai-school-management-software', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
   { title: 'Branded Mobile Apps', href: '/modules/branded-mobile-apps', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
 ];
 
 const popularModules = [
-  ['Admissions CRM', '/modules/admission-crm'],
+  ['Admissions CRM', '/admission-crm'],
   ['Student 360°', '/modules/student-360'],
   ['Timetable', '/modules/timetable'],
   ['Smart Assessments', '/modules/smart-assessments'],
   ['QuestionForge AI', '/questionforge'],
   ['Examination Management', '/roles/examination'],
   ['HOD & Department Management', '/roles/hod'],
-  ['Exam Management', '/modules/exam-management'],
+  ['Exam Management', '/school-examination-management-software'],
   ['Fees & Payments', '/modules/fee-management'],
   ['HR & Payroll', '/modules/payroll'],
   ['Transport Management', '/school-college-transport-management-software'],
@@ -78,6 +78,7 @@ export default function Navbar() {
             <Link href="/features" className="nav-link">Features</Link>
             <Link href="/case-studies" className="nav-link">Case Studies</Link>
             <Link href="/mobile-app" className="nav-link">Mobile Apps</Link>
+            <Link href="/pricing" className="nav-link">Pricing</Link>
             <Link href="/contact" className="nav-link">Contact</Link>
           </nav>
 
@@ -103,12 +104,13 @@ export default function Navbar() {
                 ['HOD & Department Management', '/roles/hod'],
                 ['School ERP', '/school-erp'],
                 ['College ERP', '/college-erp'],
-                ['AI-Powered School ERP', '/ai-powered-school-erp'],
+                ['AI-Powered School ERP', '/ai-school-management-software'],
                 ['QuestionForge AI', '/questionforge'],
                 ['Branded iOS & Android Apps', '/modules/branded-mobile-apps'],
                 ['Health & Physical Education', '/health-physical-education-software'],
                 ['Features', '/features'],
                 ['Case Studies', '/case-studies'],
+                ['Pricing', '/pricing'],
                 ['Contact', '/contact'],
               ].map(([x, h]) => (
                 <Link key={h} href={h} onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-3 font-semibold text-slate-800 hover:bg-slate-50">{x}</Link>

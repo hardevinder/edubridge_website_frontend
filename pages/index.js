@@ -328,7 +328,7 @@ export default function Home({ stats, marqueeRows }) {
                 Use AI to assist lesson planning, question and assessment creation, evaluation support, academic improvement and management insight — while keeping educators and administrators in control.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link href="/ai-powered-school-erp" className="inline-flex items-center gap-2 font-black text-orange-600">
+                <Link href="/ai-school-management-software" className="inline-flex items-center gap-2 font-black text-orange-600">
                   Explore AI-Powered School ERP <ArrowRight size={17} />
                 </Link>
                 <Link href="/modules/ai-assistant" className="text-sm font-bold text-slate-600 transition hover:text-slate-950">

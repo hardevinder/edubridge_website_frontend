@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.edubridgeerp.in/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/admission-crm</loc>
@@ -19,10 +19,6 @@
   <url>
     <loc>https://www.edubridgeerp.in/ai-lesson-plan-generator-school</loc>
     <lastmod>2026-11-16</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/ai-powered-school-erp</loc>
-    <lastmod>2026-10-03</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/ai-question-paper-generator-school</loc>
@@ -105,10 +101,6 @@
     <lastmod>2026-11-16</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/college-management-software</loc>
-    <lastmod>2026-11-16</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/contact</loc>
     <lastmod>2026-08-26</lastmod>
   </url>
@@ -117,19 +109,7 @@
     <lastmod>2026-10-04</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/erp-software-for-schools</loc>
-    <lastmod>2026-11-16</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/exam-invigilation-management-software</loc>
-    <lastmod>2026-11-16</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/exam-management</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/exam-seating-plan-software</loc>
     <lastmod>2026-11-16</lastmod>
   </url>
   <url>
@@ -182,10 +162,6 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/modules/action-inbox</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/admission-crm</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -298,10 +274,6 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/modules/exam-date-sheet</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/exam-management</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -605,6 +577,9 @@
     <lastmod>2026-11-16</lastmod>
   </url>
   <url>
+    <loc>https://www.edubridgeerp.in/pricing</loc>
+  </url>
+  <url>
     <loc>https://www.edubridgeerp.in/privacy-policy</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
@@ -761,7 +736,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/school-management-software</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-10-04</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/school-management-system</loc>

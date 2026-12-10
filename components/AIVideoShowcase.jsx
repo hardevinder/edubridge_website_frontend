@@ -11,7 +11,7 @@ const videos = [
     title: 'AI-Powered Exam Seating & Invigilator Allocation',
     description:
       'Build examination seating plans with room allocation, separation rules, conflict checks, invigilator workflows, printable layouts and publish-ready exam operations.',
-    href: '/exam-seating-plan-software',
+    href: '/modules/exam-seating',
   },
   {
     id: '3VY6eYMfHro',

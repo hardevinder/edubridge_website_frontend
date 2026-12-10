@@ -32,7 +32,7 @@ export default function ShippingPolicy() {
             <ul className="list-disc pl-6 text-gray-700 space-y-2">
               <li>On successful subscription and payment, access credentials are delivered instantly via the registered email address.</li>
               <li>Dashboard and service access is provisioned immediately; login instructions appear in confirmation email.</li>
-              <li>Clients can access the ERP platform at any time via <a href="https://edubridgeerp.in" className="text-orange-600 underline hover:text-orange-800">edubridgeerp.in</a>.</li>
+              <li>Clients can access the ERP platform at any time via <a href="https://www.edubridgeerp.in" className="text-orange-600 underline hover:text-orange-800">www.edubridgeerp.in</a>.</li>
             </ul>
           </section>
 
