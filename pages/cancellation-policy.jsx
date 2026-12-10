@@ -1,10 +1,16 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SEOHead from "../components/SEOHead";
 
 export default function CancellationPolicy() {
   return (
     <div className="flex flex-col min-h-screen bg-white text-gray-800">
+      <SEOHead
+        title="Cancellation and Refund Policy"
+        description="Cancellation and refund policy for EduBridge ERP school and college software subscriptions."
+        path="/cancellation-policy"
+      />
       <Navbar />
 
       <main className="flex-grow py-20 px-6">

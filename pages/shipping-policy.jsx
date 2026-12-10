@@ -1,10 +1,16 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SEOHead from "../components/SEOHead";
 
 export default function ShippingPolicy() {
   return (
     <div className="flex flex-col min-h-screen bg-white text-gray-800">
+      <SEOHead
+        title="Shipping & Delivery Policy"
+        description="How EduBridge ERP, a cloud SaaS platform, delivers service access to schools and colleges. No physical goods are shipped."
+        path="/shipping-policy"
+      />
       <Navbar />
 
       <main className="flex-grow py-20 px-6">

@@ -1,10 +1,16 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SEOHead from "../components/SEOHead";
 
 export default function PrivacyPolicy() {
   return (
     <div className="flex flex-col min-h-screen bg-white text-gray-800">
+      <SEOHead
+        title="Privacy Policy"
+        description="How EduBridge ERP collects, uses and protects information from schools, colleges, staff, parents and students who use the platform."
+        path="/privacy-policy"
+      />
       <Navbar />
 
       <main className="flex-grow py-20 px-6">

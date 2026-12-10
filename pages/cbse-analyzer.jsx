@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+import SEOHead from "../components/SEOHead";
 import FinalCTA from "../components/FinalCTA";
 import Footer from "../components/Footer";
 import { motion } from "framer-motion";
@@ -70,6 +71,12 @@ export default function CBSEAnalyzer() {
 
   return (
     <div className="bg-white text-gray-800">
+      <SEOHead
+        title="CBSE Result Analyzer for Class 10 & 12 Schools"
+        description="Analyse CBSE Class X and XII results from the official TXT file: instant summaries, stream detection, toppers and subject-wise performance for schools."
+        path="/cbse-analyzer"
+        keywords={['CBSE result analyzer','CBSE result analysis','class 10 result analysis','class 12 result analysis','CBSE toppers list']}
+      />
       <Navbar />
 
       {/* Hero Section */}

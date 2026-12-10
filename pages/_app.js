@@ -15,7 +15,6 @@ export default function App({ Component, pageProps }) {
     <>
       <RouteLoadingIndicator />
       <Head>
-        <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="theme-color" content="#0f172a" />
         <link rel="icon" href="/favicon.ico?v=2" />
       </Head>

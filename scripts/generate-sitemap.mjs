@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// Generates public/sitemap.xml from the pages/ folder and the module/role catalogs.
+// Run with `npm run sitemap` after adding, removing or editing pages, then commit the result.
+//
+// lastmod = date of the latest git commit touching the page file or the data/ files it imports,
+// so it only changes when that page's content actually changes.
+
+import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const BASE = 'https://www.edubridgeerp.in';
+const PAGES_DIR = join(ROOT, 'pages');
+
+// Routes that must never appear in the sitemap (also blocked in robots.txt).
+const EXCLUDED_ROUTES = new Set(['/dashboard', '/login']);
+const EXCLUDED_DIRS = new Set(['api']);
+
+// Video entries for pages that embed a walkthrough video.
+const VIDEOS = {
+  '/roles/principal': [
+    {
+      thumbnail: 'https://i.ytimg.com/vi/c3UYCTGikMM/hqdefault.jpg',
+      title: 'EduBridge Principal Dashboard and School Command Center',
+      description:
+        'Watch the Principal Command Center walkthrough covering school AI, classroom monitoring, teacher performance, examinations, class analytics and student health.',
+      player: 'https://www.youtube-nocookie.com/embed/c3UYCTGikMM',
+      duration: 166,
+    },
+  ],
+};
+
+const escapeXml = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) return EXCLUDED_DIRS.has(name) ? [] : walk(full);
+    return /\.(jsx?|tsx?)$/.test(name) ? [full] : [];
+  });
+}
+
+// data/ files a page imports directly, e.g. '../data/seoLandingPages'.
+function dataImports(file) {
+  const src = readFileSync(file, 'utf8');
+  return [...src.matchAll(/from\s+['"]([^'"]*\/data\/[^'"]+)['"]/g)].map((m) => {
+    const p = resolve(dirname(file), m[1]);
+    return p.endsWith('.js') ? p : `${p}.js`;
+  });
+}
+
+function lastCommitDate(files) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files.map((f) => relative(ROOT, f))], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return out || null;
+  } catch {
+    return null;
+  }
+}
+
+const entries = [];
+
+for (const file of walk(PAGES_DIR)) {
+  const rel = relative(PAGES_DIR, file).replace(/\\/g, '/').replace(/\.(jsx?|tsx?)$/, '');
+  const name = rel.split('/').pop();
+  if (name.startsWith('_') || name.includes('[')) continue;
+  const route = rel === 'index' ? '/' : `/${rel.replace(/\/index$/, '')}`;
+  if (EXCLUDED_ROUTES.has(route)) continue;
+  entries.push({ route, lastmod: lastCommitDate([file, ...dataImports(file)]) });
+}
+
+// Dynamic routes: pages/modules/[slug].jsx and pages/roles/[slug].jsx.
+const dynamicRoutes = [
+  { prefix: '/modules', page: 'modules/[slug].jsx', data: 'data/moduleCatalog.js', key: 'modules' },
+  { prefix: '/roles', page: 'roles/[slug].jsx', data: 'data/roleCatalog.js', key: 'roles' },
+];
+for (const { prefix, page, data, key } of dynamicRoutes) {
+  const pageFile = join(PAGES_DIR, page);
+  const mod = await import(pathToFileURL(join(ROOT, data)).href);
+  const lastmod = lastCommitDate([pageFile, ...dataImports(pageFile)]);
+  for (const item of mod[key]) entries.push({ route: `${prefix}/${item.slug}`, lastmod });
+}
+
+entries.sort((a, b) => (a.route === '/' ? -1 : b.route === '/' ? 1 : a.route.localeCompare(b.route)));
+
+const urls = entries.map(({ route, lastmod }) => {
+  const lines = [`  <url>`, `    <loc>${BASE}${route}</loc>`];
+  if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
+  for (const v of VIDEOS[route] || []) {
+    lines.push(
+      `    <video:video>`,
+      `      <video:thumbnail_loc>${escapeXml(v.thumbnail)}</video:thumbnail_loc>`,
+      `      <video:title>${escapeXml(v.title)}</video:title>`,
+      `      <video:description>${escapeXml(v.description)}</video:description>`,
+      `      <video:player_loc>${escapeXml(v.player)}</video:player_loc>`,
+      `      <video:duration>${v.duration}</video:duration>`,
+      `    </video:video>`,
+    );
+  }
+  lines.push(`  </url>`);
+  return lines.join('\n');
+});
+
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+${urls.join('\n')}
+</urlset>
+`;
+
+writeFileSync(join(ROOT, 'public', 'sitemap.xml'), xml);
+console.log(`Wrote public/sitemap.xml with ${entries.length} URLs.`);
