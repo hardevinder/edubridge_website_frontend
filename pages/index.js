@@ -204,11 +204,11 @@ export default function Home({ stats, marqueeRows }) {
                 <em>Built for India</em>
               </motion.div>
 
-              <motion.h1 variants={heroHeadline} className="mt-7 text-4xl font-black leading-[1.02] tracking-[-.045em] text-white sm:text-5xl md:text-6xl lg:text-[4.5rem]">
+              <motion.h1 variants={heroHeadline} className="mt-7 text-4xl font-black leading-[1.02] tracking-[-.045em] text-slate-950 sm:text-5xl md:text-6xl lg:text-[4.5rem]">
                 AI-powered ERP for <span className="hx-gradient-text">schools, colleges & institutions.</span>
               </motion.h1>
 
-              <motion.p variants={heroItem} className="mt-6 max-w-xl text-base leading-8 text-slate-300 md:text-lg">
+              <motion.p variants={heroItem} className="mt-6 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
                 EduBridge is an AI-powered school and education ERP that connects academics, examinations, admissions, finance, HR, transport and campus operations across web and institution-branded iOS & Android apps.
               </motion.p>
 
@@ -216,17 +216,17 @@ export default function Home({ stats, marqueeRows }) {
                 <Link href="/contact" className="btn-primary hx-btn-glow">
                   Request a Live Demo <ArrowRight size={18} />
                 </Link>
-                <Link href="/modules" className="btn-secondary-dark">
+                <Link href="/modules" className="hx-btn-light">
                   Explore the Platform
                 </Link>
               </motion.div>
 
-              <motion.div variants={heroItem} className="mt-9 border-t border-white/10 pt-6">
-                <p className="mb-3 text-[11px] font-black uppercase tracking-[.18em] text-slate-500">One secure experience for</p>
-                <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-300">
+              <motion.div variants={heroItem} className="mt-9 border-t border-slate-200/80 pt-6">
+                <p className="mb-3 text-[11px] font-black uppercase tracking-[.18em] text-slate-400">One secure experience for</p>
+                <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
                   {['Schools, Colleges & Multi-Campus', 'Web + iOS + Android', 'Secure role-based access'].map((item) => (
                     <span key={item} className="flex items-center gap-2">
-                      <CheckCircle2 size={17} className="text-orange-400" />
+                      <CheckCircle2 size={17} className="text-orange-500" />
                       {item}
                     </span>
                   ))}
@@ -317,21 +317,21 @@ export default function Home({ stats, marqueeRows }) {
           </div>
         </section>
 
-        <section className="ai-section relative overflow-hidden bg-slate-950 py-16 text-white md:py-24">
+        <section className="ai-section relative overflow-hidden py-16 md:py-24">
           <div className="hx-aurora hx-aurora-soft" aria-hidden="true"><i /><i /><i /></div>
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1.05fr]">
             <Reveal>
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30"><BrainCircuit size={23} /></span>
-              <p className="mt-7 text-xs font-black uppercase tracking-[.18em] text-orange-300">AI inside everyday workflows</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">AI that supports educators and decision-makers.</h2>
-              <p className="mt-5 max-w-xl leading-7 text-slate-300">
+              <p className="mt-7 text-xs font-black uppercase tracking-[.18em] text-orange-600">AI inside everyday workflows</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">AI that supports educators and decision-makers.</h2>
+              <p className="mt-5 max-w-xl leading-7 text-slate-600">
                 Use AI to assist lesson planning, question and assessment creation, evaluation support, academic improvement and management insight — while keeping educators and administrators in control.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link href="/ai-powered-school-erp" className="inline-flex items-center gap-2 font-black text-orange-400">
+                <Link href="/ai-powered-school-erp" className="inline-flex items-center gap-2 font-black text-orange-600">
                   Explore AI-Powered School ERP <ArrowRight size={17} />
                 </Link>
-                <Link href="/modules/ai-assistant" className="text-sm font-bold text-slate-300 transition hover:text-white">
+                <Link href="/modules/ai-assistant" className="text-sm font-bold text-slate-600 transition hover:text-slate-950">
                   View AI module
                 </Link>
               </div>
