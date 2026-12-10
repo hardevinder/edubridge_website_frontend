@@ -1,15 +1,18 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Activity,
+  Bell,
   BrainCircuit,
   Building2,
   BusFront,
+  CalendarCheck,
   CheckCircle2,
   ClipboardCheck,
   GraduationCap,
   Landmark,
+  Receipt,
   Layers3,
   Smartphone,
   Sparkles,
@@ -21,6 +24,11 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
 import SEOHead from '../components/SEOHead';
+import Reveal from '../components/home/Reveal';
+import CountUp from '../components/home/CountUp';
+import HeroVisual from '../components/home/HeroVisual';
+import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
+import ModuleMarquee from '../components/home/ModuleMarquee';
 
 const keyModules = [
   {
@@ -70,7 +78,46 @@ const proofPoints = [
   [Smartphone, 'Your branded apps', 'Institution-branded iOS and Android experiences for your community'],
 ];
 
-export default function Home() {
+// Module slugs shown in the scrolling marquee (titles come from data/moduleCatalog.js).
+const marqueeSlugs = [
+  ['ai-assistant', 'institution-command-center', 'student-360', 'timetable', 'teacher-substitution', 'lesson-plans', 'smart-assessments', 'exam-seating', 'invigilation', 'results-report-cards', 'report-card-designer', 'teacher-performance', 'online-classes', 'syllabus-monitoring'],
+  ['admission-crm', 'fee-management', 'online-fee-payments', 'payroll', 'live-bus-tracking', 'transport-attendance', 'whatsapp-integration', 'circulars-notifications', 'library', 'inventory', 'visitor-management', 'gate-pass', 'branded-mobile-apps', 'document-vault'],
+];
+
+const heroStagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+const heroItem = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+};
+// Headline animates position only (no fade) so it paints immediately for LCP.
+const heroHeadline = {
+  hidden: { y: 24 },
+  show: { y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+};
+
+function trackSpotlight(e) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+}
+
+export async function getStaticProps() {
+  const { modules, moduleCategories, moduleMap } = await import('../data/moduleCatalog');
+  const { roles } = await import('../data/roleCatalog');
+  return {
+    props: {
+      stats: { modules: modules.length, categories: moduleCategories.length, roles: roles.length },
+      marqueeRows: marqueeSlugs.map((row) =>
+        row.filter((slug) => moduleMap[slug]).map((slug) => ({ slug, title: moduleMap[slug].title })),
+      ),
+    },
+  };
+}
+
+export default function Home({ stats, marqueeRows }) {
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -141,113 +188,91 @@ export default function Home() {
 
       <Navbar />
 
+      <MotionConfig reducedMotion="user">
       <main>
-        <section className="home-hero relative overflow-hidden border-b border-slate-200/70 bg-[#fbfbfa]">
-          <div className="home-hero-grid absolute inset-0" />
-          <div className="home-hero-glow home-hero-glow-a" />
-          <div className="home-hero-glow home-hero-glow-b" />
+        <section className="hx-hero">
+          <div className="hx-aurora" aria-hidden="true"><i /><i /><i /></div>
+          <div className="hx-grid-floor" aria-hidden="true" />
+          <div className="hx-stars" aria-hidden="true" />
 
-          <div className="home-hero-orb" />
-
-          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 md:px-8 md:py-20 lg:min-h-[750px] lg:grid-cols-[.92fr_1.08fr] lg:py-24">
-            <div className="relative z-10 max-w-2xl">
-              <div className="home-hero-badge">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-12 pt-16 md:px-8 md:pt-20 lg:min-h-[720px] lg:grid-cols-[.92fr_1.08fr] lg:pt-24">
+            <motion.div className="relative z-10 max-w-2xl" variants={heroStagger} initial="hidden" animate="show">
+              <motion.div variants={heroItem} className="hx-badge">
                 <span><Sparkles size={14} /></span>
                 AI-Powered Education ERP
                 <i />
-                Built for India
-              </div>
+                <em>Built for India</em>
+              </motion.div>
 
-              <h1 className="mt-7 text-4xl font-black leading-[1.02] tracking-[-.045em] text-slate-950 sm:text-5xl md:text-6xl lg:text-[4.5rem]">
-                AI-powered ERP for <span className="gradient-text">schools, colleges & institutions.</span>
-              </h1>
+              <motion.h1 variants={heroHeadline} className="mt-7 text-4xl font-black leading-[1.02] tracking-[-.045em] text-white sm:text-5xl md:text-6xl lg:text-[4.5rem]">
+                AI-powered ERP for <span className="hx-gradient-text">schools, colleges & institutions.</span>
+              </motion.h1>
 
-              <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
+              <motion.p variants={heroItem} className="mt-6 max-w-xl text-base leading-8 text-slate-300 md:text-lg">
                 EduBridge is an AI-powered school and education ERP that connects academics, examinations, admissions, finance, HR, transport and campus operations across web and institution-branded iOS & Android apps.
-              </p>
+              </motion.p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn-primary">
+              <motion.div variants={heroItem} className="mt-8 flex flex-wrap gap-3">
+                <Link href="/contact" className="btn-primary hx-btn-glow">
                   Request a Live Demo <ArrowRight size={18} />
                 </Link>
-                <Link href="/modules" className="home-secondary-btn">
+                <Link href="/modules" className="btn-secondary-dark">
                   Explore the Platform
                 </Link>
-              </div>
+              </motion.div>
 
-              <div className="mt-9 border-t border-slate-200/80 pt-6">
-                <p className="mb-3 text-[11px] font-black uppercase tracking-[.18em] text-slate-400">One secure experience for</p>
-                <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
+              <motion.div variants={heroItem} className="mt-9 border-t border-white/10 pt-6">
+                <p className="mb-3 text-[11px] font-black uppercase tracking-[.18em] text-slate-500">One secure experience for</p>
+                <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-300">
                   {['Schools, Colleges & Multi-Campus', 'Web + iOS + Android', 'Secure role-based access'].map((item) => (
                     <span key={item} className="flex items-center gap-2">
-                      <CheckCircle2 size={17} className="text-orange-500" />
+                      <CheckCircle2 size={17} className="text-orange-400" />
                       {item}
                     </span>
                   ))}
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="relative mx-auto w-full max-w-[700px] lg:mx-0 lg:max-w-none">
-              <div className="home-visual-backdrop" />
-              <div className="home-dashboard-shell">
-                <div className="home-browser-bar">
-                  <div className="flex gap-1.5">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="home-browser-label">EduBridge ERP · Management Overview</div>
-                  <span className="home-live-status"><i /> Live overview</span>
-                </div>
-                <Image
-                  src="/images/screenshots/Admin.png"
-                  alt="EduBridge ERP management dashboard"
-                  width={1024}
-                  height={1024}
-                  priority
-                  sizes="(max-width: 1023px) 100vw, 54vw"
-                  className="block w-full"
-                />
-                <div className="home-dashboard-footer">
-                  <span><Activity size={14} /> Real-time visibility</span>
-                  <span>Academics</span>
-                  <i />
-                  <span>Operations</span>
-                  <i />
-                  <span>Engagement</span>
-                </div>
-              </div>
+            <HeroVisual />
+          </div>
 
-              <div className="home-callout home-callout-ai">
-                <span className="home-callout-icon"><BrainCircuit size={18} /></span>
-                <span><b>AI-assisted workflows</b><small>Planning, assessment & insight</small></span>
-              </div>
-              <div className="home-callout home-callout-apps">
-                <span className="home-callout-icon"><Smartphone size={18} /></span>
-                <span><b>Institution-branded apps</b><small>Your identity on iOS & Android</small></span>
-              </div>
+          <div className="relative mx-auto max-w-7xl px-5 pb-10 md:px-8">
+            <div className="hx-stats">
+              {[
+                [stats.modules, '+', 'Connected modules'],
+                [stats.categories, '', 'Functional areas'],
+                [stats.roles, '', 'Role-based workspaces'],
+                [3, '', 'Platforms: Web, iOS & Android'],
+              ].map(([value, suffix, label], i) => (
+                <Reveal key={label} delay={i * 0.08} className="hx-stat">
+                  <b><CountUp value={value} />{suffix}</b>
+                  <span>{label}</span>
+                </Reveal>
+              ))}
             </div>
           </div>
+
+          <ModuleMarquee rows={marqueeRows} />
         </section>
 
         <section className="relative z-10 border-b border-slate-100 bg-white">
           <div className="mx-auto grid max-w-7xl gap-px bg-slate-100 px-5 md:grid-cols-2 md:px-8 lg:grid-cols-4">
-            {proofPoints.map(([Icon, title, desc]) => (
-              <div key={title} className="home-proof-card">
+            {proofPoints.map(([Icon, title, desc], i) => (
+              <Reveal key={title} delay={i * 0.08} className="home-proof-card">
                 <span className="home-proof-icon"><Icon size={18} /></span>
                 <div>
                   <p className="font-black text-slate-950">{title}</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">{desc}</p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </section>
 
         <section className="home-platform-section py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-3xl">
                 <span className="brand-kicker">Core platform</span>
                 <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
@@ -260,42 +285,46 @@ export default function Home() {
               <Link href="/modules" className="inline-flex items-center gap-2 font-bold text-orange-600">
                 Explore all modules <ArrowRight size={18} />
               </Link>
-            </div>
+            </Reveal>
 
             <div className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {keyModules.map(({ icon: Icon, title, desc, href, accent }) => (
-                <Link
-                  key={title}
-                  href={href}
-                  className={`home-module-card group ${accent === 'dark' ? 'home-module-card-dark' : ''} ${accent === 'orange' ? 'home-module-card-orange' : ''}`}
-                >
-                  <span className="home-module-icon"><Icon size={22} /></span>
-                  <h3 className="mt-6 text-xl font-black tracking-tight">{title}</h3>
-                  <p className="mt-3 text-sm leading-6">{desc}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-black">
-                    Learn more <ArrowRight size={16} className="transition group-hover:translate-x-1" />
-                  </span>
-                </Link>
+              {keyModules.map(({ icon: Icon, title, desc, href, accent }, i) => (
+                <Reveal key={title} delay={(i % 3) * 0.08} className="h-full">
+                  <Link
+                    href={href}
+                    onPointerMove={trackSpotlight}
+                    className={`home-module-card spot group h-full ${accent === 'dark' ? 'home-module-card-dark' : ''} ${accent === 'orange' ? 'home-module-card-orange' : ''}`}
+                  >
+                    <span className="home-module-icon"><Icon size={22} /></span>
+                    <h3 className="mt-6 text-xl font-black tracking-tight">{title}</h3>
+                    <p className="mt-3 text-sm leading-6">{desc}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-black">
+                      Learn more <ArrowRight size={16} className="transition group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="border-y border-orange-100 bg-orange-50/60 py-16">
+        <section className="overflow-hidden border-y border-orange-100 bg-orange-50/60 py-16">
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.3fr_1fr]">
-            <div><span className="brand-kicker">Updated Admissions CRM</span><h2 className="mt-4 text-3xl font-black text-slate-950 md:text-4xl">Connect your entire admissions journey.</h2><p className="mt-5 leading-7 text-slate-600">Bring college and university enquiries, QR registration, counsellor follow-ups, field outreach, marketing budgets and AI-assisted admission insights into one workspace.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/admission-crm" className="btn-primary">Explore Admissions CRM <ArrowRight size={18}/></Link><a href="/brochures/edubridge-admissions-crm-brochure.pdf" download className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-800">Download CRM brochure (PDF)</a></div></div>
-            <Link href="/admission-crm"><Image src="/images/admissions-crm-brochure-cover.png" alt="EduBridge Admissions CRM brochure for colleges and universities; illustrative dashboard with sample data" width={1000} height={667} className="w-full rounded-2xl shadow-lg" sizes="(max-width: 1023px) 100vw, 40vw" /></Link>
+            <Reveal><span className="brand-kicker">Updated Admissions CRM</span><h2 className="mt-4 text-3xl font-black text-slate-950 md:text-4xl">Connect your entire admissions journey.</h2><p className="mt-5 leading-7 text-slate-600">Bring college and university enquiries, QR registration, counsellor follow-ups, field outreach, marketing budgets and AI-assisted admission insights into one workspace.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/admission-crm" className="btn-primary">Explore Admissions CRM <ArrowRight size={18}/></Link><a href="/brochures/edubridge-admissions-crm-brochure.pdf" download className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-800">Download CRM brochure (PDF)</a></div></Reveal>
+            <Reveal delay={0.12} y={40}>
+              <Link href="/admission-crm" className="crm-cover block"><Image src="/images/admissions-crm-brochure-cover.png" alt="EduBridge Admissions CRM brochure for colleges and universities; illustrative dashboard with sample data" width={1000} height={667} className="w-full rounded-2xl" sizes="(max-width: 1023px) 100vw, 40vw" /></Link>
+            </Reveal>
           </div>
         </section>
 
-        <section className="bg-slate-950 py-16 text-white md:py-24">
-          <div className="mx-auto grid max-w-7xl gap-6 px-5 md:px-8 lg:grid-cols-2">
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[.055] p-7 md:p-10">
-              <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl" />
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-white"><BrainCircuit size={23} /></span>
+        <section className="ai-section relative overflow-hidden bg-slate-950 py-16 text-white md:py-24">
+          <div className="hx-aurora hx-aurora-soft" aria-hidden="true"><i /><i /><i /></div>
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1.05fr]">
+            <Reveal>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-white shadow-lg shadow-orange-500/30"><BrainCircuit size={23} /></span>
               <p className="mt-7 text-xs font-black uppercase tracking-[.18em] text-orange-300">AI inside everyday workflows</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight md:text-4xl">AI that supports educators and decision-makers.</h2>
-              <p className="mt-4 max-w-xl leading-7 text-slate-300">
+              <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">AI that supports educators and decision-makers.</h2>
+              <p className="mt-5 max-w-xl leading-7 text-slate-300">
                 Use AI to assist lesson planning, question and assessment creation, evaluation support, academic improvement and management insight — while keeping educators and administrators in control.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -306,59 +335,94 @@ export default function Home() {
                   View AI module
                 </Link>
               </div>
-            </div>
+            </Reveal>
+            <Reveal delay={0.12} y={40}>
+              <AIWorkflowDemo />
+            </Reveal>
+          </div>
+        </section>
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white p-7 text-slate-900 md:p-10">
-              <div className="absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-orange-100 blur-3xl" />
+        <section className="apps-section relative overflow-hidden py-16 md:py-24">
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.1fr_.9fr]">
+            <Reveal className="order-2 lg:order-1">
               <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white"><Smartphone size={23} /></span>
               <p className="relative mt-7 text-xs font-black uppercase tracking-[.18em] text-orange-600">Your institution. Your identity.</p>
-              <h2 className="relative mt-3 text-3xl font-black tracking-tight md:text-4xl">Institution-branded iOS & Android apps.</h2>
-              <p className="relative mt-4 max-w-xl leading-7 text-slate-600">
+              <h2 className="relative mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Institution-branded iOS & Android apps.</h2>
+              <p className="relative mt-5 max-w-xl leading-7 text-slate-600">
                 Extend your digital campus with mobile experiences carrying your institution name, logo and visual identity, with role-focused workflows for students, parents, teachers and operational teams.
               </p>
               <Link href="/modules/branded-mobile-apps" className="relative mt-7 inline-flex items-center gap-2 font-black text-orange-600">
                 Explore branded apps <ArrowRight size={17} />
               </Link>
-            </div>
+            </Reveal>
+
+            <Reveal delay={0.1} y={50} className="order-1 flex justify-center lg:order-2">
+              <div className="phone" aria-label="Illustration of an institution-branded parent app">
+                <div className="phone-notch" />
+                <div className="phone-head">
+                  <span className="phone-logo">YS</span>
+                  <span><b>Your School</b><small>Parent app</small></span>
+                </div>
+                <div className="phone-feed">
+                  {[
+                    [CalendarCheck, 'Attendance marked', 'Aarav · Present at 8:02 AM'],
+                    [BusFront, 'Bus 7 arriving', 'Pickup point in ~6 min'],
+                    [Receipt, 'Fee receipt ready', 'Term 2 · download PDF'],
+                    [Bell, 'New circular', 'Annual sports day schedule'],
+                  ].map(([Icon, title, meta], i) => (
+                    <div key={title} className="phone-card" style={{ '--d': `${i * 0.9}s` }}>
+                      <span><Icon size={15} /></span>
+                      <p><b>{title}</b><small>{meta}</small></p>
+                    </div>
+                  ))}
+                </div>
+                <div className="phone-glow" aria-hidden="true" />
+              </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
-            <div className="mx-auto max-w-3xl text-center">
+            <Reveal className="mx-auto max-w-3xl text-center">
               <span className="brand-kicker">Built for education</span>
               <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Designed for schools and colleges.</h2>
               <p className="mt-5 leading-7 text-slate-600">
                 A flexible foundation for institutions that need stronger academic control, efficient administration and a better digital experience for every stakeholder.
               </p>
-            </div>
+            </Reveal>
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
-              <Link href="/school-erp" className="home-audience-card group">
-                <span className="home-audience-icon"><Building2 size={25} /></span>
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[.16em] text-orange-600">K-12 Education</p>
-                  <h3 className="mt-2 text-2xl font-black text-slate-950">School ERP</h3>
-                  <p className="mt-3 leading-7 text-slate-600">Connect academics, examinations, fees, transport, parent engagement, student wellbeing and daily school operations in one system.</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore School ERP <ArrowRight size={17} /></span>
-                </div>
-              </Link>
+              <Reveal className="h-full">
+                <Link href="/school-erp" onPointerMove={trackSpotlight} className="home-audience-card spot group h-full">
+                  <span className="home-audience-icon"><Building2 size={25} /></span>
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-[.16em] text-orange-600">K-12 Education</p>
+                    <h3 className="mt-2 text-2xl font-black text-slate-950">School ERP</h3>
+                    <p className="mt-3 leading-7 text-slate-600">Connect academics, examinations, fees, transport, parent engagement, student wellbeing and daily school operations in one system.</p>
+                    <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore School ERP <ArrowRight size={17} /></span>
+                  </div>
+                </Link>
+              </Reveal>
 
-              <Link href="/college-erp" className="home-audience-card group">
-                <span className="home-audience-icon"><GraduationCap size={25} /></span>
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[.16em] text-orange-600">Higher Education</p>
-                  <h3 className="mt-2 text-2xl font-black text-slate-950">College ERP</h3>
-                  <p className="mt-3 leading-7 text-slate-600">Manage academic administration, students, faculty, finance, communication and campus operations on a connected digital platform.</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore College ERP <ArrowRight size={17} /></span>
-                </div>
-              </Link>
+              <Reveal delay={0.1} className="h-full">
+                <Link href="/college-erp" onPointerMove={trackSpotlight} className="home-audience-card spot group h-full">
+                  <span className="home-audience-icon"><GraduationCap size={25} /></span>
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-[.16em] text-orange-600">Higher Education</p>
+                    <h3 className="mt-2 text-2xl font-black text-slate-950">College ERP</h3>
+                    <p className="mt-3 leading-7 text-slate-600">Manage academic administration, students, faculty, finance, communication and campus operations on a connected digital platform.</p>
+                    <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore College ERP <ArrowRight size={17} /></span>
+                  </div>
+                </Link>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <FinalCTA />
       </main>
+      </MotionConfig>
       <Footer />
     </div>
   );
