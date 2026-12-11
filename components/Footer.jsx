@@ -10,7 +10,7 @@ const groups = [
       ['School Management Software', '/school-management-software'],
       ['School Management System Guide', '/school-management-system'],
       ['College Management Software', '/college-erp'],
-      ['AI-Powered School ERP', '/ai-school-management-software'],
+      ['AI-Powered School Management Software', '/ai-school-management-software'],
       ['School ERP in Punjab', '/best-school-erp-punjab'],
       ['CBSE ERP + LMS', '/cbse-school-erp-lms'],
       ['QuestionForge AI', '/questionforge'],

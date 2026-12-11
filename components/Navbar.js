@@ -5,8 +5,8 @@ import DemoModal from './DemoModal';
 
 const solutions = [
   { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
-  { title: 'College ERP', href: '/college-erp', desc: 'Academic, administrative and campus workflows', icon: GraduationCap },
-  { title: 'AI-Powered School ERP', href: '/ai-school-management-software', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
+  { title: 'College Management Software', href: '/college-erp', desc: 'Academic, administrative and campus workflows', icon: GraduationCap },
+  { title: 'AI-Powered School Management Software', href: '/ai-school-management-software', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
   { title: 'Branded Mobile Apps', href: '/modules/branded-mobile-apps', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
 ];
 
@@ -103,8 +103,8 @@ export default function Navbar() {
                 ['Examination Management', '/roles/examination'],
                 ['HOD & Department Management', '/roles/hod'],
                 ['School ERP', '/school-management-software'],
-                ['College ERP', '/college-erp'],
-                ['AI-Powered School ERP', '/ai-school-management-software'],
+                ['College Management Software', '/college-erp'],
+                ['AI-Powered School Management Software', '/ai-school-management-software'],
                 ['QuestionForge AI', '/questionforge'],
                 ['Branded iOS & Android Apps', '/modules/branded-mobile-apps'],
                 ['Health & Physical Education', '/health-physical-education-software'],

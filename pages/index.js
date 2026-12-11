@@ -205,7 +205,7 @@ export default function Home({ stats, marqueeRows }) {
               </motion.div>
 
               <motion.h1 variants={heroHeadline} className="mt-7 text-4xl font-black leading-[1.02] tracking-[-.045em] text-slate-950 sm:text-5xl md:text-6xl lg:text-[4.5rem]">
-                AI-powered school & college <span className="hx-gradient-text">management software.</span>
+                School & college management software, <span className="hx-gradient-text">powered by AI.</span>
               </motion.h1>
 
               <motion.p variants={heroItem} className="mt-6 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
@@ -329,7 +329,7 @@ export default function Home({ stats, marqueeRows }) {
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Link href="/ai-school-management-software" className="inline-flex items-center gap-2 font-black text-orange-600">
-                  Explore AI-Powered School ERP <ArrowRight size={17} />
+                  Explore AI-Powered School Management Software <ArrowRight size={17} />
                 </Link>
                 <Link href="/modules/ai-assistant" className="text-sm font-bold text-slate-600 transition hover:text-slate-950">
                   View AI module
@@ -410,9 +410,9 @@ export default function Home({ stats, marqueeRows }) {
                   <span className="home-audience-icon"><GraduationCap size={25} /></span>
                   <div>
                     <p className="text-xs font-black uppercase tracking-[.16em] text-orange-600">Higher Education</p>
-                    <h3 className="mt-2 text-2xl font-black text-slate-950">College ERP</h3>
+                    <h3 className="mt-2 text-2xl font-black text-slate-950">College Management Software</h3>
                     <p className="mt-3 leading-7 text-slate-600">Manage academic administration, students, faculty, finance, communication and campus operations on a connected digital platform.</p>
-                    <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore College ERP <ArrowRight size={17} /></span>
+                    <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore College Management Software <ArrowRight size={17} /></span>
                   </div>
                 </Link>
               </Reveal>

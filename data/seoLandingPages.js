@@ -506,9 +506,9 @@ export const seoLandingPages = {
       }
     ],
     path: '/ai-school-management-software',
-    eyebrow: 'AI School Management Software',
-    title: 'AI School Management Software with ERP + LMS | EduBridge ERP',
-    h1: 'AI School Management Software That Assists Real Academic and Administrative Workflows',
+    eyebrow: 'AI-Powered School Management Software',
+    title: 'AI-Powered School Management Software (ERP + LMS) in India | EduBridge',
+    h1: 'AI-Powered School Management Software for Academic and Administrative Work',
     description:
       'EduBridge AI school management software combines ERP + LMS with AI-assisted lesson planning, syllabus breakup, assessments, question creation, evaluation and management insights.',
     intro:

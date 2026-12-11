@@ -151,7 +151,7 @@ export const caseStudies = {
     ],
     proofPoints: ['AI syllabus breakup', 'AI lesson plans', 'Learning-material context', 'AI worksheets', 'AI assessments', 'AI-assisted evaluation', 'Syllabus completion', 'Leadership visibility'],
     related: [
-      ['Explore AI-Powered School ERP', '/ai-school-management-software'],
+      ['Explore AI-Powered School Management Software', '/ai-school-management-software'],
       ['Explore AI Lesson Plan Generator', '/ai-lesson-plan-generator-school'],
       ['Explore AI Worksheet Generator', '/ai-worksheet-generator-school'],
       ['Explore AI Assessment & Evaluation', '/ai-assessment-evaluation-school'],
