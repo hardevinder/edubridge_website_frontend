@@ -29,6 +29,7 @@ import CountUp from '../components/home/CountUp';
 import HeroVisual from '../components/home/HeroVisual';
 import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
+import TransportAppsShowcase from '../components/home/TransportAppsShowcase';
 
 const keyModules = [
   {
@@ -381,6 +382,8 @@ export default function Home({ stats, marqueeRows }) {
             </Reveal>
           </div>
         </section>
+
+        <TransportAppsShowcase />
 
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
