@@ -50,8 +50,8 @@ export default function Navbar() {
           <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex">
             <div className="relative" onMouseEnter={() => setProductsOpen(true)} onMouseLeave={() => setProductsOpen(false)}>
               <button className="nav-link flex items-center gap-1.5">Platform <ChevronDown size={16} /></button>
-              <div className={`absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
-                <div className="grid grid-cols-[1fr_1.35fr] gap-2 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
+              <div className={`absolute -left-28 top-full w-[min(940px,calc(100vw-2rem))] whitespace-normal pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
+                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-2 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
                   <div className="rounded-2xl bg-slate-950 p-4 text-white">
                     <p className="px-2 text-xs font-bold uppercase tracking-[.18em] text-orange-300">Solutions</p>
                     <div className="mt-2 space-y-1">
@@ -68,9 +68,9 @@ export default function Navbar() {
                       <p className="text-xs font-bold uppercase tracking-[.18em] text-slate-400">Popular capabilities</p>
                       <Link href="/modules" className="flex items-center gap-1 text-xs font-bold text-orange-600">View all <ArrowRight size={13} /></Link>
                     </div>
-                    <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-1">
+                    <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-0.5">
                       {popularModules.map(([name, href]) => (
-                        <Link key={href} href={href} className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-orange-50 hover:text-orange-700">{name}</Link>
+                        <Link key={href} href={href} className="group/item flex min-w-0 items-start gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold leading-snug text-slate-700 transition hover:bg-orange-50 hover:text-orange-700"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 transition group-hover/item:bg-orange-500" /><span className="min-w-0">{name}</span></Link>
                       ))}
                     </div>
                   </div>
