@@ -62,14 +62,6 @@ export const solutions = {
     bullets:['Institution branding and identity','iOS and Android','Role-specific experiences','Push notifications and ERP-connected workflows'],
     seo:'Institution-branded iOS and Android school and college apps for students, parents, teachers, drivers, staff and management workflows.'
   },
-  'lms': {
-    title:'Learning & Assessment Platform', kicker:'Teaching, Learning & Evaluation',
-    description:'Connect assignments, lesson plans, syllabus monitoring, online classes and smart assessments into one academic workflow.',
-    image:'/images/screenshots/lms.png', imageAlt:'EduBridge learning management system',
-    modules:['assignments','lesson-plans','syllabus-monitoring','online-classes','smart-assessments','digital-diary'],
-    bullets:['Assignments and submissions','AI-assisted lesson planning','Syllabus progress monitoring','Online classes and smart assessments'],
-    seo:'LMS for schools and colleges with assignments, lesson plans, syllabus tracking, online classes and AI-powered assessments.'
-  },
   'cbt': {
     title:'Online Tests & Smart Assessments', kicker:'AI-Powered Assessment',
     description:'Create online or offline assessments, generate questions with AI, collect answers or scanned work and accelerate evaluation with teacher-controlled AI assistance.',

@@ -25,7 +25,7 @@ const groups = [
       ['Admission CRM for Schools & Colleges', '/admission-crm'],
       ['School Exam Management', '/school-examination-management-software'],
       ['Library', '/library'],
-      ['LMS & Assessments', '/lms'],
+      ['AI-Powered LMS', '/lms'],
       ['AI Assessment & Evaluation', '/ai-assessment-evaluation-school'],
       ['Exam Seating Plan Software', '/exam-seating-plan-software'],
       ['Report Card Software', '/school-report-card-software'],

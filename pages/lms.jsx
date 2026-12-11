@@ -1,3 +1,4 @@
-import SolutionPage from '../components/SolutionPage';
-import { solutions } from '../data/solutionPages';
-export default function Page(){ return <SolutionPage data={solutions['lms']} path="/lms" />; }
+import SearchLandingPage from '../components/SearchLandingPage';
+import { seoLandingPages } from '../data/seoLandingPages';
+
+export default function Page(){ return <SearchLandingPage data={seoLandingPages['lms']} />; }

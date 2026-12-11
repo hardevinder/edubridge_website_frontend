@@ -14,6 +14,7 @@ const popularModules = [
   ['Admissions CRM', '/admission-crm'],
   ['Student 360°', '/modules/student-360'],
   ['Timetable', '/modules/timetable'],
+  ['AI-Powered LMS', '/lms'],
   ['Smart Assessments', '/modules/smart-assessments'],
   ['QuestionForge AI', '/questionforge'],
   ['Examination Management', '/roles/examination'],
