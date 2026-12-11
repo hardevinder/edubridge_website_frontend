@@ -5,6 +5,26 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  'secure-chat': {
+    canonicalPath: '/secure-school-chat-app',
+    mainPage: { href: '/secure-school-chat-app', label: 'See the full Secure School Chat overview' },
+  },
+  'department-hod': {
+    canonicalPath: '/school-task-management-software',
+    mainPage: { href: '/school-task-management-software', label: 'See Task & Department Management' },
+  },
+  'teacher-performance': {
+    canonicalPath: '/teacher-performance-appraisal-software',
+    mainPage: { href: '/teacher-performance-appraisal-software', label: 'See the full Teacher Performance & Appraisal overview' },
+  },
+  'institution-command-center': {
+    canonicalPath: '/roles/principal',
+    mainPage: { href: '/roles/principal', label: 'See the AI Principal Command Center' },
+  },
+  'certificates': {
+    canonicalPath: '/school-certificate-generation-software',
+    mainPage: { href: '/school-certificate-generation-software', label: 'See the full Certificate & TC Generation overview' },
+  },
   'employee-management': {
     canonicalPath: '/school-hr-payroll-software',
     mainPage: { href: '/school-hr-payroll-software', label: 'See the full HR & Payroll Software overview' },

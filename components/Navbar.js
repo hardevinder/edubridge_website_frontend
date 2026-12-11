@@ -28,8 +28,9 @@ const popularModules = [
   ['Live Bus Tracking', '/modules/live-bus-tracking'],
   ['Inventory Management', '/school-college-inventory-management-software'],
   ['Library', '/modules/library'],
-  ['Secure Chat', '/modules/secure-chat'],
-  ['Teacher Performance', '/modules/teacher-performance'],
+  ['Secure Chat', '/secure-school-chat-app'],
+  ['Task & Department Management', '/school-task-management-software'],
+  ['Teacher Performance & Appraisal', '/teacher-performance-appraisal-software'],
   ['Health & Physical Education', '/health-physical-education-software'],
 ];
 

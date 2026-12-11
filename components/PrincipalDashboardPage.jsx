@@ -6,7 +6,7 @@ import FinalCTA from './FinalCTA';
 import SEOHead from './SEOHead';
 
 const canonical = 'https://www.edubridgeerp.in/roles/principal';
-const description = 'Explore EduBridge’s Principal Dashboard for school attendance, teacher performance, exams, student health and approvals. Watch the school command center demo.';
+const description = 'AI-powered Principal Command Center for schools and colleges: attendance, live classrooms, teacher performance scores, exams, health and approvals on one desk.';
 const features = [
   ['School command center', 'Review student and staff attendance status, transport activity, upcoming exams and items needing attention from one school leadership dashboard. See when attendance has not yet been marked before interpreting the figures.'],
   ['Live classroom monitor', 'Check the current teaching period, class and section, subject, scheduled teacher and substitution status. Review student attendance alongside classroom coverage to identify where follow-up is needed.'],
@@ -20,7 +20,7 @@ const features = [
 const faqs = [
   ['What is a Principal Dashboard in school ERP software?', 'A Principal Dashboard brings school information and pending actions into one leadership workspace. EduBridge connects attendance, classroom monitoring, teacher performance, examinations, student health and operational follow-up so principals can move from an overview to the relevant records.'],
   ['Can a principal see complete school information in one place?', 'The command center provides a school-wide overview with access to connected modules for more detail. The information visible to a principal depends on enabled modules, role permissions and the records maintained by the school. Missing attendance or incomplete records are not the same as confirmed zero activity.'],
-  ['How does EduBridge help principals monitor teachers?', 'The Teacher Performance Board shows monthly scores, evidence coverage and team comparisons. Principals can review supporting teaching records, including timetables, attendance, diaries, lesson plans and syllabus activity, along with duties and achievements.'],
+  ['How does EduBridge help principals monitor teachers?', 'Every teacher gets an automatic monthly performance score built from attendance, lesson plans, timetable, substitutions, co-curricular work, exam duties and paper-checking quality, with weightage set by the school. The Teacher Performance Board shows these scores, evidence coverage and team comparisons. Principals can review supporting teaching records, including timetables, attendance, diaries, lesson plans and syllabus activity, along with duties and achievements.'],
   ['Can principals monitor examination results and students needing support?', 'Yes. Connected examination and analytics views include final result summaries, subject-wise class averages and performance distributions, with views for top students and students requiring support.'],
   ['What can the school AI assistant answer?', 'The video demonstrates questions about class attendance, absent teachers and upcoming calendar events. Answers depend on available authorized school records; the assistant also explains when requested data has not been recorded.'],
   ['How can our school see the Principal Dashboard in action?', 'Watch the embedded walkthrough on this page, then request a demo to review your school’s academic, reporting, approval and operational requirements with the EduBridge team.'],
@@ -30,7 +30,7 @@ export default function PrincipalDashboardPage({ role, linkedModules }) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: 'Principal Dashboard & School Command Center | EduBridge ERP', description, breadcrumb: { '@id': `${canonical}#breadcrumb` } },
+      { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: 'AI Principal Dashboard & School Command Center | EduBridge', description, breadcrumb: { '@id': `${canonical}#breadcrumb` } },
       { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.edubridgeerp.in/' },
         { '@type': 'ListItem', position: 2, name: 'Role Workspaces', item: 'https://www.edubridgeerp.in/roles' },
@@ -40,7 +40,7 @@ export default function PrincipalDashboardPage({ role, linkedModules }) {
     ],
   };
   return <div className="bg-white text-slate-800">
-    <SEOHead title="Principal Dashboard & School Command Center | EduBridge ERP" description={description} path="/roles/principal" />
+    <SEOHead title="AI Principal Dashboard & School Command Center | EduBridge" exactTitle description={description} path="/roles/principal" />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <Navbar />
     <main>
@@ -48,10 +48,10 @@ export default function PrincipalDashboardPage({ role, linkedModules }) {
         <div className="hero-grid absolute inset-0 opacity-25" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap gap-2 text-sm text-slate-300"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/roles">Role Workspaces</Link><span aria-hidden="true">/</span><span aria-current="page">Principal Dashboard</span></nav>
-          <span className="brand-kicker brand-kicker-dark">School leadership, connected</span>
-          <h1 className="mt-5 max-w-5xl text-4xl font-black tracking-tight md:text-6xl">Principal Dashboard &amp; <span className="gradient-text">School Command Center</span></h1>
-          <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-300">See school attendance, classroom activity, teacher performance, examination results and student well-being in one connected leadership workspace. EduBridge helps principals review school information, identify pending actions and open the records behind each insight.</p>
-          <div className="mt-8 flex flex-wrap gap-4"><Link href="/contact" className="btn-primary">Book a Principal Dashboard Demo <ArrowRight size={18}/></Link><a href="#video" className="btn-secondary-dark">Watch the walkthrough</a></div>
+          <span className="brand-kicker brand-kicker-dark">AI-powered · Everything on one desk</span>
+          <h1 className="mt-5 max-w-5xl text-4xl font-black tracking-tight md:text-6xl">AI-Powered Principal Dashboard &amp; <span className="gradient-text">School Command Center</span></h1>
+          <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-300">Everything a principal needs on one desk: attendance, live classrooms, teacher performance scores, examination results, student well-being and approvals, with an AI assistant that answers questions from school records. For schools and colleges. EduBridge helps principals review school information, identify pending actions and open the records behind each insight.</p>
+          <div className="mt-8 flex flex-wrap gap-4"><Link href="/contact" className="btn-primary">Book a Principal Dashboard Demo <ArrowRight size={18}/></Link><a href="#video" className="btn-secondary-dark">Watch the walkthrough</a><Link href="/teacher-performance-appraisal-software" className="btn-secondary-dark">Teacher performance &amp; appraisals</Link></div>
         </div>
       </section>
       <section id="video" aria-labelledby="video-heading" className="scroll-mt-24 bg-slate-50 py-12 md:py-16">
