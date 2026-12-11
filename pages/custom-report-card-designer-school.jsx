@@ -101,7 +101,7 @@ export default function CustomReportCardDesignerSchool() {
                 <p className="mt-6 max-w-3xl text-base leading-8 text-slate-300 md:text-lg">Create school-specific report cards without being locked into one rigid format. Configure branding, student information, scholastic and co-scholastic sections, grades, attendance, remarks, signatures and print-ready output while keeping the design connected with live ERP examination data.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 font-black text-white hover:bg-orange-600">Request Report Card Demo <ArrowRight size={18}/></Link>
-                  <Link href="/school-result-report-card-software" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">Explore Result Management</Link>
+                  <Link href="/school-report-card-software" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">Explore Result Management</Link>
                 </div>
               </div>
               <div className="rounded-[2rem] border border-white/10 bg-white/[.055] p-7 shadow-2xl backdrop-blur md:p-8">
@@ -142,10 +142,11 @@ export default function CustomReportCardDesignerSchool() {
                 {[
                   ['/school-exam-marks-entry-software','Marks Entry Software'],
                   ['/school-exam-scheduling-software','Exam Scheduling'],
-                  ['/modules/exam-seating','Seating Plan Software'],
+                  ['/exam-seating-plan-software','Seating Plan Software'],
                   ['/exam-invigilation-management-software','Invigilation Management'],
                   ['/school-answer-script-management-software','Answer Script Management'],
-                  ['/school-result-report-card-software','Result & Report Cards'],
+                  ['/school-report-card-software','Report Card Software'],
+                  ['/exam-result-analysis-software','Result Analysis'],
                 ].map(([href,label]) => <Link key={href} href={href} className="rounded-2xl border border-white/10 bg-white/[.055] p-5 font-black hover:bg-white/[.08] hover:text-orange-300">{label}</Link>)}
               </div>
             </div>

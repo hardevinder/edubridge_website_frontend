@@ -650,34 +650,61 @@ export const seoLandingPages = {
   },
   'school-report-card-software': {
     path: '/school-report-card-software',
-    eyebrow: 'School Report Card Software',
-    title: 'School Report Card Software for Flexible Exams & Grading | EduBridge ERP',
-    h1: 'School Report Card Software for Flexible Marks, Grades and Academic Reporting',
+    eyebrow: 'Report Card Software',
+    title: 'Report Card Software: Dynamic, CBSE & Custom Report Cards | EduBridge',
+    h1: 'Dynamic Report Card Software for Schools and Colleges',
     description:
-      'Create configurable school report cards with exam components, marks, grades, attendance, co-scholastic areas, remarks and institution branding using EduBridge ERP.',
+      'Generate dynamic report cards from marks, grades, attendance, co-scholastic areas and remarks. CBSE and custom formats, bulk PDFs, shared with parents. Book a demo.',
     intro:
-      'Report cards should reflect the school’s actual examination scheme instead of forcing every institution into one fixed template. EduBridge connects exam setup, marks, grading, attendance and student information so schools can generate configurable academic reports for different classes and assessment structures.',
-    audience: 'Schools that need configurable report cards for different classes, examination schemes, grades, co-scholastic areas and institutional branding.',
+      'Report cards should never be typed by hand. In EduBridge, report cards fill themselves from the marks, grades, attendance, co-scholastic grades and remarks already in the system. Each class and term can have its own format, CBSE or your own design, with your logo and signatures. Generate one student’s report card or the whole school’s in bulk as PDFs, and publish them to students and parents.',
+    audience: 'Principals, exam controllers, coordinators and class teachers in schools, colleges and groups of institutions.',
+    coverageHeading: 'Report cards that build themselves from your exam data.',
     highlights: [
-      'Class and term-specific report-card layouts connected with exam data',
-      'Flexible exam components for pen-paper, internal, oral and graded subjects',
-      'Marks, totals, grading rules and configurable result presentation',
-      'Co-scholastic subjects and activity-grade sections where required',
-      'Student profile, attendance, remarks and academic information on the report',
-      'Institution identity, logo, session and contact information in branded outputs',
-      'Support for pre-primary, primary and configurable higher-class report structures',
-      'Connected marks entry and examination workflows reduce duplicate report preparation',
+      'Dynamic report cards filled automatically from marks and grades',
+      'A different format for each class, term or exam',
+      'CBSE-ready formats, and your own custom designs',
+      'Scholastic and co-scholastic sections on the same report card',
+      'Grades calculated from your grade schemes',
+      'Pen-paper, internal, oral, practical and graded subjects as separate components',
+      'Attendance, teacher remarks and promotion decisions included',
+      'School or college logo, session details and signatures',
+      'Visual report card designer to change layouts without coding',
+      'Individual and bulk report card PDFs',
+      'Report cards published to students and parents',
+      'Pre-primary, primary, senior classes and college result cards',
     ],
-    keywords: ['school report card software', 'report card generator school', 'school result software', 'exam report card ERP', 'CBSE report card software', 'student progress report software'],
+    examKicker: 'How report cards work',
+    examHeading: 'From marks entry to published report card, with no retyping.',
+    examLabel: 'FEATURE',
+    examSections: [
+      { title: 'Dynamic report cards', text: 'Report cards pull marks, totals, grades, attendance and remarks straight from the exam records. When a mark is corrected, the report card is correct too.', bullets: ['Filled from exam data', 'Totals and grades calculated', 'Attendance and remarks', 'No manual typing'] },
+      { title: 'A format for every class and term', text: 'Pre-primary, primary and senior classes can each have their own layout, components and grading, and formats can be cloned and adjusted for the next term.', bullets: ['Class-wise formats', 'Term-wise layouts', 'Clone and adjust', 'Subject ordering'] },
+      { title: 'CBSE and board formats', text: 'Use CBSE-ready scholastic and co-scholastic report card formats, or set up the structure your board or institution follows.', bullets: ['CBSE-ready formats', 'Scholastic areas', 'Co-scholastic grades', 'Board-specific structures'] },
+      { title: 'Design it visually', text: 'Use the report card designer to change branding, fields, sections, grading scales and signatures without rebuilding the exam setup.', bullets: ['Logo and branding', 'Student profile fields', 'Grading scales', 'Signatures'] },
+      { title: 'Bulk PDFs and publishing', text: 'Generate report cards for one student, a section or the whole school in one go, print them, and publish them to students and parents.', bullets: ['Individual PDFs', 'Bulk PDFs', 'Print-ready output', 'Shared with parents'] },
+      { title: 'Results and analysis', text: 'The same marks give you result summaries, exports and class, subject, student and teacher-wise analysis.', bullets: ['Result summaries', 'Exports', 'Exam comparisons', 'Result analysis'] },
+    ],
+    examRelated: [
+      ['/custom-report-card-designer-school', 'Report card designer'],
+      ['/school-exam-marks-entry-software', 'Marks entry'],
+      ['/exam-result-analysis-software', 'Result analysis'],
+      ['/case-studies/custom-report-card-school', 'Report card case study'],
+      ['/school-examination-management-software', 'School exam management'],
+      ['/college-examination-management-software', 'College & university exams'],
+    ],
+    keywords: ['report card software', 'dynamic report card software', 'school report card software', 'CBSE report card software', 'report card generator', 'online report card system', 'result management software', 'college marksheet software'],
     faqs: [
-      { q: 'Can report cards be configured for different classes?', a: 'Yes. EduBridge can support different report structures, components, grading and presentation rules for different class groups and institutional requirements.' },
-      { q: 'Can report cards include co-scholastic grades and attendance?', a: 'Yes. Report-card workflows can include co-scholastic or activity-based grades, attendance, remarks and other configured student information.' },
-      { q: 'Does EduBridge support branded school report cards?', a: 'Yes. Report outputs can include institutional identity such as school name, logo, session and configured contact or profile information.' },
-      ...commonFaq,
+      { q: 'What is a dynamic report card?', a: 'A report card that fills itself from the marks, grades, attendance and remarks already in the system, instead of being typed by hand. When data changes, the report card updates.' },
+      { q: 'Do you support CBSE report card formats?', a: 'Yes. CBSE-ready scholastic and co-scholastic formats are available, and other board or institution formats can be set up.' },
+      { q: 'Can different classes have different report cards?', a: 'Yes. Each class, term or exam can have its own layout, components and grading.' },
+      { q: 'Can report cards include co-scholastic grades, attendance and remarks?', a: 'Yes. Co-scholastic grades, attendance, teacher remarks and promotion decisions can all appear on the report card.' },
+      { q: 'Can we design our own report card?', a: 'Yes. The visual report card designer lets you change branding, fields, sections, grading scales and signatures.' },
+      { q: 'Can we print report cards for the whole school at once?', a: 'Yes. Report cards are generated as PDFs for one student, a section or the whole school in one go.' },
+      { q: 'Can parents see report cards online?', a: 'Yes. Report cards can be published to students and parents as well as printed.' },
+      { q: 'Does it work for colleges?', a: 'Yes. Colleges use the same system for result cards and marksheets in their own format.' },
     ],
-    videos: [],
+    videos: ['Mrq-GG5RZnQ'],
   },
-
   'school-admission-management-software': {
     path: '/school-admission-management-software',
     eyebrow: 'School Admission Management Software & AI Entrance Tests',
@@ -1017,35 +1044,6 @@ export const seoLandingPages = {
     ],
     videos: ['jX8am6fMDHk'],
   },
-  'ai-student-performance-analysis-school': {
-    path: '/ai-student-performance-analysis-school',
-    eyebrow: 'AI Academic Analysis',
-    title: 'AI Student Performance & Academic Analysis for Schools | EduBridge',
-    h1: 'Turn Assessment Data into Clearer Student and Subject Performance Insight',
-    description:
-      'Analyze assessment and academic performance with subject-wise, student-wise and class-level insight so teachers and school leaders can identify strengths, gaps and follow-up priorities.',
-    intro:
-      'Marks are more useful when schools can quickly understand what they mean. EduBridge brings assessment, result and academic information into connected reporting and analysis workflows so authorized users can review student performance, subject patterns and areas that may need academic follow-up instead of relying only on raw mark lists.',
-    audience: 'Principals, coordinators, examination teams and teachers who want clearer academic performance insight from connected school assessment data.',
-    highlights: [
-      'Student-wise and subject-wise performance visibility from connected assessment data',
-      'Class-level patterns can help academic teams identify stronger and weaker areas',
-      'Performance bands and comparative summaries can make large result sets easier to review',
-      'Toppers, students needing support and subject-level concerns can be surfaced in analysis workflows',
-      'Assessment information stays connected with the broader student academic record',
-      'Leadership and coordinators can use role-based views for academic follow-up',
-      'AI assistance can help summarize authorized academic context while staff retain judgement',
-      'Connected ERP + LMS data reduces the need to rebuild the same analysis across separate systems',
-    ],
-    keywords: ['AI student performance analysis school', 'school academic analyzer', 'student result analysis software', 'subject wise result analysis school', 'AI school performance analytics', 'exam result analysis software school'],
-    faqs: [
-      { q: 'What can school performance analysis show?', a: 'Depending on the available assessment data, schools can review student-wise, subject-wise and class-level performance patterns, performance bands, stronger areas and students or subjects that may need follow-up.' },
-      { q: 'Is academic analysis useful only for principals?', a: 'No. Different role-based views can support principals, coordinators, examination teams and teachers, with each user seeing information appropriate to their responsibilities.' },
-      { q: 'Does AI replace academic judgement in performance analysis?', a: 'No. AI can assist with summaries or pattern visibility, but educators and school leaders should interpret the information in the context of students, teaching and institutional policy.' },
-      ...commonFaq,
-    ],
-    videos: [],
-  },
   'ai-teacher-assistant-school': {
     path: '/ai-teacher-assistant-school',
     eyebrow: 'AI Teacher Assistant',
@@ -1262,60 +1260,12 @@ export const seoLandingPages = {
   ],
   "videos": []
 },
-  "school-result-report-card-software": {
-  "path": "/school-result-report-card-software",
-  "eyebrow": "Examination Management",
-  "title": "Custom School Report Cards & Result Management Software | EduBridge",
-  "h1": "School Results and Custom Report Cards Connected to Exam Marks",
-  "description": "Generate school results and customizable report cards from marks, grades, attendance, scholastic/co-scholastic data and configured exam schemes.",
-  "intro": "Bring exam scores, component schemes, attendance and grade-based evaluations into a connected report-card process. Schools can configure approved visual layouts and publish printable outputs.",
-  "audience": "School principals, examination controllers, coordinators and teachers evaluating connected examination software.",
-  "highlights": [
-    "Custom report-card templates and cloning",
-    "Class and term-specific layouts",
-    "Marks and grade integration",
-    "Scholastic and co-scholastic sections",
-    "Attendance and teacher remarks",
-    "Subject ordering and branding",
-    "PDF report-card generation",
-    "Student results and exports"
-  ],
-  "keywords": [
-    "custom report card software school",
-    "school report card designer",
-    "school exam result management",
-    "CBSE report card software"
-  ],
-  "faqs": [
-    {
-      "q": "Can different classes use different report-card layouts?",
-      "a": "Class-specific report-card formats and configurable templates are supported."
-    },
-    {
-      "q": "Can scholastic and co-scholastic results appear together?",
-      "a": "The report-card workflow supports academic marks along with configured co-scholastic grading."
-    },
-    {
-      "q": "Does EduBridge cover the full examination lifecycle?",
-      "a": "EduBridge connects scheduling, seating plans, invigilator duties, answer-script handling, marks, results and report-card workflows in its examination module."
-    },
-    {
-      "q": "Are AI-generated examination outputs reviewed by staff?",
-      "a": "Yes. AI assistance supports planning and academic workflows; teachers and authorized examination staff retain review and final decision-making control."
-    },
-    {
-      "q": "Can schools use their own report-card designs?",
-      "a": "Schools can configure report-card layouts and grading structures according to supported template and assessment settings."
-    }
-  ],
-  "videos": []
-},
   "school-examination-management-software": {
   "path": "/school-examination-management-software",
   "eyebrow": "Examination Management",
-  "title": "Exam Management Software for Schools & Colleges | EduBridge",
-  "h1": "School Examination Management Software: From Exam Schedules to Custom Report Cards",
-  "description": "Date sheets, seating plans, invigilation, marks entry and report cards in one exam management system. See it live in a free demo.",
+  "title": "School Examination Management System & Software | EduBridge",
+  "h1": "School Examination Management System: From Date Sheets to Report Cards and Result Analysis",
+  "description": "Date sheets, seating plans, invigilation, marks entry, dynamic report cards and result analysis in one school exam system. Book a free demo.",
   "intro": "Examination operations should not depend on disconnected registers. EduBridge brings schedules, rooms, invigilation, answer-script accountability, marks and report-card workflows together. AI supports seating and academic tasks while authorized staff review important decisions.",
   "audience": "School principals, examination controllers, coordinators and teachers evaluating connected examination software.",
   "highlights": [
@@ -1326,9 +1276,11 @@ export const seoLandingPages = {
     "Marks entry, schemes and publication controls",
     "Custom report cards and results",
     "AI assessments and online tests",
+    "Class, student, subject and teacher-wise result analysis",
     "Examination spending and records"
   ],
   "keywords": [
+    "school examination management system",
     "school examination management software",
     "exam management software for schools",
     "AI exam seating plan software",
@@ -1337,6 +1289,14 @@ export const seoLandingPages = {
     "custom school report card software"
   ],
   "faqs": [
+    {
+      "q": "What is a school examination management system?",
+      "a": "It is software that runs the whole exam cycle in one place: date sheets, seating plans, invigilation, answer scripts, marks entry, report cards and result analysis."
+    },
+    {
+      "q": "Do you have exam software for colleges and universities?",
+      "a": "Yes. EduBridge also runs college and university exams, with department views for HODs, faculty invigilation and answer-script evaluation."
+    },
     {
       "q": "Can an exam controller track answer scripts after an examination?",
       "a": "The answer-script workflow supports collection, handover, reconciliation, evaluator assignment, return and rechecking records."
@@ -1441,16 +1401,190 @@ export const seoLandingPages = {
     }
   ],
   "examRelated": [
-    "/school-exam-scheduling-software",
-    "/modules/exam-seating",
-    "/exam-invigilation-management-software",
-    "/school-answer-script-management-software",
-    "/school-exam-marks-entry-software",
-    "/school-result-report-card-software",
-    "/custom-report-card-designer-school"
+    ["/school-exam-scheduling-software", "Exam date sheets"],
+    ["/exam-seating-plan-software", "Exam seating plans"],
+    ["/exam-invigilation-management-software", "Invigilator allocation"],
+    ["/school-answer-script-management-software", "Answer-script tracking"],
+    ["/school-exam-marks-entry-software", "Marks entry"],
+    ["/school-report-card-software", "Report card software"],
+    ["/custom-report-card-designer-school", "Report card designer"],
+    ["/exam-result-analysis-software", "Result analysis"],
+    ["/college-examination-management-software", "College & university exams"]
   ]
 },
 
+  'exam-result-analysis-software': {
+    path: '/exam-result-analysis-software',
+    eyebrow: 'Exam Result Analysis',
+    title: 'Exam Result Analysis Software: Class, Student & Teacher-wise | EduBridge',
+    h1: 'Exam Result Analysis: Class-wise, Student-wise, Subject-wise and Teacher-wise',
+    description:
+      'Analyse exam results class-wise, student-wise, subject-wise and teacher-wise. Compare exams, find toppers and students who need support. Book a demo.',
+    intro:
+      'Marks entered in EduBridge turn into analysis straight away, with no spreadsheets to build. Principals see how every class and subject performed, teachers see how their own classes did, and coordinators find the students who need support before the next exam. Compare one exam with another, such as PT-1 with Half-Yearly, and use AI summaries to understand the results faster.',
+    audience: 'Principals, directors, exam controllers, HODs, coordinators and teachers in schools, colleges and universities.',
+    coverageHeading: 'Every way you need to look at exam results.',
+    highlights: [
+      'Class-wise and section-wise result summaries',
+      'Subject-wise performance across classes and sections',
+      'Student-wise results with progress from one exam to the next',
+      'Teacher-wise results for the classes and subjects each teacher teaches',
+      'Exam-to-exam comparison, such as PT-1 with Half-Yearly',
+      'Toppers and students who need support',
+      'Performance bands that make large result sets easy to read',
+      'Tracking of which teachers have finished marks entry',
+      'AI summaries of results for management, reviewed by staff',
+      'CBSE Class 10 and 12 board result analysis with the free CBSE Result Analyzer',
+      'Built for schools, colleges and universities',
+      'Uses the same marks as report cards, so nothing is entered twice',
+    ],
+    examKicker: 'Ways to analyse results',
+    examHeading: 'Class, student, subject and teacher analysis from the same marks.',
+    examIntro: 'Every view is built from the marks your teachers already enter. Each person sees the analysis their role allows.',
+    examLabel: 'VIEW',
+    examSections: [
+      { title: 'Class-wise and section-wise analysis', text: 'See how each class and section performed in an exam, compare sections of the same class, and find the subjects that pulled results up or down.', bullets: ['Class and section summaries', 'Section-to-section comparison', 'Subject results within each class', 'Performance bands'] },
+      { title: 'Student-wise analysis', text: 'Follow every student across exams and subjects. Spot strong subjects, weak subjects and falling marks early, so teachers can act before the next exam.', bullets: ['Exam-to-exam progress', 'Subject strengths and gaps', 'Toppers', 'Students needing support'] },
+      { title: 'Subject-wise analysis', text: 'Compare how a subject performed across classes, sections and exams, to see where teaching or revision needs attention.', bullets: ['Subject results across classes', 'Subject trends across exams', 'Weaker subjects highlighted', 'Department view for HODs'] },
+      { title: 'Teacher-wise analysis', text: 'See the results of the classes and subjects each teacher teaches, and check whether every teacher has finished entering marks. Teaching results also feed the Teacher Performance dashboard.', bullets: ['Results by teacher', 'Marks-entry completion', 'Teaching result snapshots', 'Teacher Performance dashboard'] },
+      { title: 'AI summaries for leadership', text: 'AI summarises the results and points out the classes, subjects and students that need attention. Principals and coordinators review the findings and decide what to do next.', bullets: ['AI result summaries', 'Attention areas flagged', 'Staff review every insight', 'Role-based access'] },
+      { title: 'CBSE board result analysis', text: 'Upload the official CBSE Class 10 or 12 result TXT file and get instant summaries, toppers, stream detection and subject-wise performance with the free CBSE Result Analyzer.', bullets: ['Official TXT file upload', 'Toppers and summaries', 'Stream detection', 'Free to use'] },
+    ],
+    examRelated: [
+      ['/school-exam-marks-entry-software', 'Marks entry'],
+      ['/school-report-card-software', 'Report card software'],
+      ['/modules/teacher-performance', 'Teacher performance'],
+      ['/cbse-analyzer', 'Free CBSE Result Analyzer'],
+      ['/school-examination-management-software', 'School exam management'],
+      ['/college-examination-management-software', 'College & university exams'],
+    ],
+    keywords: ['exam result analysis software', 'student performance analysis software', 'class wise result analysis', 'subject wise result analysis', 'teacher wise result analysis', 'school result analysis software', 'college result analysis software'],
+    faqs: [
+      { q: 'What is exam result analysis software?', a: 'It turns exam marks into summaries and comparisons by class, section, subject, student and teacher, so schools and colleges can see what went well and which students need help.' },
+      { q: 'Can we see class-wise and section-wise results?', a: 'Yes. Every class and section gets a result summary, and you can compare sections of the same class subject by subject.' },
+      { q: 'Can we compare one exam with another?', a: 'Yes. You can compare exams such as PT-1 and Half-Yearly for each student, class and subject to see who improved and who slipped.' },
+      { q: 'Is there teacher-wise result analysis?', a: 'Yes. You can see the results of the classes and subjects each teacher teaches, and whether each teacher has completed marks entry. These results also feed the Teacher Performance dashboard.' },
+      { q: 'Do we need to enter marks separately for analysis?', a: 'No. The analysis uses the same marks teachers enter for report cards, so it is ready as soon as marks are entered.' },
+      { q: 'Does it work for colleges and universities?', a: 'Yes. Colleges and universities get the same class, subject, student and faculty-wise analysis, and HODs can review their own department.' },
+      { q: 'How does AI help with result analysis?', a: 'AI summarises results and highlights classes, subjects and students that need attention. Staff review every insight and make the decisions.' },
+      { q: 'Can we analyse CBSE board results?', a: 'Yes. The free CBSE Result Analyzer reads the official Class 10 or 12 result TXT file and gives summaries, toppers, stream detection and subject-wise performance.' },
+    ],
+    videos: ['Mrq-GG5RZnQ', 'ObbbYkWbT5U'],
+  },
+  'exam-seating-plan-software': {
+    path: '/exam-seating-plan-software',
+    eyebrow: 'Exam Seating Plan Software',
+    title: 'Exam Seating Plan Software & Generator for Schools & Colleges | EduBridge',
+    h1: 'Exam Seating Plan Generator for Schools, Colleges and Universities',
+    description:
+      'Create exam seating plans in minutes: room-wise allocation, mixed-class seating, invigilator duties, printable seating charts and seats on mobile. Book a demo.',
+    intro:
+      'Building a seating plan by hand takes days and still leads to mistakes. EduBridge builds it from your exam schedule, students and rooms: it fills each room up to its capacity, avoids seating students of the same class together, assigns invigilators and gives you printable seating charts. You can change any seat before publishing, and students can see their seat on mobile.',
+    audience: 'Exam controllers, exam cells, principals and coordinators in schools, colleges and universities.',
+    coverageHeading: 'Seating plans that are fast, fair and ready to print.',
+    highlights: [
+      'Seating plans generated from the exam schedule, students and rooms',
+      'Room capacity respected for every room and session',
+      'Rules to avoid students of the same class sitting together',
+      'AI-assisted seating analysis to catch problems before exam day',
+      'Change any seat manually before publishing',
+      'Printable seating charts and seating-plan PDFs',
+      'Seat assignments shown to students on mobile',
+      'Invigilators allocated to rooms and sessions',
+      'Invigilator tools for exam attendance and student verification',
+      'Audit history of every change to the plan',
+      'Works for school, college and university exams with many rooms',
+      'Connected with answer-script collection after the exam',
+    ],
+    examKicker: 'How it works',
+    examHeading: 'From exam schedule to printed seating chart.',
+    examIntro: 'The seating plan uses the students, rooms and schedule already in EduBridge, so there is nothing to copy from spreadsheets.',
+    examSections: [
+      { title: 'Set up rooms and capacity', text: 'Add your exam rooms and how many students each can seat. The same rooms are reused for every exam.', bullets: ['Exam rooms', 'Room capacity', 'Reusable for every exam', 'Schools, colleges and universities'] },
+      { title: 'Generate the seating plan', text: 'Choose the exam and session. EduBridge places students room by room, keeps within capacity and mixes classes so students of the same class do not sit together.', bullets: ['Room-wise allocation', 'Mixed-class seating', 'Uses the exam schedule', 'AI-assisted analysis'] },
+      { title: 'Review and adjust', text: 'Check the plan room by room and move any student by hand, for example for medical needs. Every change is recorded.', bullets: ['Manual seat changes', 'Room-by-room review', 'Change history', 'Checked before publishing'] },
+      { title: 'Assign invigilators', text: 'Allocate invigilators to rooms and sessions, avoiding clashes. Invigilators see and acknowledge their duty.', bullets: ['Room-wise duties', 'Clash-aware allocation', 'Duty acknowledgement', 'Duty charts'] },
+      { title: 'Publish and print', text: 'Print seating charts and seating-plan PDFs for notice boards and rooms, and publish seats so students can see them on mobile.', bullets: ['Printable seating charts', 'Seating-plan PDFs', 'Seats on mobile', 'Ready in minutes'] },
+      { title: 'On exam day and after', text: 'Invigilators mark exam attendance and verify students in their room. After the exam, answer scripts are collected room by room and tracked to the evaluators.', bullets: ['Exam attendance', 'Student verification', 'Room-wise script collection', 'Connected to evaluation'] },
+    ],
+    examRelated: [
+      ['/exam-invigilation-management-software', 'Invigilator allocation'],
+      ['/school-exam-scheduling-software', 'Exam date sheets'],
+      ['/school-answer-script-management-software', 'Answer-script tracking'],
+      ['/school-examination-management-software', 'School exam management'],
+      ['/college-examination-management-software', 'College & university exams'],
+    ],
+    keywords: ['exam seating plan software', 'exam seating arrangement software', 'seating plan generator for exams', 'school exam seating plan', 'college exam seating arrangement', 'university exam seating plan software', 'invigilator allocation software'],
+    faqs: [
+      { q: 'What is exam seating plan software?', a: 'It creates exam seating arrangements automatically from your students, rooms and exam schedule, and prints seating charts, instead of preparing them by hand in spreadsheets.' },
+      { q: 'How long does it take to make a seating plan?', a: 'Minutes. EduBridge generates the plan from data already in the system, and you only review and adjust it.' },
+      { q: 'Can students of the same class be kept apart?', a: 'Yes. Seating rules avoid placing students of the same class next to each other, which reduces copying.' },
+      { q: 'Can we change seats after the plan is generated?', a: 'Yes. You can move any student by hand before publishing, and every change is kept in the audit history.' },
+      { q: 'Can students see their seat on mobile?', a: 'Yes. Once published, students can see their room and seat on mobile.' },
+      { q: 'Does it assign invigilators too?', a: 'Yes. Invigilators are allocated to rooms and sessions without clashes, acknowledge their duty, and mark exam attendance in their room.' },
+      { q: 'Is it suitable for colleges and universities with many rooms?', a: 'Yes. It handles many rooms, sessions and classes at once, which is where manual seating plans take the longest.' },
+      { q: 'Can we print seating charts?', a: 'Yes. You can print room-wise seating charts and download seating-plan PDFs.' },
+    ],
+    videos: ['JGlX1PpvmOI', 'ObbbYkWbT5U'],
+  },
+  'college-examination-management-software': {
+    path: '/college-examination-management-software',
+    eyebrow: 'College & University Examination Management',
+    title: 'Examination Management System for Colleges & Universities | EduBridge',
+    h1: 'Examination Management System for Colleges and Universities',
+    description:
+      'Run college and university exams in one system: date sheets, seating plans, invigilation, answer-script evaluation, marks, results and analysis. Book a demo.',
+    intro:
+      'College and university exams involve many departments, classes, rooms, faculty and evaluators. EduBridge connects the whole cycle in one system: date sheets, seating plans across rooms, faculty invigilation duties, answer-script tracking from the exam hall to the evaluator, marks entry with locking, results and analysis. The exam controller sees every stage, and each HOD sees their own department.',
+    audience: 'Controllers of examinations, exam cells, registrars, principals, HODs and faculty in colleges, universities and groups of institutions.',
+    coverageHeading: 'The complete exam cycle for colleges and universities.',
+    highlights: [
+      'Terms and grade schemes set up to match your exam pattern',
+      'Theory, practical and internal assessment as separate components',
+      'Date sheets for every class and subject, published to students',
+      'Seating plans across many rooms with mixed-class seating',
+      'Faculty invigilation duties with acknowledgement and exam attendance',
+      'Answer scripts tracked from the hall to evaluators, with returns and rechecks',
+      'Marks entry by faculty with access control, Excel import and locking',
+      'Results and printable result cards and marksheets as PDFs',
+      'Class, subject, student and faculty-wise result analysis',
+      'Department and HOD views of exams and results',
+      'Online tests and computer-based tests (CBT) with AI question generation',
+      'Roll numbers, promotion decisions and exam expenses in the same system',
+    ],
+    examKicker: 'Complete examination cycle',
+    examHeading: 'Plan, conduct, evaluate and publish college exams in one system.',
+    examSections: [
+      { title: 'Exam setup', text: 'Configure terms, grade schemes and assessment components such as theory, practical and internal assessment to match how your college or university examines students.', bullets: ['Terms and grade schemes', 'Assessment components', 'Roll numbers', 'Exam schemes'] },
+      { title: 'Date sheets and schedules', text: 'Create exam schedules for every class and subject, make bulk changes and publish the date sheet to students.', bullets: ['Class and subject schedules', 'Bulk date changes', 'Import and export', 'Published to students'] },
+      { title: 'Seating plans and invigilation', text: 'Generate seating plans across all exam rooms, then allocate faculty invigilators without clashes. Invigilators acknowledge duties and mark exam attendance.', bullets: ['Multi-room seating plans', 'Mixed-class seating', 'Faculty duty allocation', 'Exam attendance'] },
+      { title: 'Answer-script evaluation', text: 'Track answer scripts from room-wise collection through bundles and handover to evaluators, checking progress, returns and rechecks.', bullets: ['Room-wise collection', 'Evaluator handover', 'Checking progress', 'Returns and rechecks'] },
+      { title: 'Marks entry and locking', text: 'Faculty enter marks for their own subjects and components only. Import from Excel, review, and lock marks once approved, with a full audit history.', bullets: ['Faculty-wise access', 'Excel import and export', 'Review and locking', 'Audit history'] },
+      { title: 'Results and marksheets', text: 'Generate results and printable result cards or marksheets in your format, for one student or a whole class, and publish them to students.', bullets: ['Custom result formats', 'Bulk PDFs', 'Remarks and promotion decisions', 'Published to students'] },
+      { title: 'Result analysis', text: 'See results class-wise, subject-wise, student-wise and faculty-wise, compare exams and find students who need support. HODs review their own department.', bullets: ['Class and subject analysis', 'Student progress', 'Faculty-wise results', 'Department views'] },
+      { title: 'Online exams and AI', text: 'Run online tests and computer-based tests, create questions with AI assistance, and keep faculty in control of every question and evaluation.', bullets: ['Online tests and CBT', 'AI question generation', 'Faculty review', 'Automatic results for objective questions'] },
+    ],
+    examRelated: [
+      ['/exam-seating-plan-software', 'Exam seating plans'],
+      ['/exam-invigilation-management-software', 'Invigilator allocation'],
+      ['/school-answer-script-management-software', 'Answer-script tracking'],
+      ['/exam-result-analysis-software', 'Result analysis'],
+      ['/school-report-card-software', 'Result cards and marksheets'],
+      ['/college-erp', 'College management software'],
+    ],
+    keywords: ['college examination management system', 'university examination management system', 'exam management software for colleges', 'college exam software', 'university exam management software', 'answer script evaluation software', 'exam cell software'],
+    faqs: [
+      { q: 'Is EduBridge exam software suitable for colleges and universities?', a: 'Yes. It handles many departments, classes, rooms, faculty and evaluators, with a complete view for the exam controller and department views for HODs.' },
+      { q: 'Can we set it up for our own exam pattern?', a: 'Yes. Terms, grade schemes and assessment components such as theory, practical and internal assessment are configured to match how your institution examines students.' },
+      { q: 'Can we track answer scripts sent to evaluators?', a: 'Yes. Answer scripts are tracked from room-wise collection through bundles and handover to evaluators, with checking progress, returns and rechecks.' },
+      { q: 'How are faculty invigilation duties handled?', a: 'Faculty are allocated to rooms and sessions without clashes. They acknowledge duties and mark exam attendance in their room.' },
+      { q: 'Can faculty only enter marks for their own subjects?', a: 'Yes. Marks access is controlled by subject and component, marks can be locked after approval, and every change is recorded.' },
+      { q: 'Can we print marksheets and result cards?', a: 'Yes. Results are generated in your format as PDFs, for one student or a whole class at once.' },
+      { q: 'Does it support online and computer-based exams?', a: 'Yes. You can run online tests and CBT, create questions with AI assistance and get automatic results for objective questions.' },
+      { q: 'Can HODs see their department’s exam results?', a: 'Yes. HODs get department views, and results can be analysed class-wise, subject-wise, student-wise and faculty-wise.' },
+    ],
+    videos: ['ObbbYkWbT5U', 'Mrq-GG5RZnQ'],
+  },
   /* INVENTORY_SEO_START:school-college-inventory-management-software */
   "school-college-inventory-management-software": {
   "eyebrow": "School & College Inventory Management",

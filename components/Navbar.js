@@ -19,6 +19,8 @@ const popularModules = [
   ['Examination Management', '/roles/examination'],
   ['HOD & Department Management', '/roles/hod'],
   ['Exam Management', '/school-examination-management-software'],
+  ['Exam Result Analysis', '/exam-result-analysis-software'],
+  ['Report Card Software', '/school-report-card-software'],
   ['Fees & Payments', '/modules/fee-management'],
   ['HR & Payroll', '/modules/payroll'],
   ['Transport Management', '/school-college-transport-management-software'],
