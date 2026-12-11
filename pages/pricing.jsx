@@ -39,19 +39,23 @@ const faqs = [
   { q: 'Can we see it before we pay?', a: 'Yes. Book a free demo and we’ll show EduBridge with your school’s workflows.' },
 ];
 
-const productSchema = {
+const softwareSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
+  '@type': 'SoftwareApplication',
   name: 'EduBridge ERP',
-  description,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web, Android, iOS',
   url: `${base}${path}`,
-  brand: { '@type': 'Brand', name: 'EduBridge ERP' },
+  image: `${base}/og-image.png`,
+  description,
+  provider: { '@id': `${base}/#organization` },
   offers: {
     '@type': 'Offer',
     price: '10000',
     priceCurrency: 'INR',
-    description: 'Per month, up to 1,000 students',
+    availability: 'https://schema.org/InStock',
     url: `${base}${path}`,
+    description: 'Per month, up to 1,000 students',
   },
 };
 
@@ -69,7 +73,7 @@ export default function Pricing() {
   return (
     <div className="bg-white text-slate-800">
       <SEOHead title={title} description={description} path={path} keywords={['school ERP pricing', 'school management software price', 'school ERP cost India', 'EduBridge pricing']} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <Navbar />

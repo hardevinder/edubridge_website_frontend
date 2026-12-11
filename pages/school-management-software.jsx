@@ -76,11 +76,13 @@ const softwareSchema = {
   applicationCategory: 'EducationalApplication',
   applicationSubCategory: 'School Management Software',
   operatingSystem: 'Web, Android, iOS',
+  image: `${base}/og-image.png`,
   description,
   offers: {
     '@type': 'Offer',
     price: '10000',
     priceCurrency: 'INR',
+    availability: 'https://schema.org/InStock',
     description: 'Per month, up to 1,000 students, all modules and branded apps included',
   },
   provider: {
