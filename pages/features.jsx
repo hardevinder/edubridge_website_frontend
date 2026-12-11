@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import {
-  ArrowRight, BookOpen, Building2, Bus, CheckCircle2, ClipboardList, Cpu, GraduationCap, Landmark,
-  Layers3, MessagesSquare, ShieldCheck, Smartphone, Sparkles, UserPlus, Users, Warehouse,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, Cpu, Layers3, ShieldCheck, Smartphone, Sparkles } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
@@ -13,11 +10,8 @@ import RoleCatalog from '../components/RoleCatalog';
 import SEOHead from '../components/SEOHead';
 import { moduleCategories, modules } from '../data/moduleCatalog';
 import { roles } from '../data/roleCatalog';
+import { catIcons } from '../components/moduleIcons';
 
-const catIcons = {
-  platform: Building2, academics: BookOpen, exams: ClipboardList, students: GraduationCap, admissions: UserPlus,
-  finance: Landmark, hr: Users, transport: Bus, operations: Warehouse, communication: MessagesSquare, 'ai-apps': Sparkles,
-};
 
 const pillars = [
   [Cpu, 'AI-assisted', 'Generate, improve, evaluate and surface useful insights while keeping educators in control.'],

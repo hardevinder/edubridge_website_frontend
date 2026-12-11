@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, FileText, Layers3, Palette, School, Settings2, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Baby, CheckCircle2, FileText, GraduationCap, Layers3, Palette, Settings2, Sparkles } from 'lucide-react';
+import { PrePrimaryCard, ScaledA4, SeniorCard } from '../components/ReportCardMockups';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
@@ -63,6 +66,90 @@ const faqs = [
   { q: 'Is this useful for CBSE and other school formats?', a: 'Yes. The flexible design is intended for institutions that need school-specific reporting structures, including CBSE-style and other configured academic formats.' },
 ];
 
+const designs = [
+  {
+    id: 'pre', label: 'Pre-Primary', sub: 'Nursery to UKG', icon: Baby, defaultAccent: '#ec4899',
+    swatches: ['#ec4899', '#8b5cf6', '#0ea5e9', '#22c55e', '#f97316'],
+    points: ['Colourful, child-friendly layout', 'Development domains graded component by component', 'Pen-paper marks alongside activity grades', 'Attendance and health details (height, weight, dental, vision)', 'Grading key and class teacher’s remarks'],
+  },
+  {
+    id: 'senior', label: 'Senior', sub: 'CBSE-style, Classes 1 to 12', icon: GraduationCap, defaultAccent: '#1e3a8a',
+    swatches: ['#1e3a8a', '#7f1d1d', '#14532d', '#4c1d95', '#0f172a'],
+    points: ['External and internal assessment columns (PT, HY, NSM, PAW, EI, CRD)', 'Subject totals and grades calculated automatically', 'Co-scholastic areas in a separate section', 'Subject-wise growth chart', 'Attendance, BMI, marks and percentage in one band'],
+  },
+];
+
+function HeroStack() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="relative mx-auto h-[460px] w-full max-w-[520px] sm:h-[560px]">
+      <motion.div className="absolute right-0 top-0 w-[62%] rotate-6 overflow-hidden rounded-xl shadow-2xl shadow-black/60 ring-1 ring-white/10" initial={{ opacity: 0, x: 40 }} animate={reduce ? { opacity: 1, x: 0 } : { opacity: 1, x: 0, y: [0, -8, 0] }} transition={reduce ? { duration: 0.6 } : { opacity: { duration: 0.8 }, x: { duration: 0.8 }, y: { duration: 6, repeat: Infinity, ease: 'easeInOut' } }}>
+        <ScaledA4><SeniorCard /></ScaledA4>
+      </motion.div>
+      <motion.div className="absolute bottom-0 left-0 w-[62%] -rotate-3 overflow-hidden rounded-xl shadow-[0_30px_90px_-10px_rgba(249,115,22,.5)] ring-1 ring-white/10" initial={{ opacity: 0, x: -40 }} animate={reduce ? { opacity: 1, x: 0 } : { opacity: 1, x: 0, y: [0, 8, 0] }} transition={reduce ? { duration: 0.6 } : { opacity: { duration: 0.8, delay: 0.15 }, x: { duration: 0.8, delay: 0.15 }, y: { duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 } }}>
+        <ScaledA4><PrePrimaryCard /></ScaledA4>
+      </motion.div>
+      <span className="absolute left-[56%] top-[44%] z-10 hidden items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white shadow-xl backdrop-blur-xl sm:flex"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-500"><FileText size={14} /></span>Generated from ERP marks</span>
+    </div>
+  );
+}
+
+function DesignGallery() {
+  const [active, setActive] = useState('pre');
+  const [school, setSchool] = useState('Your School Name');
+  const [accents, setAccents] = useState({ pre: designs[0].defaultAccent, senior: designs[1].defaultAccent });
+  const d = designs.find((x) => x.id === active);
+  const accent = accents[active];
+  const name = school.trim() || 'Your School Name';
+  return (
+    <section id="designs" className="scroll-mt-20 bg-slate-950 pb-16 text-white md:pb-24">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="border-t border-white/10 pt-16 md:pt-24">
+          <div className="max-w-3xl">
+            <span className="brand-kicker brand-kicker-dark">Sample designs</span>
+            <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">Try it with <span className="gradient-text">your school’s name.</span></h2>
+            <p className="mt-4 leading-7 text-slate-400">Two formats schools use with EduBridge today. Switch between them, type your school’s name and pick a colour. The students and marks shown are sample data.</p>
+          </div>
+          <div className="mt-10 grid gap-10 lg:grid-cols-[.85fr_1.15fr]">
+            <div>
+              <div className="grid grid-cols-2 gap-2" role="tablist">
+                {designs.map((x) => {
+                  const I = x.icon;
+                  const on = x.id === active;
+                  return (
+                    <button key={x.id} type="button" role="tab" aria-selected={on} onClick={() => setActive(x.id)} className={`relative rounded-2xl px-4 py-3 text-left transition ${on ? 'text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
+                      {on && <motion.span layoutId="rc-tab" className="absolute inset-0 rounded-2xl border border-orange-400/40 bg-orange-500/15" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+                      <span className="relative flex items-center gap-2 text-sm font-black"><I size={17} className={on ? 'text-orange-400' : ''} />{x.label}</span>
+                      <span className="relative mt-0.5 block text-xs font-semibold text-slate-400">{x.sub}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <label htmlFor="rc-school" className="mt-8 block text-xs font-black uppercase tracking-widest text-slate-400">School name</label>
+              <input id="rc-school" value={school} maxLength={34} onChange={(e) => setSchool(e.target.value)} className="mt-2 w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 font-bold text-white outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-500/20" />
+              <p className="mt-6 text-xs font-black uppercase tracking-widest text-slate-400">Theme colour</p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                {d.swatches.map((c) => <button key={c} type="button" onClick={() => setAccents({ ...accents, [active]: c })} aria-label={`Use colour ${c}`} aria-pressed={accent === c} className={`h-10 w-10 rounded-full ring-offset-2 ring-offset-slate-950 transition hover:scale-110 ${accent === c ? 'ring-2 ring-white' : ''}`} style={{ background: c }} />)}
+              </div>
+              <ul className="mt-8 space-y-3">
+                {d.points.map((p) => <li key={p} className="flex gap-3 text-sm font-semibold leading-6 text-slate-200"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-orange-400" />{p}</li>)}
+              </ul>
+            </div>
+            <div className="relative">
+              <div aria-hidden className="absolute inset-0 m-auto h-3/4 w-3/4 rounded-full blur-3xl transition-colors duration-500" style={{ background: `${accent}55` }} />
+              <AnimatePresence mode="wait">
+                <motion.div key={active} initial={{ opacity: 0, y: 20, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4 }} className="relative mx-auto max-w-[640px] overflow-hidden rounded-xl shadow-2xl shadow-black/60 ring-1 ring-white/10">
+                  <ScaledA4>{active === 'pre' ? <PrePrimaryCard school={name} accent={accent} /> : <SeniorCard school={name} accent={accent} />}</ScaledA4>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function CustomReportCardDesignerSchool() {
   const pageUrl = `${base}${path}`;
   const faqSchema = {
@@ -92,29 +179,28 @@ export default function CustomReportCardDesignerSchool() {
 
       <main>
         <section className="relative overflow-hidden bg-slate-950 py-16 text-white md:py-24">
-          <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_15%,#f97316_0,transparent_32%),radial-gradient(circle_at_85%_20%,#38bdf8_0,transparent_28%)]" />
-          <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/25 bg-orange-400/10 px-4 py-2 text-xs font-black uppercase tracking-[.15em] text-orange-300"><Sparkles size={14}/> Custom Report Cards</div>
-            <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr]">
-              <div>
-                <h1 className="max-w-5xl text-4xl font-black leading-[1.04] tracking-[-.04em] md:text-6xl">Custom Report Card Designer with Visual Editing for Schools</h1>
-                <p className="mt-6 max-w-3xl text-base leading-8 text-slate-300 md:text-lg">Create school-specific report cards without being locked into one rigid format. Configure branding, student information, scholastic and co-scholastic sections, grades, attendance, remarks, signatures and print-ready output while keeping the design connected with live ERP examination data.</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 font-black text-white hover:bg-orange-600">Request Report Card Demo <ArrowRight size={18}/></Link>
-                  <Link href="/school-report-card-software" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">Explore Result Management</Link>
-                </div>
+          <div className="hero-grid absolute inset-0" />
+          <div className="hero-glow hero-glow-one" />
+          <div className="hero-glow hero-glow-two" />
+          <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.05fr_.95fr]">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+              <span className="brand-kicker brand-kicker-dark"><Sparkles size={13} className="mr-1.5" />Custom Report Cards</span>
+              <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">Custom Report Card Designer <span className="gradient-text">with Visual Editing for Schools</span></h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">Create school-specific report cards without being locked into one rigid format. Configure branding, student information, scholastic and co-scholastic sections, grades, attendance, remarks, signatures and print-ready output while keeping the design connected with live ERP examination data.</p>
+              <div className="mt-7 flex flex-wrap gap-2">
+                {['Pre-Primary, Primary & Senior formats', 'Your logo & colours', 'Print-ready A4 PDFs'].map((x) => <span key={x} className="pill-dark flex items-center gap-1.5"><CheckCircle2 size={13} className="text-orange-400" />{x}</span>)}
               </div>
-              <div className="rounded-[2rem] border border-white/10 bg-white/[.055] p-7 shadow-2xl backdrop-blur md:p-8">
-                <div className="flex items-center gap-3 text-orange-300"><School size={20}/><span className="text-xs font-black uppercase tracking-[.16em]">School-specific design</span></div>
-                <h2 className="mt-5 text-2xl font-black">One ERP. Different report-card formats.</h2>
-                <p className="mt-3 leading-7 text-slate-300">Pre-Primary, Primary and higher classes can require very different result presentation. EduBridge is designed to support those differences without disconnecting the report from examination data.</p>
-                <div className="mt-7 space-y-4">
-                  {features.slice(0, 5).map((item) => <div key={item} className="flex gap-3 text-sm leading-6 text-slate-200"><CheckCircle2 className="mt-1 shrink-0 text-orange-400" size={17}/><span>{item}</span></div>)}
-                </div>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link href="/contact" className="btn-primary">Request Report Card Demo <ArrowRight size={18} /></Link>
+                <a href="#designs" className="btn-secondary-dark">See sample designs</a>
               </div>
-            </div>
+            </motion.div>
+            <HeroStack />
           </div>
         </section>
+
+        <DesignGallery />
 
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">

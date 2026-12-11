@@ -47,7 +47,7 @@ export default function Navbar() {
             <img src="/logo.png" alt="EduBridge ERP" className="h-11 w-auto" />
           </Link>
 
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex">
             <div className="relative" onMouseEnter={() => setProductsOpen(true)} onMouseLeave={() => setProductsOpen(false)}>
               <button className="nav-link flex items-center gap-1.5">Platform <ChevronDown size={16} /></button>
               <div className={`absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
@@ -82,21 +82,22 @@ export default function Navbar() {
             <Link href="/features" className="nav-link">Features</Link>
             <Link href="/case-studies" className="nav-link">Case Studies</Link>
             <Link href="/mobile-app" className="nav-link">Mobile Apps</Link>
+            <Link href="/custom-report-card-designer-school" className="nav-link">Report Cards</Link>
             <Link href="/pricing" className="nav-link">Pricing</Link>
             <Link href="/contact" className="nav-link">Contact</Link>
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             <button onClick={() => setDemoOpen(true)} className="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600">Request Demo</button>
           </div>
 
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-800 lg:hidden" aria-label="Open menu">
+          <button onClick={() => setMobileOpen(!mobileOpen)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-800 xl:hidden" aria-label="Open menu">
             {mobileOpen ? <X /> : <Menu />}
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-slate-100 bg-white px-5 pb-6 pt-4 lg:hidden">
+          <div className="border-t border-slate-100 bg-white px-5 pb-6 pt-4 xl:hidden">
             <div className="mx-auto max-w-7xl space-y-1">
               <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Explore EduBridge</p>
               {[
@@ -112,6 +113,8 @@ export default function Navbar() {
                 ['QuestionForge AI', '/questionforge'],
                 ['Branded iOS & Android Apps', '/modules/branded-mobile-apps'],
                 ['Health & Physical Education', '/health-physical-education-software'],
+                ['Mobile Apps', '/mobile-app'],
+                ['Custom Report Cards', '/custom-report-card-designer-school'],
                 ['Features', '/features'],
                 ['Case Studies', '/case-studies'],
                 ['Pricing', '/pricing'],
