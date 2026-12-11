@@ -23,6 +23,7 @@ const groups = [
       ['Examination Management', '/roles/examination'],
       ['HOD & Department Management', '/roles/hod'],
       ['Admission CRM for Schools & Colleges', '/admission-crm'],
+      ['Fee Management Software', '/school-fee-management-software'],
       ['School Exam Management', '/school-examination-management-software'],
       ['Library', '/library'],
       ['AI-Powered LMS', '/lms'],

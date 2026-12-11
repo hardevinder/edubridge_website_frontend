@@ -22,7 +22,7 @@ const popularModules = [
   ['Exam Management', '/school-examination-management-software'],
   ['Exam Result Analysis', '/exam-result-analysis-software'],
   ['Report Card Software', '/school-report-card-software'],
-  ['Fees & Payments', '/modules/fee-management'],
+  ['Fee Management', '/school-fee-management-software'],
   ['HR & Payroll', '/modules/payroll'],
   ['Transport Management', '/school-college-transport-management-software'],
   ['Live Bus Tracking', '/modules/live-bus-tracking'],

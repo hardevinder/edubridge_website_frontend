@@ -256,8 +256,8 @@ export default function SearchLandingPage({ data }) {
             <div className="mx-auto max-w-7xl px-5 md:px-8">
               <div className="max-w-4xl">
                 <span className="brand-kicker">Fee collection workflows in detail</span>
-                <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">From fee setup and online payments to pending dues and collection reports.</h2>
-                <p className="mt-5 leading-7 text-slate-600">Explore how EduBridge connects school accounts, student records and transport collections.</p>
+                <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">From fee setup, online payments and reminders to pending dues and reports.</h2>
+                <p className="mt-5 leading-7 text-slate-600">See how EduBridge connects school and college accounts, student records and transport collections.</p>
               </div>
               <div className="mt-10 grid gap-6 md:grid-cols-2">
                 {data.feeSections.map((section) => (
@@ -309,6 +309,14 @@ export default function SearchLandingPage({ data }) {
                   </article>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {!data.examSections?.length && data.examRelated?.length > 0 && (
+          <section className="pb-16" aria-label={data.examRelatedHeading || 'Related features'}>
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <div className="rounded-3xl bg-slate-950 p-7 text-white"><h2 className="text-xl font-black">{data.examRelatedHeading || 'Related features'}</h2><div className="mt-5 flex flex-wrap gap-3">{data.examRelated.map(([path, label]) => <Link key={path} href={path} className="rounded-xl border border-white/20 px-4 py-3 text-sm font-bold text-white hover:bg-white/10">{label} →</Link>)}</div></div>
             </div>
           </section>
         )}

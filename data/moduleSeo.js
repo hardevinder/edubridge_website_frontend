@@ -5,6 +5,20 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  'fee-management': {
+    canonicalPath: '/school-fee-management-software',
+    mainPage: { href: '/school-fee-management-software', label: 'See the full Fee Management Software overview' },
+  },
+  'online-fee-payments': {
+    title: 'Online Fee Payment System for Schools & Colleges (HDFC, PayU) | EduBridge',
+    description: 'Parents pay school and college fees online from the app or web through HDFC SmartGateway or PayU, with automatic reconciliation and instant receipts.',
+    mainPage: { href: '/school-fee-management-software', label: 'See the full Fee Management Software overview' },
+  },
+  'fee-reports': {
+    title: 'School Fee Reports: Day-wise, Class-wise, Dues & Fee-head | EduBridge',
+    description: 'Day collection, class-wise, fee-head-wise and mode-wise reports, student dues, concessions and cancelled receipts, exported to Excel or PDF.',
+    mainPage: { href: '/school-fee-management-software', label: 'See the full Fee Management Software overview' },
+  },
   'inventory': {
     canonicalPath: '/school-college-inventory-management-software',
     mainPage: { href: '/school-college-inventory-management-software', label: 'See the full Inventory Management Software overview' },

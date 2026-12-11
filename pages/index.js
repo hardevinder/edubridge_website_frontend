@@ -55,7 +55,7 @@ const keyModules = [
     icon: Landmark,
     title: 'Admissions & Finance',
     desc: 'Enquiries, admissions, fee structures, collections, online payments, concessions, dues and management-ready financial reporting.',
-    href: '/modules/fee-management',
+    href: '/school-fee-management-software',
   },
   {
     icon: UsersRound,
