@@ -24,6 +24,8 @@ const groups = [
       ['HOD & Department Management', '/roles/hod'],
       ['Admission CRM for Schools & Colleges', '/admission-crm'],
       ['Fee Management Software', '/school-fee-management-software'],
+      ['HR & Payroll Software', '/school-hr-payroll-software'],
+      ['Student Health & PE Records', '/health-physical-education-software'],
       ['School Exam Management', '/school-examination-management-software'],
       ['Library', '/library'],
       ['AI-Powered LMS', '/lms'],

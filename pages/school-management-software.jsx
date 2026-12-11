@@ -32,7 +32,7 @@ const areas = [
   [ClipboardCheck, 'Examinations', 'Date sheets, exam seating plans, invigilation duties, answer-script tracking, marks entry with locking, and CBSE-ready report cards in your own format.', '/school-examination-management-software'],
   [Landmark, 'Fees & finance', 'Fee structures and fee heads, concessions, online payments, receipts, dues reminders and a fee ledger for every student.', '/school-fee-management-software'],
   [BusFront, 'Transport & safety', 'Routes and stops, live GPS bus tracking, pickup and drop attendance, transport fees and parent alerts.', '/school-college-transport-management-software'],
-  [UsersRound, 'HR & operations', 'Staff records, leave, payroll and payslips, library, inventory, visitor management and gate passes.', '/modules/employee-management'],
+  [UsersRound, 'HR & operations', 'Staff records, leave, payroll and payslips, library, inventory, visitor management and gate passes.', '/school-hr-payroll-software'],
   [Megaphone, 'Communication', 'Circulars, push notifications and WhatsApp Business messages to parents, students and staff.', '/school-communication-software'],
   [Layers3, 'Leadership', 'Principal and HOD dashboards, approvals, teacher performance and AI insights such as attendance dips flagged early.', '/roles/principal'],
 ];

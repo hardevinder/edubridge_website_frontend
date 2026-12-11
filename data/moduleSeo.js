@@ -5,6 +5,32 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  'employee-management': {
+    canonicalPath: '/school-hr-payroll-software',
+    mainPage: { href: '/school-hr-payroll-software', label: 'See the full HR & Payroll Software overview' },
+  },
+  'payroll': {
+    canonicalPath: '/school-hr-payroll-software',
+    mainPage: { href: '/school-hr-payroll-software', label: 'See the full HR & Payroll Software overview' },
+  },
+  'employee-attendance': {
+    title: 'Staff Attendance Management System for Schools & Colleges | EduBridge',
+    description: 'Mark staff attendance daily or by date range, or let staff punch in and out. Monthly registers and summaries ready for payroll. Book a demo.',
+    mainPage: { href: '/school-hr-payroll-software', label: 'See the full HR & Payroll Software overview' },
+  },
+  'leave-management': {
+    title: 'Leave Management System for School & College Staff | EduBridge',
+    description: 'Staff apply for leave online, HODs and principals approve, and leave balances update automatically. Book a demo.',
+    mainPage: { href: '/school-hr-payroll-software', label: 'See the full HR & Payroll Software overview' },
+  },
+  'student-health': {
+    canonicalPath: '/health-physical-education-software',
+    mainPage: { href: '/health-physical-education-software', label: 'See Student Health & Physical Education Software' },
+  },
+  'health-physical-education': {
+    canonicalPath: '/health-physical-education-software',
+    mainPage: { href: '/health-physical-education-software', label: 'See Student Health & Physical Education Software' },
+  },
   'fee-management': {
     canonicalPath: '/school-fee-management-software',
     mainPage: { href: '/school-fee-management-software', label: 'See the full Fee Management Software overview' },

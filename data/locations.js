@@ -19,7 +19,7 @@ export const locations = [
       'EduBridge is based in SAS Nagar, Mohali. School and college ERP for the Tricity with local setup, training and support. Book a free demo.',
     intro:
       'EduBridge is built and supported from our office in SAS Nagar, Mohali, so schools and colleges across the Tricity work with a team that is nearby. Mohali, Chandigarh and Panchkula sit across two states and a Union Territory, which means three different mixes of boards, fee rules and school calendars within a few kilometres. EduBridge is set up around each institution’s own board, classes and processes.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['CBSE', 'Most private schools in Chandigarh and Mohali'],
       ['PSEB', 'Punjab School Education Board, headquartered in Mohali'],
@@ -46,7 +46,7 @@ export const locations = [
       'School ERP for Ludhiana schools and colleges: fees, attendance, exams, report cards, transport and parent app, supported from Mohali. Book a free demo.',
     intro:
       'Ludhiana is Punjab’s largest city, with many large private schools, multi-branch school groups and colleges. Big student numbers mean big fee collections, long bus routes and heavy exam seasons. EduBridge brings fees, transport, exams and parent communication into one system, so a Ludhiana school can run several branches from one dashboard.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['CBSE', 'Most large private schools in the city'],
       ['PSEB', 'Punjab School Education Board schools'],
@@ -72,7 +72,7 @@ export const locations = [
       'School and college ERP for Amritsar: admissions, fees, exams, report cards, transport and branded parent app for PSEB, CBSE and ICSE schools. Book a demo.',
     intro:
       'Amritsar has a long tradition of schools and colleges, from century-old institutions to new CBSE schools on the city’s growing edges. Many run English and Punjabi side by side and serve families spread across the district. EduBridge connects admissions, fees, exams and transport, and gives parents one branded app for everything from bus location to report cards.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['PSEB', 'Punjab School Education Board schools'],
       ['CBSE', 'Private and public schools'],
@@ -98,7 +98,7 @@ export const locations = [
       'School and college ERP for Jalandhar: fees, attendance, exams, report cards, admissions CRM, transport and parent app. Supported from Mohali. Book a demo.',
     intro:
       'Jalandhar and the nearby Doaba towns are home to a dense mix of private schools, colleges and technical institutes. Competition for admissions is real, so enquiry follow-up matters as much as academics. EduBridge gives schools and colleges an admission CRM, exams and report cards, fees and transport in one connected system.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['CBSE', 'Most private schools in the city'],
       ['PSEB', 'Punjab School Education Board schools'],
@@ -124,7 +124,7 @@ export const locations = [
       'School and college ERP for Patiala: exams, report cards, fees, attendance, transport and parent app for PSEB and CBSE institutions. Book a free demo.',
     intro:
       'Patiala is one of Punjab’s main education centres, with a university town’s mix of schools, colleges and professional institutes. Colleges here need exam cells that track answer scripts and results carefully, and schools need simple fee and report card work. EduBridge covers both in one system, close to our Mohali support team.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['PSEB', 'Punjab School Education Board schools'],
       ['CBSE', 'Private and public schools'],
@@ -150,7 +150,7 @@ export const locations = [
       'School and college ERP for Bathinda and Malwa: transport, fees, exams, report cards and parent app for rural and city schools. Book a free demo.',
     intro:
       'Schools and colleges in Bathinda and the wider Malwa region often serve students from many surrounding villages, so transport and parent communication carry extra weight. EduBridge gives parents a live view of the school bus, sends arrival alerts, and handles fees, exams and report cards in the same system.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['PSEB', 'Punjab School Education Board schools'],
       ['CBSE', 'Private and public schools'],
@@ -176,7 +176,7 @@ export const locations = [
       'School and college ERP for Jammu & Kashmir: JKBOSE and CBSE exams, report cards, fees, attendance, transport and parent app. Book a free demo.',
     intro:
       'Schools and colleges in Jammu and Kashmir work across very different terrain and weather, and parents often live far from campus. A parent app with notices, attendance and fee updates keeps families informed when travel is hard. EduBridge supports JKBOSE and CBSE exam schemes, report cards, fees and transport in one system.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['JKBOSE', 'Jammu and Kashmir Board of School Education'],
       ['CBSE', 'Private and public schools'],
@@ -201,7 +201,7 @@ export const locations = [
       'School and college ERP for Haryana: BSEH and CBSE exams, report cards, fees, transport and parent app, from Gurugram to Panchkula. Book a free demo.',
     intro:
       'Haryana ranges from Gurugram’s large private school chains to schools in smaller towns like Hisar, Karnal and Rohtak. School groups with several branches need one view of fees, admissions and results. EduBridge supports BSEH and CBSE schemes and gives management a single dashboard across campuses.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['BSEH', 'Board of School Education Haryana'],
       ['CBSE', 'Most private schools, especially in Gurugram and Faridabad'],
@@ -227,7 +227,7 @@ export const locations = [
       'School and college ERP for UP: UP Board and CBSE exams, report cards, fees, transport and parent app for Lucknow, Noida and beyond. Book a free demo.',
     intro:
       'Uttar Pradesh has more schools than any other state, and many have very large student numbers. That makes manual fee collection, exam seating and report cards slow and error-prone. EduBridge handles high volumes: bulk report cards, room-wise seating plans, online fees and parent alerts, for UP Board and CBSE schools alike.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['UP Board', 'Board of High School and Intermediate Education, Uttar Pradesh (UPMSP)'],
       ['CBSE', 'Private and public schools'],
@@ -253,7 +253,7 @@ export const locations = [
       'School and college ERP for Bihar: BSEB and CBSE exams, report cards, fees, attendance and parent app for Patna and across the state. Book a free demo.',
     intro:
       'Private schools across Bihar, from Patna to Gaya, Muzaffarpur and Bhagalpur, are growing fast and moving from registers to software. EduBridge gives them a simple start: attendance, fees, exams and report cards, then a branded parent app, with online training for staff who are new to software.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['BSEB', 'Bihar School Examination Board'],
       ['CBSE', 'Private and public schools'],
@@ -278,7 +278,7 @@ export const locations = [
       'School and college ERP for Delhi NCR: CBSE exams, report cards, admission CRM, fees, transport and parent app for schools and colleges. Book a demo.',
     intro:
       'Delhi’s schools are mostly CBSE, and parents expect quick, digital communication. Admissions are competitive, school buses run long routes through traffic, and management wants clear numbers. EduBridge brings an admission CRM, live bus tracking with arrival alerts, exams and report cards, and fees into one system with a branded parent app.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['CBSE', 'Most government and private schools in Delhi'],
       ['ICSE', 'Schools affiliated to CISCE'],
@@ -303,7 +303,7 @@ export const locations = [
       'School and college ERP for Gujarat: GSEB and CBSE exams, report cards, fees, transport and parent app for Ahmedabad, Surat, Vadodara and Rajkot.',
     intro:
       'Gujarat’s school groups in Ahmedabad, Surat, Vadodara and Rajkot often run GSEB and CBSE schools side by side, sometimes on the same campus. EduBridge supports different exam schemes and report card formats for each board within one system, with fees, transport and a parent app shared across them.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['GSEB', 'Gujarat Secondary and Higher Secondary Education Board'],
       ['CBSE', 'Private and public schools'],
@@ -329,7 +329,7 @@ export const locations = [
       'School and college ERP for Rajasthan: RBSE and CBSE exams, report cards, fees, transport and parent app for Jaipur, Jodhpur, Udaipur and Kota.',
     intro:
       'Rajasthan’s institutions range from large schools in Jaipur and Jodhpur to Kota’s exam-focused academies. Results and test analysis matter everywhere. EduBridge gives schools RBSE and CBSE exam schemes and report cards, and gives every institution class, student and teacher-wise result analysis from the same marks.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['RBSE', 'Board of Secondary Education, Rajasthan'],
       ['CBSE', 'Private and public schools'],
@@ -355,7 +355,7 @@ export const locations = [
       'School and college ERP for Maharashtra: State Board, CBSE and ICSE exams, report cards, fees, transport and parent app for Mumbai, Pune and Nagpur.',
     intro:
       'Maharashtra has one of India’s widest board mixes: State Board, CBSE, ICSE and international schools, often within one city. Schools in Mumbai, Pune and Nagpur need report cards and exam schemes that fit each board. EduBridge configures these per board and connects them with fees, transport, admissions and a branded parent app.',
-    clients: null,
+    clients: '25+',
     boards: [
       ['Maharashtra State Board', 'Maharashtra State Board of Secondary and Higher Secondary Education (SSC and HSC)'],
       ['CBSE', 'Private and public schools'],
