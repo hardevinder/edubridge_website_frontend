@@ -51,7 +51,6 @@ const bento = [
   { icon: Wifi, title: 'Connected to the ERP', text: 'No second system to maintain: the app reads and writes the same records as the web ERP.', span: 'md:col-span-2' },
 ];
 
-const fadeUp = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.1 }, transition: { duration: 0.6, ease: 'easeOut' } };
 
 function Row({ icon: Icon, title, sub, accent, right }) {
   return (
@@ -304,14 +303,14 @@ export default function MobileAppPage({ data, path }) {
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {bento.map(({ icon: I, title, text, span }, i) => (
-                <motion.div key={title} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.06 }} className={`group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl ${span || ''}`}>
+                <div key={title} className={`group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl ${span || ''}`}>
                   <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-orange-100 opacity-0 blur-2xl transition group-hover:opacity-100" />
                   <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-orange-400"><I size={22} /></span>
                   <h3 className="relative mt-5 text-xl font-black text-slate-950">{title}</h3>
                   <p className="relative mt-2 leading-7 text-slate-600">{text}</p>
-                </motion.div>
+                </div>
               ))}
-              <motion.div {...fadeUp} className="relative overflow-hidden rounded-3xl bg-slate-950 p-7 text-white md:col-span-3">
+              <motion.div className="relative overflow-hidden rounded-3xl bg-slate-950 p-7 text-white md:col-span-3">
                 <div className="hero-grid absolute inset-0" />
                 <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                   <div className="flex items-center gap-4">
