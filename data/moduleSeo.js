@@ -15,7 +15,7 @@ export const moduleSeo = {
   },
   'employee-attendance': {
     title: 'Staff Attendance Management System for Schools & Colleges | EduBridge',
-    description: 'Mark staff attendance daily or by date range, or let staff punch in and out. Monthly registers and summaries ready for payroll. Book a demo.',
+    description: 'Staff punch in and out from the mobile app, or HR marks attendance daily or by date range. Monthly registers ready for payroll. Book a demo.',
     mainPage: { href: '/school-hr-payroll-software', label: 'See the full HR & Payroll Software overview' },
   },
   'leave-management': {
