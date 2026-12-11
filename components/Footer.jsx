@@ -19,6 +19,7 @@ const groups = [
   },
   {
     title: 'Popular',
+    wide: true,
     links: [
       ['Examination Management', '/roles/examination'],
       ['HOD & Department Management', '/roles/hod'],
@@ -63,7 +64,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 text-white">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-16 md:px-8 md:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1.8fr]">
+        <div className="grid gap-12 lg:grid-cols-[1fr_2.2fr]">
           <div>
             <img src="/logo.png" alt="EduBridge ERP" className="h-11 brightness-0 invert" />
             <p className="mt-5 max-w-md text-sm leading-7 text-slate-400">
@@ -76,11 +77,11 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-4">
             {groups.map((g) => (
-              <div key={g.title}>
+              <div key={g.title} className={g.wide ? 'sm:col-span-2' : undefined}>
                 <h3 className="text-sm font-bold uppercase tracking-[.16em] text-slate-300">{g.title}</h3>
-                <ul className="mt-5 space-y-3">
+                <ul className={g.wide ? 'mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2' : 'mt-5 space-y-3'}>
                   {g.links.map(([label, href]) => (
                     <li key={href}>
                       <Link href={href} className="group inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">{label}<ArrowUpRight size={12} className="opacity-0 transition group-hover:opacity-100" /></Link>
