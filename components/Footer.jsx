@@ -22,7 +22,7 @@ const groups = [
     links: [
       ['Examination Management', '/roles/examination'],
       ['HOD & Department Management', '/roles/hod'],
-      ['Admissions CRM', '/admission-crm'],
+      ['Admission CRM for Schools & Colleges', '/admission-crm'],
       ['Exam Management', '/school-examination-management-software'],
       ['Library', '/library'],
       ['LMS & Assessments', '/lms'],

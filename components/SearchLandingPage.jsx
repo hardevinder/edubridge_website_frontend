@@ -77,10 +77,10 @@ export default function SearchLandingPage({ data }) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     '@id': data.transportSections ? `${pageUrl}#software` : `${base}/#software`,
-    name: data.transportSections ? 'EduBridge Intelligent School & College Transport Management Software' : 'EduBridge ERP + LMS',
+    name: data.transportSections ? 'EduBridge School & College Transport Management Software' : 'EduBridge ERP + LMS',
     url: data.transportSections ? pageUrl : `${base}/`,
     applicationCategory: 'EducationalApplication',
-    applicationSubCategory: data.transportSections ? 'School Bus and College Transport Management' : 'School and College ERP + LMS',
+    applicationSubCategory: data.transportSections ? 'School, College and University Transport Management' : 'School and College ERP + LMS',
     operatingSystem: 'Web, Android, iOS',
     description: data.description,
     provider: {
@@ -222,8 +222,8 @@ export default function SearchLandingPage({ data }) {
         )}
 
         {data.admissionSections?.length > 0 && (
-          <section className="py-16 md:py-24" aria-label="School admission CRM workflow">
-            <div className="mx-auto max-w-7xl px-5 md:px-8"><span className="brand-kicker">Complete admission journey</span><h2 className="mt-4 max-w-4xl text-3xl font-black text-slate-950 md:text-5xl">Enquiry → Follow-up → AI Test → Online Attempt → Results → Admission</h2><p className="mt-5 max-w-3xl leading-8 text-slate-600">Track prospective families, test readiness and confirmed admissions in a connected school workflow.</p><div className="mt-10 grid gap-6 md:grid-cols-2">{data.admissionSections.map((step,index) => <article key={step.title} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm"><span className="text-xs font-black uppercase tracking-widest text-orange-600">Step {index+1}</span><h3 className="mt-3 text-xl font-black text-slate-950">{step.title}</h3><p className="mt-3 leading-7 text-slate-600">{step.text}</p><ul className="mt-5 space-y-2">{step.bullets.map(bullet => <li key={bullet} className="flex gap-2 text-sm font-semibold text-slate-700"><CheckCircle2 className="mt-0.5 shrink-0 text-orange-500" size={17}/>{bullet}</li>)}</ul></article>)}</div><p className="mt-8 text-sm text-slate-600">Explore the <Link href="/admission-crm" className="font-bold text-orange-700 underline">Admission CRM product overview</Link> or <Link href="/contact" className="font-bold text-orange-700 underline">request a live demo</Link>.</p></div>
+          <section className="py-16 md:py-24" aria-label="School admission workflow">
+            <div className="mx-auto max-w-7xl px-5 md:px-8"><span className="brand-kicker">Complete admission journey</span><h2 className="mt-4 max-w-4xl text-3xl font-black text-slate-950 md:text-5xl">Enquiry → Follow-up → AI Test → Online Attempt → Results → Admission</h2><p className="mt-5 max-w-3xl leading-8 text-slate-600">Track prospective families, test readiness and confirmed admissions in a connected school workflow.</p><div className="mt-10 grid gap-6 md:grid-cols-2">{data.admissionSections.map((step,index) => <article key={step.title} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm"><span className="text-xs font-black uppercase tracking-widest text-orange-600">Step {index+1}</span><h3 className="mt-3 text-xl font-black text-slate-950">{step.title}</h3><p className="mt-3 leading-7 text-slate-600">{step.text}</p><ul className="mt-5 space-y-2">{step.bullets.map(bullet => <li key={bullet} className="flex gap-2 text-sm font-semibold text-slate-700"><CheckCircle2 className="mt-0.5 shrink-0 text-orange-500" size={17}/>{bullet}</li>)}</ul></article>)}</div><p className="mt-8 text-sm text-slate-600">Explore the <Link href="/admission-crm" className="font-bold text-orange-700 underline">admission CRM for schools and colleges</Link> or <Link href="/contact" className="font-bold text-orange-700 underline">request a live demo</Link>.</p></div>
           </section>
         )}
 
@@ -290,6 +290,40 @@ export default function SearchLandingPage({ data }) {
           </section>
         )}
 
+        {data.transportApps?.length > 0 && (
+          <section className="py-16 md:py-24" aria-label="Transport mobile apps">
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <div className="max-w-4xl">
+                <span className="brand-kicker">Three mobile apps</span>
+                <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">A transport app for admins, drivers, and students and parents.</h2>
+                <p className="mt-5 max-w-3xl leading-7 text-slate-600">Each person gets the app they need, all connected to the same routes, buses and student records.</p>
+              </div>
+              <div className="mt-10 grid gap-6 lg:grid-cols-3">
+                {data.transportApps.map(([name, tagline, points]) => (
+                  <article key={name} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+                    <h3 className="text-2xl font-black text-slate-950">{name}</h3>
+                    <p className="mt-2 font-semibold text-orange-700">{tagline}</p>
+                    <ul className="mt-5 space-y-3">
+                      {points.map((item) => <li key={item} className="flex gap-2 leading-6 text-slate-700"><CheckCircle2 className="mt-1 shrink-0 text-orange-500" size={16} /><span>{item}</span></li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+              {data.transportAudiences?.length > 0 && (
+                <div className="mt-12 grid gap-6 md:grid-cols-2">
+                  {data.transportAudiences.map(([kicker, heading, points]) => (
+                    <article key={heading} className="rounded-3xl bg-slate-50 p-7">
+                      <span className="text-xs font-black uppercase tracking-wider text-orange-600">{kicker}</span>
+                      <h3 className="mt-3 text-2xl font-black text-slate-950">{heading}</h3>
+                      <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-slate-600">{points.map((item) => <li key={item}>{item}</li>)}</ul>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {data.transportSections?.length > 0 && <TransportVideo />}
 
         {data.transportSections?.length > 0 && (
@@ -330,13 +364,13 @@ export default function SearchLandingPage({ data }) {
           <section className="bg-slate-50 py-14" aria-label="Explore transport management modules">
             <div className="mx-auto max-w-7xl px-5 md:px-8">
               <h2 className="text-2xl font-black text-slate-950 md:text-3xl">Explore EduBridge transport workflows</h2>
-              <p className="mt-3 max-w-3xl leading-7 text-slate-600">Explore connected transport capabilities or request a demonstration suited to your school's requirements.</p>
+              <p className="mt-3 max-w-3xl leading-7 text-slate-600">Explore connected transport capabilities or request a demonstration suited to your school, college or university.</p>
               <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {[
-                  ['/modules/transport-management', 'School transport management'],
-                  ['/modules/transport-attendance', 'School bus pickup and drop attendance'],
+                  ['/modules/live-bus-tracking', 'Live school bus tracking app'],
+                  ['/modules/transport-attendance', 'Bus pickup and drop attendance'],
                   ['/modules/transport-expenses', 'Transport fuel and expense management'],
-                  ['/modules/transport-staff', 'Driver and transport staff management'],
+                  ['/modules/transport-staff', 'Driver and conductor management'],
                   ['/contact', 'Request a transport software demo'],
                 ].map(([href, label]) => (
                   <Link key={href} href={href} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 font-bold text-slate-900 transition hover:border-orange-300 hover:text-orange-700">

@@ -5,6 +5,22 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  'transport-management': {
+    canonicalPath: '/school-college-transport-management-software',
+    mainPage: { href: '/school-college-transport-management-software', label: 'See the full Transport Management Software overview' },
+  },
+  'live-bus-tracking': {
+    title: 'Live School Bus Tracking App with Arrival Alerts | EduBridge',
+    description: 'Parents and students track the bus live on Google Maps and get an alert before it reaches their stop. Drivers share GPS from the driver app. Book a demo.',
+  },
+  'transport-attendance': {
+    title: 'School Bus Attendance App for Pickup & Drop | EduBridge',
+    description: 'Drivers and conductors mark pickup and drop attendance from the bus, and transport admins see bus-wise and school-wide reports. Book a demo.',
+  },
+  'transport-expenses': {
+    title: 'School Bus Fuel & Transport Expense Management | EduBridge',
+    description: 'Record fuel, repairs and other transport expenses with odometer and receipt photos, and review transport spend by category. Book a demo.',
+  },
   'admission-crm': {
     canonicalPath: '/admission-crm',
     mainPage: { href: '/admission-crm', label: 'See the full Admission CRM overview for colleges & schools' },

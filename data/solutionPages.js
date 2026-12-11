@@ -42,9 +42,9 @@ export const solutions = {
     seo:'Library management software for schools and colleges with catalogue, circulation, borrower history and student/teacher access.'
   },
   'admission-crm': {
-    seoTitle: 'Admission CRM for Colleges & Schools in India | EduBridge',
-    title: 'Admissions CRM for Colleges & Universities', kicker:'Enquiry to Admission · One Connected Workflow',
-    description: 'Connect enquiries, QR registrations, counsellor follow-ups, field outreach, marketing budgets and leadership reporting in one admissions workspace. Explore AI-assisted insights and connected ERP admission workflows.',
+    seoTitle: 'Admission CRM Software for Schools & Colleges in India | EduBridge',
+    title: 'Admission CRM for Schools & Colleges', kicker:'Enquiry to Admission · One Connected Workflow',
+    description: 'Capture every school and college admission enquiry from ads, your website, QR forms and walk-ins. Assign counsellors, track follow-ups, measure marketing spend and convert applicants into students in your ERP, with AI-assisted insights for management.',
     image:'/images/screenshots/admission-crm.png', imageAlt:'EduBridge school admission CRM and enquiry management dashboard',
     modules:['admission-crm','entrance-assessment','student-information-system','visitor-management','gate-pass'],
     bullets: [
@@ -53,7 +53,7 @@ export const solutions = {
       'AI Admission Advisor, targets and management reporting',
       'Convert to Admission creates ERP student record',
     ],
-    seo: 'Capture enquiries from ads, QR forms and walk-ins, assign counsellors, follow up on WhatsApp and track every lead to admission. Book a free demo.',},
+    seo: 'Admission CRM for schools and colleges: capture enquiries, assign counsellors, track follow-ups and convert every lead to admission. Book a free demo.',},
   'mobile-app': {
     title:'Institution-Branded iOS & Android Apps', kicker:'Your Institution in Every Pocket',
     description:'Extend EduBridge through role-based mobile experiences carrying your institution name, logo and visual identity for students, parents, teachers and operational teams.',
