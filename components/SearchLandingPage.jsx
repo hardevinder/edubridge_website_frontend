@@ -149,7 +149,7 @@ export default function SearchLandingPage({ data }) {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 font-black text-white hover:bg-orange-600">Request a Live Demo <ArrowRight size={18} /></Link>
                   {data.transportSections && <a href="#transport-video" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">Watch Transport Video</a>}
-                  <Link href={data.transportSections ? "/school-erp" : data.path === "/ai-school-management-software" ? "/modules/ai-assistant" : "/ai-school-management-software"} className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">{data.transportSections ? "Explore School ERP" : "Explore AI Workflows"}</Link>
+                  <Link href={data.transportSections ? "/school-management-software" : data.path === "/ai-school-management-software" ? "/modules/ai-assistant" : "/ai-school-management-software"} className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 font-black text-white hover:bg-white/5">{data.transportSections ? "Explore School ERP" : "Explore AI Workflows"}</Link>
                 </div>
               </div>
               <div className="rounded-[2rem] border border-white/10 bg-white/[.055] p-7 shadow-2xl backdrop-blur md:p-8">

@@ -174,34 +174,6 @@ export const seoLandingPages = {
     ],
     videos: ['Mrq-GG5RZnQ', 'JGlX1PpvmOI'],
   },
-  'school-erp-software-india': {
-    path: '/school-erp-software-india',
-    eyebrow: 'School ERP Software · India',
-    title: 'School ERP Software in India with LMS & AI | EduBridge ERP',
-    h1: 'School ERP Software in India for Modern Academic and Administrative Workflows',
-    description:
-      'EduBridge school ERP software in India combines ERP, LMS, exams, fees, attendance, transport, branded apps and AI-assisted academic workflows for schools.',
-    intro:
-      'Indian schools need ERP software that can adapt to different boards, fee structures, examination schemes, report cards, transport operations and academic processes. EduBridge is designed as a configurable school ERP + LMS platform that connects these requirements while supporting mobile access and practical AI-assisted workflows.',
-    audience: 'Indian schools, school groups and multi-campus institutions comparing configurable school ERP software with LMS and modern AI-assisted capabilities.',
-    highlights: [
-      'Configurable academic years, classes, sections, subjects, terms and grading',
-      'CBSE and configurable state-board examination and report-card workflows',
-      'Fees, payment gateways, dues, receipts and financial operations',
-      'Student/staff attendance, HR, payroll and administrative workflows',
-      'Integrated LMS, lesson planning, homework, assessments and worksheets',
-      'Transport, library, visitor, communication and campus operations',
-      'Branded Android/iOS and web experiences for institution stakeholders',
-      'Multi-branch support with practical AI assistance and human review',
-    ],
-    keywords: ['school ERP software India', 'school ERP India', 'best school ERP software India', 'school management software India', 'ERP LMS India schools', 'AI school ERP India'],
-    faqs: [
-      { q: 'Is EduBridge designed for Indian schools?', a: 'Yes. EduBridge supports workflows common to Indian schools including configurable academic structures, examination schemes, report cards, fees, transport, communication and institution-specific processes.' },
-      { q: 'Can EduBridge support CBSE and state-board schools?', a: 'Yes. Academic and examination structures can be configured around the institution’s approved board, subjects, terms, components, grading and reporting requirements.' },
-      ...commonFaq,
-    ],
-    videos: ['jX8am6fMDHk', 'JGlX1PpvmOI'],
-  },
   'school-college-transport-management-software': {
     path: '/school-college-transport-management-software',
     eyebrow: 'Intelligent School & College Transport Management',
@@ -318,29 +290,6 @@ export const seoLandingPages = {
     ],
     videos: [],
   },
-  'best-ai-powered-school-erp-india': {
-    path: '/best-ai-powered-school-erp-india',
-    eyebrow: 'AI School ERP · India',
-    title: 'Best AI-Powered School ERP in India? Explore EduBridge ERP + LMS',
-    h1: 'Looking for the Best AI-Powered School ERP in India?',
-    description:
-      'Explore EduBridge ERP + LMS for Indian schools: AI-assisted academics, assessments, exams, fees, attendance, transport, branded apps and multi-campus management.',
-    intro:
-      'For schools comparing modern ERP platforms in India, the useful question is not who uses the biggest “AI” label. It is whether AI is connected to real school work. EduBridge combines school ERP, LMS and practical AI-assisted workflows across academics, assessments, examinations and management.',
-    audience: 'Indian K-12 schools, school groups and institutions evaluating an integrated ERP + LMS with practical AI workflows.',
-    highlights: [
-      'AI-assisted assessment creation and teacher-reviewed evaluation',
-      'School-branded question papers and connected result workflows',
-      'Academic planning, syllabus monitoring and lesson-plan assistance',
-      'Complete school operations beyond AI: fees, HR, transport and communication',
-    ],
-    keywords: ['best AI powered school ERP India', 'best school ERP India', 'AI school ERP India', 'school ERP LMS India', 'AI school management software India'],
-    faqs: [
-      { q: 'What should a school check when choosing the best AI-powered ERP in India?', a: 'Check whether AI works inside actual school workflows, whether teachers can review outputs, whether the platform also covers core ERP operations, and whether implementation, permissions and reporting fit the school’s requirements.' },
-      ...commonFaq,
-    ],
-    videos: ['jX8am6fMDHk', 'JGlX1PpvmOI', '3VY6eYMfHro'],
-  },
   'best-school-erp-punjab': {
     path: '/best-school-erp-punjab',
     eyebrow: 'School ERP · Punjab',
@@ -412,47 +361,6 @@ export const seoLandingPages = {
     ],
     videos: ['jX8am6fMDHk'],
   },
-  'school-erp-lms-india': {
-    path: '/school-erp-lms-india',
-    eyebrow: 'Integrated School ERP + LMS',
-    title: 'School ERP & LMS Software in India | EduBridge Education Platform',
-    h1: 'One School ERP + LMS Platform for Indian Schools',
-    description:
-      'Connect academics, LMS, assessments, exams, fees, attendance, admissions, HR, transport, communication and branded apps with EduBridge School ERP in India.',
-    intro:
-      'Running separate tools for school administration and digital learning creates duplicate data and disconnected workflows. EduBridge combines ERP and LMS capabilities so teachers, leadership, students, parents and operational teams work around one connected source of institutional data.',
-    audience: 'Schools replacing separate ERP, LMS, fee, exam and communication tools with one connected platform.',
-    highlights: commonFeatures.slice(0, 6),
-    keywords: ['school ERP LMS India', 'ERP and LMS for schools', 'school management LMS India', 'integrated school ERP LMS', 'school software India'],
-    faqs: [
-      { q: 'Why combine school ERP and LMS in one platform?', a: 'A connected platform reduces duplicate records and lets academic activities, assessments, attendance, communication and management reporting work around the same institutional data.' },
-      ...commonFaq,
-    ],
-    videos: ['jX8am6fMDHk', '3VY6eYMfHro'],
-  },
-  'best-school-college-erp-india': {
-    path: '/best-school-college-erp-india',
-    eyebrow: 'School + College ERP · India',
-    title: 'Best School & College ERP in India? Explore EduBridge ERP + LMS',
-    h1: 'A Unified ERP + LMS for Schools, Colleges and Multi-Campus Institutions',
-    description:
-      'Explore EduBridge for schools and colleges in India: ERP, LMS, academics, examinations, admissions, fees, HR, transport, campus operations and AI-assisted workflows.',
-    intro:
-      'Institutions that operate schools, colleges or multiple campuses often outgrow narrowly focused school software. EduBridge is designed as an education ERP platform that can support both school and college operations while keeping academic, administrative and campus workflows connected.',
-    audience: 'Education groups, colleges, schools and multi-campus institutions comparing a common ERP + LMS platform.',
-    highlights: [
-      'School and college workflows in one education platform',
-      'Multi-branch, multi-campus and role-based management',
-      'ERP + LMS + AI-assisted academic workflows',
-      'Admissions, examinations, finance, HR, library and campus operations',
-    ],
-    keywords: ['best school college ERP India', 'school and college ERP India', 'college ERP LMS India', 'education ERP India', 'multi campus ERP education'],
-    faqs: [
-      { q: 'Can EduBridge support both schools and colleges?', a: 'Yes. EduBridge includes education-management capabilities designed for school, college and multi-campus institution requirements, with configuration around each institution’s structure.' },
-      ...commonFaq,
-    ],
-    videos: ['jX8am6fMDHk', 'JGlX1PpvmOI'],
-  },
   'ai-assessment-evaluation-school': {
     path: '/ai-assessment-evaluation-school',
     eyebrow: 'AI Assessment & Evaluation',
@@ -519,19 +427,6 @@ export const seoLandingPages = {
     ],
   },
 
-  'college-erp-lms-software': {
-    path:'/college-erp-lms-software', eyebrow:'College ERP + Learning Management System',
-    title:'College ERP & LMS Software | AI Learning Platform | EduBridge',
-    h1:'One College ERP and LMS for Assignments, Online Classes, Tests and Student Progress',
-    description:'College ERP + LMS for digital assignments, study materials, live online classes, lecture attendance, online tests, AI-assisted assessments and progress reporting.',
-    intro:'EduBridge brings college ERP and the learning management system together so faculty do not need disconnected platforms for student records, teaching, homework, online classes and assessment. Courses, departments and subjects can connect with student submissions, attendance, marks and academic follow-up.',
-    audience:'Colleges, teaching departments and institutes searching for a college LMS integrated with administration and student information.',
-    highlights:['Course and subject-linked study material and learning resources','Assignments to students with submissions and faculty review','Online classes with Zoom-linked scheduling and learning support','Online tests, quizzes and assessment workflows','Lecture and faculty attendance connected to student profiles','AI-assisted lesson plans, worksheets, question generation and evaluation','Performance tracking and student progress visibility','Semester examination and marks workflows','Faculty, HOD and student portals and mobile-friendly access','Fees and college operations integrated into the ERP'],
-    collegeSections:[{title:'From coursework to progress',text:'Connect teaching materials, student work, attendance and evaluation within the same course context.',bullets:['Publish assignments','Collect submissions','Run online classes','Track academic progress']},{title:'AI assistance with academic control',text:'AI supports planning and assessments; teachers remain responsible for reviewing results and publication.',bullets:['Lesson-plan assistance','Assessment drafting','Question generation','Reviewed evaluation']}],
-    relatedSlugs:['college-lecture-attendance-software','group-of-colleges-management-software'],
-    keywords:['college LMS software','college ERP LMS software','learning management system for colleges','college online class software','college assignment management system','AI powered college LMS','college online test software'],
-    faqs:[{q:'What is the difference between college ERP and LMS?',a:'ERP covers institutional operations such as admissions, fees, examinations and administration. An LMS supports teaching, course materials, assignments, online classes and tests. EduBridge connects both.'},{q:'Can a college use a combined ERP and LMS?',a:'Yes. A connected platform lets colleges reduce duplicate student and course data while linking learning and administration.'},{q:'Can students submit assignments online?',a:'Yes. Assignment workflows support student submissions and faculty review.'},{q:'Does the LMS support AI evaluation?',a:'EduBridge offers AI-assisted assessment workflows with teacher review and control over outcomes.'}], videos:['jX8am6fMDHk'],
-  },
   'group-of-colleges-management-software': {
     path:'/group-of-colleges-management-software', eyebrow:'Group of Colleges ERP',
     title:'Group of Colleges ERP & LMS | Multi-Campus Software | EduBridge',

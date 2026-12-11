@@ -5,8 +5,15 @@ const mergedPages = [
   ['/exam-management', '/school-examination-management-software'],
   ['/exam-seating-plan-software', '/modules/exam-seating'],
   ['/ai-powered-school-erp', '/ai-school-management-software'],
-  ['/erp-software-for-schools', '/school-erp'],
+  ['/erp-software-for-schools', '/school-management-software'],
   ['/college-management-software', '/college-erp'],
+  // One page per search keyword, so these pages no longer compete with each other in Google.
+  ['/school-erp', '/school-management-software'],
+  ['/school-erp-software-india', '/school-management-software'],
+  ['/school-erp-lms-india', '/school-management-software'],
+  ['/best-ai-powered-school-erp-india', '/ai-school-management-software'],
+  ['/best-school-college-erp-india', '/'],
+  ['/college-erp-lms-software', '/college-erp'],
 ];
 
 const nextConfig = {

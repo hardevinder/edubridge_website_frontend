@@ -7,12 +7,10 @@ const groups = [
     links: [
       ['All Modules', '/modules'],
       ['Solutions by Role', '/roles'],
-      ['School ERP', '/school-erp'],
       ['School Management Software', '/school-management-software'],
       ['School Management System Guide', '/school-management-system'],
-      ['College ERP', '/college-erp'],
+      ['College Management Software', '/college-erp'],
       ['AI-Powered School ERP', '/ai-school-management-software'],
-      ['Best AI School ERP India', '/best-ai-powered-school-erp-india'],
       ['School ERP in Punjab', '/best-school-erp-punjab'],
       ['CBSE ERP + LMS', '/cbse-school-erp-lms'],
       ['QuestionForge AI', '/questionforge'],

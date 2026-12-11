@@ -62,7 +62,7 @@ export default function HPEPage() {
         <p className="mt-9 text-sm leading-6 text-slate-500">Interested in fitness-test scoring, race timing or longitudinal athletic analytics? Ask for a feature walkthrough and current availability; these are not claimed as launched HPE features here.</p>
       </div></section>
       <section className="bg-slate-50 py-16 md:py-24"><div className="mx-auto max-w-4xl px-5 md:px-8"><h2 className="text-3xl font-black text-slate-950 md:text-4xl">Frequently asked questions</h2><div className="mt-8 space-y-4">{faqs.map(({q,a})=><details key={q} className="group rounded-2xl border border-slate-200 bg-white p-6"><summary className="cursor-pointer font-bold text-slate-950">{q}</summary><p className="mt-4 leading-7 text-slate-600">{a}</p></details>)}</div>
-        <p className="mt-8 text-sm text-slate-600">Also explore <Link className="font-bold text-orange-600 underline" href="/modules/student-health">Student Health &amp; Growth</Link> and <Link className="font-bold text-orange-600 underline" href="/school-erp">School ERP Software</Link>.</p>
+        <p className="mt-8 text-sm text-slate-600">Also explore <Link className="font-bold text-orange-600 underline" href="/modules/student-health">Student Health &amp; Growth</Link> and <Link className="font-bold text-orange-600 underline" href="/school-management-software">School Management Software</Link>.</p>
       </div></section>
       <FinalCTA />
     </main><Footer />

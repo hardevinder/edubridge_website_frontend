@@ -23,7 +23,7 @@ const base = 'https://www.edubridgeerp.in';
 const path = '/school-management-software';
 const pageUrl = `${base}${path}`;
 
-const title = 'School Management Software for Schools in India | EduBridge';
+const title = 'School Management Software & School ERP in India | EduBridge';
 const description = 'Trusted by 400+ schools. Fees, attendance, exams, transport, admissions and your own branded parent app, from ₹10,000/month. Book a free demo.';
 
 const areas = [

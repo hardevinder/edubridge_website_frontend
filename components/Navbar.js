@@ -4,7 +4,7 @@ import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, A
 import DemoModal from './DemoModal';
 
 const solutions = [
-  { title: 'School ERP', href: '/school-erp', desc: 'Connected management for K-12 institutions', icon: Building2 },
+  { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
   { title: 'College ERP', href: '/college-erp', desc: 'Academic, administrative and campus workflows', icon: GraduationCap },
   { title: 'AI-Powered School ERP', href: '/ai-school-management-software', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
   { title: 'Branded Mobile Apps', href: '/modules/branded-mobile-apps', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
@@ -102,7 +102,7 @@ export default function Navbar() {
                 ['Solutions by Role', '/roles'],
                 ['Examination Management', '/roles/examination'],
                 ['HOD & Department Management', '/roles/hod'],
-                ['School ERP', '/school-erp'],
+                ['School ERP', '/school-management-software'],
                 ['College ERP', '/college-erp'],
                 ['AI-Powered School ERP', '/ai-school-management-software'],
                 ['QuestionForge AI', '/questionforge'],

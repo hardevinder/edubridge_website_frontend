@@ -168,8 +168,8 @@ export default function Home({ stats, marqueeRows }) {
   return (
     <div className="bg-white text-slate-800">
       <SEOHead
-        title="AI-Powered School ERP & Education Management Software | EduBridge ERP"
-        description="EduBridge is an AI-powered school ERP and education management platform for academics, exams, admissions, fees, HR, transport, leadership and branded iOS & Android apps."
+        title="School & College Management Software (ERP) in India | EduBridge ERP"
+        description="EduBridge is AI-powered school and college management software (ERP + LMS) for Indian institutions: admissions, fees, attendance, exams, transport, HR and your own branded parent app. Book a free demo."
         path="/"
         keywords={[
           'education ERP India',
@@ -205,11 +205,11 @@ export default function Home({ stats, marqueeRows }) {
               </motion.div>
 
               <motion.h1 variants={heroHeadline} className="mt-7 text-4xl font-black leading-[1.02] tracking-[-.045em] text-slate-950 sm:text-5xl md:text-6xl lg:text-[4.5rem]">
-                AI-powered ERP for <span className="hx-gradient-text">schools, colleges & institutions.</span>
+                AI-powered school & college <span className="hx-gradient-text">management software.</span>
               </motion.h1>
 
               <motion.p variants={heroItem} className="mt-6 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
-                EduBridge is an AI-powered school and education ERP that connects academics, examinations, admissions, finance, HR, transport and campus operations across web and institution-branded iOS & Android apps.
+                EduBridge is AI-powered school and college ERP software for India that connects academics, examinations, admissions, finance, HR, transport and campus operations across web and institution-branded iOS & Android apps.
               </motion.p>
 
               <motion.div variants={heroItem} className="mt-8 flex flex-wrap gap-3">
@@ -394,13 +394,13 @@ export default function Home({ stats, marqueeRows }) {
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               <Reveal className="h-full">
-                <Link href="/school-erp" onPointerMove={trackSpotlight} className="home-audience-card spot group h-full">
+                <Link href="/school-management-software" onPointerMove={trackSpotlight} className="home-audience-card spot group h-full">
                   <span className="home-audience-icon"><Building2 size={25} /></span>
                   <div>
                     <p className="text-xs font-black uppercase tracking-[.16em] text-orange-600">K-12 Education</p>
-                    <h3 className="mt-2 text-2xl font-black text-slate-950">School ERP</h3>
+                    <h3 className="mt-2 text-2xl font-black text-slate-950">School Management Software</h3>
                     <p className="mt-3 leading-7 text-slate-600">Connect academics, examinations, fees, transport, parent engagement, student wellbeing and daily school operations in one system.</p>
-                    <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore School ERP <ArrowRight size={17} /></span>
+                    <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore School Management Software <ArrowRight size={17} /></span>
                   </div>
                 </Link>
               </Reveal>
