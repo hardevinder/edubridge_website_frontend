@@ -39,6 +39,8 @@ const groups = [
     links: [
       ['Features', '/features'],
       ['Case Studies', '/case-studies'],
+      ['Blog', '/blog'],
+      ['Locations', '/locations'],
       ['Pricing', '/pricing'],
       ['Contact', '/contact'],
       ['Privacy Policy', '/privacy-policy'],

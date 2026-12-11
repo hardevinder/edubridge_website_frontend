@@ -80,6 +80,8 @@ for (const file of walk(PAGES_DIR)) {
 const dynamicRoutes = [
   { prefix: '/modules', page: 'modules/[slug].jsx', data: 'data/moduleCatalog.js', key: 'modules' },
   { prefix: '/roles', page: 'roles/[slug].jsx', data: 'data/roleCatalog.js', key: 'roles' },
+  { prefix: '/locations', page: 'locations/[slug].jsx', data: 'data/locations.js', key: 'locations' },
+  { prefix: '/blog', page: 'blog/[slug].jsx', data: 'data/articles.js', key: 'articles' },
 ];
 // Module pages whose canonical points at another page are not listed (only canonical URLs belong here).
 const { moduleSeo } = await import(pathToFileURL(join(ROOT, 'data/moduleSeo.js')).href);

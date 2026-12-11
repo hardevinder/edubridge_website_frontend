@@ -341,6 +341,16 @@ export const seoLandingPages = {
       'CBSE and configurable state-board academic and examination processes',
       'Transport, fees, attendance, academics and parent/student engagement in one platform',
     ],
+    locationLinksHeading: 'School ERP in Punjab cities',
+    locationLinks: [
+      ['/locations/mohali-chandigarh', 'Mohali & Chandigarh'],
+      ['/locations/ludhiana', 'Ludhiana'],
+      ['/locations/amritsar', 'Amritsar'],
+      ['/locations/jalandhar', 'Jalandhar'],
+      ['/locations/patiala', 'Patiala'],
+      ['/locations/bathinda', 'Bathinda'],
+      ['/locations', 'All locations'],
+    ],
     keywords: ['best school ERP Punjab', 'school ERP Punjab', 'school management software Punjab', 'ERP LMS Punjab schools', 'school software Mohali Chandigarh Punjab'],
     faqs: [
       { q: 'Is EduBridge suitable for schools in Punjab?', a: 'Yes. EduBridge supports school ERP and LMS workflows used by institutions in Punjab, with a Mohali presence for implementation and support coordination.' },

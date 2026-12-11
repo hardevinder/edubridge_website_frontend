@@ -240,6 +240,17 @@ export default function SearchLandingPage({ data }) {
           </section>
         )}
 
+        {data.locationLinks?.length > 0 && (
+          <section className="bg-slate-50 py-14" aria-label="Cities">
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <h2 className="text-2xl font-black text-slate-950 md:text-3xl">{data.locationLinksHeading || 'EduBridge in your city'}</h2>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {data.locationLinks.map(([href, label]) => <Link key={href} href={href} className="rounded-xl border border-slate-300 bg-white px-4 py-3 font-bold text-slate-800 hover:border-orange-300 hover:text-orange-700">{label} →</Link>)}
+              </div>
+            </div>
+          </section>
+        )}
+
         {data.feeSections?.length > 0 && (
           <section className="py-16 md:py-24" aria-label="School fee management workflows">
             <div className="mx-auto max-w-7xl px-5 md:px-8">
