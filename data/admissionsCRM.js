@@ -79,12 +79,28 @@ export const crmFeatures = [
 ];
 export const crmFAQs = [
   [
+    "What is an admission CRM?",
+    "An admission CRM is software that tracks every admission enquiry from first contact to confirmed admission. It records where each lead came from, assigns it to a counsellor, keeps the full follow-up history and shows management how many enquiries turn into admissions."
+  ],
+  [
+    "Is EduBridge Admission CRM for schools or colleges?",
+    "Both. Schools use it to manage parent enquiries, walk-ins, campus visits and entrance tests. Colleges and universities use it for programme-wise leads, counsellor teams, field outreach and marketing budgets. Each institution configures the stages, sources and roles it needs."
+  ],
+  [
+    "What is the difference between an admission CRM and admission management software?",
+    "An admission CRM focuses on enquiries, follow-ups and marketing performance before a student joins. Admission management software covers the full process, including entrance tests and enrolment. In EduBridge both are connected: a confirmed lead becomes a student record in the ERP without re-entering data."
+  ],
+  [
+    "Does the admission CRM connect with the school or college ERP?",
+    "Yes. Convert to Admission creates the student record in EduBridge ERP, so class or programme, fees, attendance and the parent or student app follow from the same data."
+  ],
+  [
     "Where can I watch the EduBridge Admissions CRM demo?",
     "Watch the product demo on this page or on YouTube. Timestamped chapters cover the Director Command Centre, AI Admission Advisor, daily briefings, counsellor assignment, admission targets, field operations, marketing analytics, cloud telephony and QR registration."
   ],
   [
     "What does EduBridge Admissions CRM include?",
-    "It connects lead and enquiry management, QR registration, counsellor follow-ups, field outreach, marketing budgets, source performance, AI-assisted insights and admission reporting for colleges and universities."
+    "It connects lead and enquiry management, QR registration, counsellor follow-ups, field outreach, marketing budgets, source performance, AI-assisted insights and admission reporting for schools, colleges and universities."
   ],
   [
     "How does QR registration create admission leads?",

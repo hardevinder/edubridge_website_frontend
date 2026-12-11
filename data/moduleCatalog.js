@@ -202,7 +202,7 @@ export const modules = [
     ['Principal','HOD','Coordinator','Staff'],
     ['Open inbox','Review priority actions','Jump to source workflow','Approve, return or complete'],
     ['Fewer missed approvals','Less dashboard hopping','Clear personal accountability'],'Productivity'),
-  m('admission-crm','Admission CRM & Enquiries','admissions','Connect admission enquiries, QR registration, counsellor follow-ups, field outreach, marketing budgets and AI insights for colleges and universities.',
+  m('admission-crm','Admission CRM & Enquiries','admissions','Connect admission enquiries, QR registration, counsellor follow-ups, field outreach, marketing budgets and AI insights for schools, colleges and universities.',
     ['Lead ownership & follow-up history','QR registration & workload-based allocation','Counsellor targets & field outreach','Marketing budgets & source performance','AI Admission Advisor & management briefings'],
     ['Front Office','Admission Team','Management'],
     ['Capture enquiry','Follow up and qualify','Register applicant','Convert to student'],
