@@ -5,6 +5,14 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  'inventory': {
+    canonicalPath: '/school-college-inventory-management-software',
+    mainPage: { href: '/school-college-inventory-management-software', label: 'See the full Inventory Management Software overview' },
+  },
+  'department-inventory': {
+    canonicalPath: '/school-college-inventory-management-software',
+    mainPage: { href: '/school-college-inventory-management-software', label: 'See department-wise inventory with a super admin' },
+  },
   'smart-assessments': {
     title: 'Smart Assessments: Online Tests & AI Answer Evaluation | EduBridge',
     description: 'Run online or paper tests, create questions with AI, scan handwritten answer sheets and get AI-suggested marks that teachers approve. Book a demo.',

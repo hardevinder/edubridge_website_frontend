@@ -290,6 +290,29 @@ export default function SearchLandingPage({ data }) {
           </section>
         )}
 
+        {data.roleCards?.length > 0 && (
+          <section className="bg-slate-50 py-16 md:py-24" aria-label={data.roleCardsKicker || 'Roles'}>
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <div className="max-w-4xl">
+                <span className="brand-kicker">{data.roleCardsKicker || 'Roles'}</span>
+                <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">{data.roleCardsHeading}</h2>
+                {data.roleCardsIntro && <p className="mt-5 max-w-3xl leading-7 text-slate-600">{data.roleCardsIntro}</p>}
+              </div>
+              <div className="mt-10 grid gap-6 lg:grid-cols-3">
+                {data.roleCards.map(([name, tagline, points]) => (
+                  <article key={name} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+                    <h3 className="text-2xl font-black text-slate-950">{name}</h3>
+                    <p className="mt-2 font-semibold text-orange-700">{tagline}</p>
+                    <ul className="mt-5 space-y-3">
+                      {points.map((item) => <li key={item} className="flex gap-2 leading-6 text-slate-700"><CheckCircle2 className="mt-1 shrink-0 text-orange-500" size={16} /><span>{item}</span></li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {data.inventorySections?.length > 0 && (
           <section className="py-16 md:py-24" aria-label="Inventory operations and stock workflows">
             <div className="mx-auto max-w-7xl px-5 md:px-8">

@@ -1663,33 +1663,74 @@ export const seoLandingPages = {
   },
   /* INVENTORY_SEO_START:school-college-inventory-management-software */
   "school-college-inventory-management-software": {
-  "eyebrow": "School & College Inventory Management",
-  "title": "Inventory Management Software for Colleges & Schools | EduBridge",
-  "h1": "School & College Inventory Management Software for Stores, Stock and Departments",
-  "description": "Track stock, assets, purchases and issues across labs, hostels, departments and campuses. Built for colleges, universities and schools.",
-  "intro": "EduBridge ERP helps schools and colleges organize inventory across stores, laboratories, offices and academic departments. Track incoming stock, maintain item-wise balances, record issues to staff or departments, accept returns and monitor low-stock items with controlled access and transaction history. Keep stock administration connected to your institution instead of scattered spreadsheets.",
-  "audience": "School administrators, college departments, store in-charges, lab in-charges and inventory teams managing supplies and returnable equipment.",
+  "eyebrow": "Department-wise Inventory · Central Control",
+  "title": "School & College Inventory Management Software | EduBridge",
+  "h1": "Role-Based Inventory Management Software for Schools, Colleges and Universities",
+  "description": "Each department runs its own inventory while one super admin sees everything. Stock, issues, returns, transfers and low-stock reports for schools and colleges.",
+  "intro": "In most schools and colleges, the central store, every lab and every department keep their own registers, and nobody sees the full picture. EduBridge gives each department its own inventory to maintain: the science lab, computer lab, sports department, library or college department receives, issues and returns its own stock. One super admin sees and controls inventory across the whole institution, from one dashboard.",
+  "audience": "Principals, administrators, store and inventory heads, HODs, lab in-charges and sports in-charges in schools, colleges and universities.",
   "highlights": [
-    "Create inventory categories, items and item codes",
-    "Manage central stores, laboratories, departments and other inventory locations",
-    "Register opening stock and stock received",
-    "Record item issues to staff and departments",
-    "Track due dates and returnable item returns",
-    "Move available stock between inventory locations",
-    "Record approved stock adjustments and stock transaction history",
-    "Review item-wise stock availability and low-stock reports",
-    "Store vendor and bill references on relevant stock records",
-    "Use role-based permissions for store and department operations"
+    "Each department maintains its own inventory with its own in-charge",
+    "One super admin sees and controls stock across every department",
+    "Role-based permissions: super admin, department in-charge, staff and view-only",
+    "Central store, labs, departments, offices and hostels as separate locations",
+    "Categories, items and item codes set up once for the whole institution",
+    "Opening stock and goods received, with vendor and bill references",
+    "Departments request stock from the central store",
+    "Items issued to staff or departments, with returnable items and due dates",
+    "Return requests and confirmations for returnable equipment",
+    "Transfers between locations and recorded stock adjustments",
+    "Item-wise and location-wise stock and low-stock reports",
+    "Full transaction history with cancellation safeguards"
   ],
   "keywords": [
     "school inventory management software",
     "college inventory management software",
+    "department wise inventory management system",
+    "role based inventory management system",
+    "university inventory management software",
     "school stock management system",
     "school store management software",
-    "department inventory management software",
-    "school laboratory inventory software",
-    "inventory issue return tracking school",
-    "school inventory low stock report"
+    "lab inventory management software"
+  ],
+  "roleCardsKicker": "Who does what",
+  "roleCardsHeading": "Every department runs its own stock. One super admin sees it all.",
+  "roleCardsIntro": "Permissions decide what each person can see and change, so departments work independently without losing central control.",
+  "roleCards": [
+    [
+      "Super admin",
+      "Controls inventory across the whole institution.",
+      [
+        "Sees the stock of every department, lab and store in one view",
+        "Sets up categories, items, item codes and locations",
+        "Assigns an in-charge to each department and sets their permissions",
+        "Fulfils department requests and moves stock between locations",
+        "Records approved stock adjustments",
+        "Institution-wide stock, movement and low-stock reports"
+      ]
+    ],
+    [
+      "Department in-charge",
+      "HOD, lab in-charge, sports in-charge or store keeper.",
+      [
+        "Sees and maintains only their own department’s stock",
+        "Requests items from the central store",
+        "Receives stock and records opening balances",
+        "Issues items to staff in the department",
+        "Tracks returnable items and confirms returns",
+        "Low-stock report for their own location"
+      ]
+    ],
+    [
+      "Staff and view-only users",
+      "Teachers, lab assistants and others who use the items.",
+      [
+        "Items issued against their name, with due dates for returnable equipment",
+        "Return requests for items they no longer need",
+        "View-only access to stock where the admin allows it",
+        "No changes to stock records without permission"
+      ]
+    ]
   ],
   "inventorySections": [
     {
@@ -1755,24 +1796,36 @@ export const seoLandingPages = {
   ],
   "faqs": [
     {
-      "q": "Can schools track inventory in multiple departments?",
-      "a": "Yes. EduBridge supports multiple inventory locations and department-wise stock workflows, so stores and labs can maintain clearer records."
+      "q": "Can each department manage its own inventory?",
+      "a": "Yes. Every department, lab or store is its own inventory location with its own in-charge, who receives, issues and returns stock for that department only."
     },
     {
-      "q": "Can an item be issued to a staff member and returned later?",
-      "a": "Yes. Stock issues and returnable-item workflows help document responsibility and return status, including due dates where applicable."
+      "q": "Who can see the inventory of all departments?",
+      "a": "The super admin sees and controls stock across every department, lab and store, and can run institution-wide reports. Other users see only what their role allows."
     },
     {
-      "q": "Does EduBridge show low-stock items?",
-      "a": "Yes. Inventory reporting includes low-stock filtering based on item-level minimum thresholds. Automatic low-stock messages are not claimed."
+      "q": "Can departments request stock from the central store?",
+      "a": "Yes. Department in-charges request items from the central store, and stock moves to the department with a recorded transaction."
     },
     {
-      "q": "Can inventory be transferred between stores or departments?",
-      "a": "Yes. The inventory system supports stock movement between configured locations with associated transaction records."
+      "q": "Can we track who has returnable equipment?",
+      "a": "Yes. Items are issued against a staff member or department with due dates where needed, and returns are requested and confirmed in the system."
     },
     {
-      "q": "Is this an asset depreciation or procurement approval system?",
-      "a": "This page describes verified inventory and stock-handling workflows. Asset depreciation, barcode scanning and purchase-order approvals are not advertised as standard features."
+      "q": "Does it show low-stock items?",
+      "a": "Yes. Reports show items below the minimum level you set, by item, category or location. Automatic low-stock messages are not part of the standard system."
+    },
+    {
+      "q": "Can inventory be transferred between departments?",
+      "a": "Yes. Stock can be moved between locations, and every transfer is recorded in the transaction history."
+    },
+    {
+      "q": "Is it suitable for colleges and universities with many departments?",
+      "a": "Yes. Each academic department, lab, hostel or office can run its own inventory, while the super admin keeps one view across the institution."
+    },
+    {
+      "q": "Does it include asset depreciation, barcodes or purchase orders?",
+      "a": "No. Asset depreciation, barcode scanning and purchase-order approvals are not standard features. The system focuses on stock, issues, returns, transfers and reports."
     }
   ],
   "videos": [],
@@ -1782,29 +1835,33 @@ export const seoLandingPages = {
 
   /* INVENTORY_SEO_START:school-laboratory-inventory-management-software */
   "school-laboratory-inventory-management-software": {
-  "eyebrow": "School Laboratory & Department Stock",
-  "title": "School Laboratory Inventory & Stock Issue Software | EduBridge",
-  "h1": "Manage Laboratory, Department and School Store Inventory in One Place",
-  "description": "Organize school laboratory and department inventory: receive stock, issue supplies, record returns and transfers, and monitor location-wise balances with EduBridge ERP.",
-  "intro": "Science labs, computer labs, sports departments and administrative stores have different inventory needs. EduBridge gives school and college teams location-based stock records, item issues, returnable-item tracking and low-stock reports, connected to institutional permissions and administration.",
+  "eyebrow": "Laboratory Inventory",
+  "title": "Lab Inventory Management Software for Schools & Colleges | EduBridge",
+  "h1": "Lab Inventory Management for School and College Laboratories",
+  "description": "Each science, computer and college lab keeps its own stock of apparatus, chemicals and equipment, with issues, returns and low-stock reports. Book a demo.",
+  "intro": "Every lab is different. A chemistry lab uses up chemicals and glassware, a physics lab lends out apparatus, and a computer lab tracks equipment. In EduBridge each lab is its own inventory location with its own lab in-charge, who records stock received, issues items to teachers and lab staff, tracks returns and checks what is running low. The super admin still sees every lab’s stock in one place.",
   "audience": "School laboratory in-charges, campus stores, academic departments and administrators looking for an organized issue-and-return inventory process.",
   "highlights": [
-    "Maintain separate stock locations for laboratories and departments",
-    "Register items and categorized stock records",
-    "Track opening balances and stock receipts",
-    "Issue materials to staff or departments",
-    "Manage returnable equipment issues and returns",
-    "Record movement between authorized locations",
-    "Review item-wise availability and low-stock reports",
-    "Keep movement and cancellation history for accountability"
+    "Each lab is a separate inventory location with its own in-charge",
+    "Chemistry, physics, biology, computer and college department labs",
+    "Consumables such as chemicals and glassware tracked as they are used",
+    "Returnable apparatus and equipment issued to staff with due dates",
+    "Return requests and confirmations for lab equipment",
+    "Requests to the central store when lab stock runs low",
+    "Transfers between labs and recorded adjustments for breakage",
+    "Item-wise and lab-wise stock and low-stock reports",
+    "Super admin view of every lab across the institution",
+    "Full movement and cancellation history for audits"
   ],
   "keywords": [
+    "lab inventory management software",
     "school laboratory inventory management software",
-    "lab inventory management for schools",
-    "school department inventory software",
-    "school store issue return management",
-    "college lab stock software"
+    "college lab inventory software",
+    "science lab stock register software",
+    "computer lab equipment tracking",
+    "laboratory stock management system"
   ],
+  "topLink": {"href": "/school-college-inventory-management-software", "label": "See department-wise inventory for the whole institution"},
   "inventorySections": [
     {
       "title": "Lab and Department Stock",
@@ -1839,16 +1896,24 @@ export const seoLandingPages = {
   ],
   "faqs": [
     {
-      "q": "Does EduBridge support laboratory inventory?",
-      "a": "Yes. Configurable inventory locations and stock processes support laboratory and department inventory records."
+      "q": "Can each lab maintain its own inventory?",
+      "a": "Yes. Every lab is its own inventory location with its own lab in-charge, who receives, issues and returns that lab’s stock."
     },
     {
-      "q": "Can schools track equipment returned by teachers?",
-      "a": "Yes. Issue and return workflows track returnable inventory items as part of the stock record."
+      "q": "How are consumables like chemicals tracked?",
+      "a": "Consumables are issued from the lab’s stock as they are used, so the balance always shows what is left and low-stock reports show what needs reordering."
     },
     {
-      "q": "Can lab in-charges see low-stock items?",
-      "a": "Authorized users can view relevant inventory records and low-stock reports based on their configured permissions."
+      "q": "Can we track apparatus lent to teachers?",
+      "a": "Yes. Returnable apparatus is issued against the staff member with a due date where needed, and returns are confirmed in the system."
+    },
+    {
+      "q": "How do we record breakage?",
+      "a": "Broken or damaged items are recorded as stock adjustments, which are kept in the transaction history."
+    },
+    {
+      "q": "Can the principal or admin see all labs?",
+      "a": "Yes. The super admin sees the stock of every lab, department and store in one place."
     }
   ],
   "videos": [],

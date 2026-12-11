@@ -31,6 +31,7 @@ const groups = [
       ['Report Card Software', '/school-report-card-software'],
       ['Exam Result Analysis', '/exam-result-analysis-software'],
       ['College & University Exams', '/college-examination-management-software'],
+      ['Inventory Management', '/school-college-inventory-management-software'],
       ['Visitor Management', '/visitor-management'],
     ],
   },

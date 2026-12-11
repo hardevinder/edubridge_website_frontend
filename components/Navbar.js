@@ -26,7 +26,7 @@ const popularModules = [
   ['HR & Payroll', '/modules/payroll'],
   ['Transport Management', '/school-college-transport-management-software'],
   ['Live Bus Tracking', '/modules/live-bus-tracking'],
-  ['Inventory', '/modules/inventory'],
+  ['Inventory Management', '/school-college-inventory-management-software'],
   ['Library', '/modules/library'],
   ['Secure Chat', '/modules/secure-chat'],
   ['Teacher Performance', '/modules/teacher-performance'],
