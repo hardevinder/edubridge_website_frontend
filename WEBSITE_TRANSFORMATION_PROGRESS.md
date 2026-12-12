@@ -58,3 +58,8 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - Schema: WebPage, SoftwareApplication, BreadcrumbList, HowTo, FAQPage. Title "Student Assessment Software with AI Evaluation | EduBridge", description 158 chars.
 - /modules/smart-assessments now canonicalises to it; navbar "Smart Assessments" and internal links point to it.
 - Checks: 0 overflow at 320–1440, no console errors. Lighthouse (local) mobile p74 a97 bp100 seo100; desktop p82 a97 bp100 seo100.
+
+## HR & Payroll page (2026-12-12)
+- /school-hr-payroll-software rebuilt as a dedicated page: live payroll run (draft → published → paid), geo-fenced punch demo (150 m default radius), leave flow with balance update, interactive payslip calculator using the ERP's LOP formula (absent + 0.5 × half day without pay + 0.25 × short leave; per-day gross = gross ÷ working days), roles, 12 features, 15 FAQs.
+- Schema: WebPage, SoftwareApplication, BreadcrumbList, HowTo, FAQPage. Description 159 chars.
+- Checks: 0 overflow at 320–1440, no console errors. Lighthouse (local) mobile p78 a97 bp100 seo100; desktop p98 a97 bp100 seo100.

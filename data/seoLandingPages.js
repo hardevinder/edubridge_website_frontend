@@ -1467,13 +1467,14 @@ export const seoLandingPages = {
   ]
 },
 
+  // Used only for cross-links; the page itself is pages/school-hr-payroll-software.jsx.
   'school-hr-payroll-software': {
     path: '/school-hr-payroll-software',
     eyebrow: 'HR & Payroll Software',
     title: 'HR & Payroll Software for Schools & Colleges | EduBridge',
     h1: 'HR and Payroll Software for Schools and Colleges: Staff Attendance, Leave, Holidays and Payslips',
     description:
-      'Complete HR for school and college staff: employee records, app punch in/out attendance, leave, holidays, payroll with PF and TDS, and payslips emailed to every employee.',
+      'School HR and payroll: geo-fenced app punch in/out, leave with auto balances, holidays, salary structures, payroll with PF and TDS, payslips emailed to staff.',
     intro:
       'EduBridge gives schools and colleges a complete HR system for teaching and non-teaching staff. Keep every employee’s record and documents in one place, let staff punch in and out from the mobile app, manage leave requests and balances, and maintain the holiday calendar. At month end, run payroll from your salary structures with PF and TDS deductions, and email every employee their payslip, which they can also download any time from My Payslips. Principals and HODs approve leave, and teacher absences flow straight into substitution planning.',
     audience: 'HR teams, accounts teams, principals, HODs and management of schools, colleges and school groups.',
