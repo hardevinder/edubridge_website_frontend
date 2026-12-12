@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LiteYouTube from './LiteYouTube';
 
 const chapters = [
   [23, '0:23', 'Introducing EduBridge Smart Transport Management'],
@@ -19,7 +20,7 @@ export default function TransportVideo() {
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <div className="aspect-video overflow-hidden rounded-2xl bg-slate-950">
-              <iframe className="h-full w-full" src="https://www.youtube-nocookie.com/embed/8um_6WRSo7s" title="EduBridge Smart Transport Management System video demonstration" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+              <LiteYouTube id="8um_6WRSo7s" title="EduBridge Smart Transport Management System video demonstration" className="h-full w-full" />
             </div>
             <a href="https://youtu.be/8um_6WRSo7s" className="mt-4 inline-block font-bold text-orange-700 underline underline-offset-4">Watch the transport video on YouTube</a>
           </div>

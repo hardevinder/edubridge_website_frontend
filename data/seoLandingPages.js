@@ -25,12 +25,13 @@ const commonFaq = [
 ];
 
 export const seoLandingPages = {
+  // Used only for cross-links; the page itself is pages/school-substitution-management-software.jsx.
   "school-substitution-management-software": {
   "path": "/school-substitution-management-software",
   "eyebrow": "Smart Substitution Management",
-  "title": "School Substitution Management Software | EduBridge ERP",
+  "title": "Teacher Substitution Management Software | EduBridge",
   "h1": "Smart Teacher Substitution Management for Schools",
-  "description": "Manage teacher absences with EduBridge: Smart Pick recommendations, subject and timetable matching, teacher notifications and daily substitution reports.",
+  "description": "Arrange teacher substitutions in minutes: EduBridge finds free teachers, ranks them by subject fit, workload and fairness, alerts them on the app and hands over the lesson plan.",
   "intro": "When a teacher is absent, coordinators need to arrange classroom cover with confidence. EduBridge Smart Substitution Management brings subject matching, timetable availability, teaching load and recent substitution history together, helping staff review recommended teachers before confirming a replacement.",
   "audience": "Academic coordinators arranging daily cover, principals checking teacher availability and teachers receiving substitution duties.",
   "coverageHeading": "From teacher absence to confirmed classroom cover",

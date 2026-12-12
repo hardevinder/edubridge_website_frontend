@@ -38,6 +38,7 @@ import LiveTimetableBoard from '../components/timetable/LiveTimetableBoard';
 import SubstitutionSimulator from '../components/timetable/SubstitutionSimulator';
 import ClashResolver from '../components/timetable/ClashResolver';
 import CoverageLedger from '../components/timetable/CoverageLedger';
+import SubstitutionRules from '../components/timetable/SubstitutionRules';
 import s from '../styles/Timetable.module.css';
 
 const base = 'https://www.edubridgeerp.in';
@@ -60,13 +61,6 @@ const stats = [
   ['100%', 'Changes kept in the audit trail'],
 ];
 
-const rules = [
-  { value: 6, unit: 'periods', title: 'Daily teaching limit', text: 'A teacher is never given more periods in a day than the limit.', max: 8 },
-  { value: 2, unit: 'covers', title: 'Daily substitution limit', text: 'Covers are spread out instead of falling on the same teacher.', max: 4 },
-  { value: 3, unit: 'in a row', title: 'Consecutive period limit', text: 'No teacher is pushed into a long run of back-to-back periods.', max: 5 },
-  { value: 1, unit: 'free', title: 'Free periods protected', text: 'Each teacher keeps at least the minimum free periods in the day.', max: 3 },
-  { value: 28, unit: 'days', title: 'Fairness window', text: 'Recent covers lower a teacher’s rank so duties rotate fairly.', max: 90 },
-];
 
 const hubNodes = [
   { icon: CalendarClock, title: 'Timetable period', text: 'Each period knows its class, subject and teacher, so the right plan opens at the right time.' },
@@ -263,18 +257,7 @@ export default function SchoolTimetableSoftware() {
                 <h2 id="rules-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Workload rules checked on every substitution</h2>
                 <p className="mt-5 leading-7 text-slate-600">Each suggestion respects your school’s limits, so no teacher is overloaded. These are the default values; each branch can set its own.</p>
               </Reveal>
-              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {rules.map((r, i) => (
-                  <Reveal key={r.title} delay={i * 0.06} className={s.rule}>
-                    <b>{r.value}<small>{r.unit}</small></b>
-                    <h3>{r.title}</h3>
-                    <p>{r.text}</p>
-                    <span className={s.ruleMeter} aria-hidden="true">
-                      {Array.from({ length: 6 }, (_, k) => <i key={k} className={k < Math.max(1, Math.round((r.value / r.max) * 6)) ? s.on : ''} />)}
-                    </span>
-                  </Reveal>
-                ))}
-              </div>
+              <SubstitutionRules />
             </div>
           </section>
 

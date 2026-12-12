@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LiteYouTube from './LiteYouTube';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -60,7 +61,7 @@ export default function PrincipalDashboardPage({ role, linkedModules }) {
           <h2 id="video-heading" className="mt-3 text-3xl font-black text-slate-950 md:text-4xl">See the Principal Dashboard in action</h2>
           <p className="mt-4 max-w-4xl leading-7 text-slate-600">Watch the EduBridge Principal Command Center demonstration, from questions about school records to classroom monitoring, teacher performance, examination analytics and student health.</p>
           <div className="mt-7 aspect-video overflow-hidden rounded-2xl bg-slate-950 shadow-xl">
-            <iframe className="h-full w-full border-0" width="1280" height="720" src="https://www.youtube-nocookie.com/embed/c3UYCTGikMM" title="EduBridge Principal Dashboard and School Command Center video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            <LiteYouTube id="c3UYCTGikMM" title="EduBridge Principal Dashboard and School Command Center video demonstration" className="h-full w-full" />
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-600">The walkthrough uses a demo school. <a className="font-semibold text-orange-700 underline" href="https://www.youtube.com/watch?v=c3UYCTGikMM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p>
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6"><h3 className="text-xl font-bold text-slate-950">What the video demonstrates</h3><p className="mt-3 leading-7 text-slate-600">The walkthrough opens with school AI questions about attendance and calendar events, then introduces the Principal Command Center. It explores classroom monitoring and the Teacher Performance Board, including evidence coverage, teaching records and score adjustments. It also shows examination reporting, class performance charts and student health screening before returning to the school leadership overview.</p></div>

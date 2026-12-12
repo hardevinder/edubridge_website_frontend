@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LiteYouTube from './LiteYouTube';
 import TransportVideo from './TransportVideo';
 import SubstitutionVideo from './SubstitutionVideo';
 import { ArrowRight, BrainCircuit, CheckCircle2, GraduationCap, Layers3, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
@@ -454,7 +455,7 @@ export default function SearchLandingPage({ data, children }) {
                   return (
                     <article key={id} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
                       <div className="aspect-video bg-slate-950">
-                        <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${id}`} title={video.title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+                        <LiteYouTube id={id} title={video.title} className="h-full w-full" />
                       </div>
                       <div className="p-6">
                         <h3 className="text-xl font-black text-slate-950">{video.title}</h3>

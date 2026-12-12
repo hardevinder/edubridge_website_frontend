@@ -396,6 +396,12 @@ export default function HeroDashboards() {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Start the live updates a moment after load so they don't compete with first paint and hydration.
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setStarted(true), 3500);
+    return () => clearTimeout(t);
+  }, []);
   const [live, setLive] = useState(() => initialLive(0));
   const tick = useRef(3);
   const rail = useRef(null);
@@ -414,14 +420,14 @@ export default function HeroDashboards() {
 
   // Rotate through roles.
   useEffect(() => {
-    if (reduce || paused) return undefined;
+    if (reduce || paused || !started) return undefined;
     const t = setTimeout(() => setIndex((i) => (i + 1) % dashboards.length), ROLE_MS);
     return () => clearTimeout(t);
-  }, [index, paused, reduce]);
+  }, [index, paused, reduce, started]);
 
   // Live ticks: nudge counters and push new activity.
   useEffect(() => {
-    if (reduce) return undefined;
+    if (reduce || !started) return undefined;
     const t = setInterval(() => {
       if (document.hidden) return;
       const cur = dashboards[index];
@@ -436,14 +442,14 @@ export default function HeroDashboards() {
       });
     }, TICK_MS);
     return () => clearInterval(t);
-  }, [index, reduce]);
+  }, [index, reduce, started]);
 
   const RoleIcon = d.icon;
 
   return (
     <div
       className="hx-visual hd"
-      onMouseEnter={() => setPaused(true)}
+      onMouseEnter={() => { setPaused(true); setStarted(true); }}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
@@ -466,7 +472,7 @@ export default function HeroDashboards() {
             >
               <Icon size={13} />
               {x.role}
-              {active && !reduce && (
+              {active && !reduce && started && (
                 <span className="hd-pill-progress" style={{ animationDuration: `${ROLE_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }} aria-hidden="true" />
               )}
             </button>
@@ -547,7 +553,6 @@ export default function HeroDashboards() {
                         {feed.map(({ f, id }) => (
                           <motion.li
                             key={id}
-                            layout
                             initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}

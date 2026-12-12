@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LiteYouTube from './LiteYouTube';
 
 const chapters = [
   [12, '0:12', 'Introducing Smart Substitution Management'],
@@ -18,7 +19,7 @@ export default function SubstitutionVideo() {
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <div className="aspect-video overflow-hidden rounded-2xl bg-slate-950">
-              <iframe className="h-full w-full" src="https://www.youtube-nocookie.com/embed/jG-uM6xrF3s" title="EduBridge Smart Substitution Management demonstration" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+              <LiteYouTube id="jG-uM6xrF3s" title="EduBridge Smart Substitution Management demonstration" className="h-full w-full" />
             </div>
             <a href="https://youtu.be/jG-uM6xrF3s" className="mt-4 inline-block font-bold text-orange-700 underline underline-offset-4">Watch the substitution video on YouTube</a>
           </div>
