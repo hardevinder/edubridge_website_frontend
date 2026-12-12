@@ -28,6 +28,10 @@ Last updated: 2026-12-12. Working branch: `main` (local commits only — nothing
    - Contrast: primary button `#cc4a10` (4.6:1); labels linked to all demo form inputs; contact list markup fixed.
 6. Responsive: 81 pages (all static + samples of each dynamic template + 404) scanned at 320/390/768/1024/1440 — 0 horizontal overflow (fixed /cbse-analyzer, /contact, /mobile-app).
 
+7. `/school-substitution-management-software`: dedicated page (dark hero with the substitution walkthrough, problems, Smart Score steps, shared workload rules, 12 features, video, FAQ, Software/Breadcrumb/FAQ schema). Rules extracted to `components/timetable/SubstitutionRules.jsx`.
+8. `components/LiteYouTube.jsx`: click-to-play facade replaces every YouTube iframe (7 components). No YouTube scripts/cookies until play; fixes Best Practices cookie issue.
+9. Home hero live updates start 3.5 s after load (or on hover), removed layout animation in the activity feed.
+
 ## Measured results (local production build, Lighthouse 13, Tawk blocked)
 | Page | Before (mobile perf / LCP) | After (mobile perf / LCP) | A11y | BP | SEO |
 |---|---|---|---|---|---|
@@ -38,13 +42,13 @@ Last updated: 2026-12-12. Working branch: `main` (local commits only — nothing
 | /admission-crm | 77 / 1.3 s | 90 / 0.8 s | 97 | 100 | 100 |
 | /college-erp | — | 96 / 0.7 s | 96 | 100 | 100 |
 | /school-college-transport-management-software | — | 91 / 0.8 s | 96 | 100 | 100 |
-CLS is 0 on all measured pages. Desktop: / 76 → re-measure; /school-management-software 96.
+CLS ≤ 0.02 on all measured pages. Desktop after: / 100, /school-timetable-software 100, /contact 100, /school-substitution-management-software 100 (BP 96 → 100 after the YouTube facade), /school-management-software 96.
+Mobile TBT is unreliable on this machine (load average ~7 on 4 cores, Lighthouse benchmarkIndex ~1000): the same home build measured 540 ms and 2,200 ms. Verify with PageSpeed Insights after deploy.
 Note: localhost numbers exclude network latency and Tawk; field data will differ.
 
 ## Pending / next session
 - Needs owner input: GA4 Measurement ID (set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in production env); WhatsApp business number (none verified, so no WhatsApp button yet); real testimonials/logos with permission; About page facts.
 - Meta descriptions >160 chars on ~110 pages (Google truncates; rewrite gradually, highest-traffic pages first).
-- `/school-substitution-management-software` still uses the generic landing template — upgrade like the timetable page.
 - Home mobile TBT ~0.5 s: consider lazy-hydrating below-fold demos (CampusWalkthrough, TransportAppsShowcase).
 - Remaining minor contrast items inside CampusWalkthrough (text-slate-400 at 10px).
 - Monthly blog plan continues (see memory / data/articles.js).

@@ -20,7 +20,7 @@ export default function LiteYouTube({ id, title, className = '' }) {
   return (
     <button type="button" onClick={() => setPlay(true)} className={`group relative block overflow-hidden bg-slate-950 ${className}`} aria-label={`Play video: ${title}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" className="absolute inset-0 h-full w-full object-cover opacity-90 transition group-hover:opacity-100" />
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`${title} (video thumbnail)`} loading="lazy" decoding="async" width="480" height="360" className="absolute inset-0 h-full w-full object-cover opacity-90 transition group-hover:opacity-100" />
       <span className="absolute inset-0 flex items-center justify-center">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#cc4a10] text-white shadow-2xl shadow-black/40 transition group-hover:scale-110">
           <Play size={28} className="ml-1" fill="currentColor" />
