@@ -44,9 +44,10 @@ function NextSteps() {
       <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-orange-500/25 to-sky-500/10 blur-3xl" />
       <div className="relative rounded-[2rem] border border-white/10 bg-slate-900/80 p-6 shadow-2xl backdrop-blur md:p-7">
         <p className="text-xs font-black uppercase tracking-[.18em] text-orange-300">What happens next</p>
-        <ol className="relative mt-6 space-y-5">
+        <div className="relative mt-6">
           <span className="absolute bottom-5 left-[21px] top-5 w-px bg-white/10" />
           <motion.span className="absolute left-[21px] top-5 w-px bg-gradient-to-b from-orange-400 to-amber-300" animate={{ height: `${(active / (steps.length - 1)) * 82}%` }} transition={{ duration: 0.6 }} />
+          <ol className="relative space-y-5">
           {steps.map(({ icon: Icon, title, text }, k) => {
             const on = k <= active;
             return (
@@ -63,7 +64,8 @@ function NextSteps() {
               </li>
             );
           })}
-        </ol>
+          </ol>
+        </div>
         <a href="#demo-form" className="mt-7 flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-sm font-black text-slate-950 transition hover:bg-orange-100">Start with step 1 <ArrowRight size={16} /></a>
       </div>
     </div>
@@ -75,9 +77,9 @@ function ContactCard({ icon: Icon, label, value, href, action, onCopy, copied })
     <div className="group relative flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-900/5">
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md shadow-orange-500/20"><Icon size={20} /></span>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-black uppercase tracking-[.16em] text-slate-400">{label}</p>
+        <p className="text-[11px] font-black uppercase tracking-[.16em] text-slate-500">{label}</p>
         <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined} className="mt-0.5 block font-bold leading-6 text-slate-900 [overflow-wrap:anywhere] after:absolute after:inset-0 hover:text-orange-700">{value}</a>
-        {action && <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-orange-600">{action} <ArrowUpRight size={13} /></span>}
+        {action && <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-orange-700">{action} <ArrowUpRight size={13} /></span>}
       </div>
       {onCopy && (
         <button type="button" onClick={onCopy} className="relative z-10 rounded-xl border border-slate-200 px-2.5 py-2 text-xs font-bold text-slate-500 transition hover:border-orange-200 hover:text-orange-700" aria-label={`Copy ${label.toLowerCase()}`}>
@@ -105,7 +107,7 @@ export default function Contact() {
           <div className="absolute -left-32 -top-20 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
           <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.15fr_.85fr]">
-            <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <motion.div initial={{ y: 18 }} animate={{ y: 0 }} transition={{ duration: 0.5 }}>
               <span className="brand-kicker brand-kicker-dark"><Sparkles size={14} className="mr-2" />Personalized product demo</span>
               <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-[-.035em] md:text-6xl">Show us how your institution works. <span className="gradient-text">We’ll show you how EduBridge can fit.</span></h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">For schools, colleges and multi-campus institutions. We can focus on academics, fees, exams, transport, HR, AI, mobile apps or your complete workflow.</p>

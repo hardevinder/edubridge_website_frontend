@@ -155,9 +155,10 @@ const heroStagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
 };
+// Position-only (no fade) so hero text is visible in the server HTML and paints immediately.
 const heroItem = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { y: 18 },
+  show: { y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 // Headline animates position only (no fade) so it paints immediately for LCP.
 const heroHeadline = {

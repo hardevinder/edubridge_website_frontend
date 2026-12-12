@@ -1,0 +1,50 @@
+# EduBridge Website Transformation — Progress
+
+Last updated: 2026-12-12. Working branch: `main` (local commits only — nothing pushed or deployed).
+
+## Ground rules (from the owner)
+- Never publish fabricated testimonials, client logos, customer counts, awards or security claims.
+- Location pages: `clients: '25+'` only; change only with numbers from the owner.
+- Enquiry API (`pages/api/website-enquiry.js` → CRM `/integrations/website-enquiries`) has captcha + rate limits. Do NOT send test submissions (they create real CRM leads).
+- Deploy is manual on the owner's nginx server: `git pull && npm ci && npm run build && restart`.
+
+## Done
+1. Home: live multi-role dashboard hero (11 roles, web + app), balanced 18-role directory, FAQ + FAQPage/WebSite schema.
+2. `/school-timetable-software`: dedicated page — live period board (principal/teacher/parent views), smart substitution walkthrough (Smart Score formula from pits-backend), workload rules, clash resolver, mid-session coverage record, lesson-plan hub, FAQ + SoftwareApplication/Breadcrumb/FAQ schema.
+3. Conversion:
+   - Sticky mobile CTA bar (Call + Book a free demo) on all pages except /contact, /login, /dashboard; body padding so it never covers content.
+   - One shared demo modal opened via `openDemo()` (utils/track.js); modal is a proper dialog (Esc, focus, scroll lock).
+   - Conversion events via `track()`: `generate_lead` (demo form success, with product + institution type), `demo_form_open`, `cta_click`, `phone_click`, `email_click`, `whatsapp_click`. Pushed to `dataLayer`; GA4 loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set.
+   - Tawk chat bubble offset on mobile so it sits above the sticky bar.
+4. Technical SEO:
+   - Audit of all sitemap URLs: no broken internal links, every page has 1 H1, canonical, OG image, valid JSON-LD, image alts.
+   - Titles: SEOHead adds the brand only when it fits; long titles shortened (≤62 chars where possible).
+   - Sitemap excludes non-canonical `/roles/accounts`, `/roles/examination` and `/404` (196 URLs).
+   - Custom 404 page (noindex) with links to main products. `<html lang="en-IN">`.
+5. Performance & accessibility:
+   - `Reveal` no longer hides content in server HTML: above-the-fold content paints immediately; only below-fold content animates in. `<noscript>` fallback keeps all animated content visible without JS.
+   - Home hero, contact hero: removed opacity fades on LCP text.
+   - Removed unused components (incl. fake Testimonials/TrustedByCarousel, FAQ with unverified claims) and `react-slick`/`slick-carousel` (CSS was loaded on every page).
+   - Contrast: primary button `#cc4a10` (4.6:1); labels linked to all demo form inputs; contact list markup fixed.
+6. Responsive: 81 pages (all static + samples of each dynamic template + 404) scanned at 320/390/768/1024/1440 — 0 horizontal overflow (fixed /cbse-analyzer, /contact, /mobile-app).
+
+## Measured results (local production build, Lighthouse 13, Tawk blocked)
+| Page | Before (mobile perf / LCP) | After (mobile perf / LCP) | A11y | BP | SEO |
+|---|---|---|---|---|---|
+| / | 48 / 9.4 s | 86 / 0.8 s | 96 | 100 | 100 |
+| /school-timetable-software | 49 / 9.6 s | 88 / 1.1 s | 97 | 100 | 100 |
+| /contact | 66 / 3.1 s | 93 / 0.6 s | 88 → 96 | 100 | 100 |
+| /school-management-software | 83 / 0.7 s | 96 / 0.6 s | 96 | 100 | 100 |
+| /admission-crm | 77 / 1.3 s | 90 / 0.8 s | 97 | 100 | 100 |
+| /college-erp | — | 96 / 0.7 s | 96 | 100 | 100 |
+| /school-college-transport-management-software | — | 91 / 0.8 s | 96 | 100 | 100 |
+CLS is 0 on all measured pages. Desktop: / 76 → re-measure; /school-management-software 96.
+Note: localhost numbers exclude network latency and Tawk; field data will differ.
+
+## Pending / next session
+- Needs owner input: GA4 Measurement ID (set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in production env); WhatsApp business number (none verified, so no WhatsApp button yet); real testimonials/logos with permission; About page facts.
+- Meta descriptions >160 chars on ~110 pages (Google truncates; rewrite gradually, highest-traffic pages first).
+- `/school-substitution-management-software` still uses the generic landing template — upgrade like the timetable page.
+- Home mobile TBT ~0.5 s: consider lazy-hydrating below-fold demos (CampusWalkthrough, TransportAppsShowcase).
+- Remaining minor contrast items inside CampusWalkthrough (text-slate-400 at 10px).
+- Monthly blog plan continues (see memory / data/articles.js).

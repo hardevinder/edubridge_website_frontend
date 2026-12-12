@@ -102,10 +102,10 @@ export default function RequestDemoForm({ onSuccess }) {
     >
       {/* Name */}
       <div className="flex flex-col">
-        <label className="mb-1 font-medium">Name</label>
+        <label htmlFor="demo-name" className="mb-1 font-medium">Name</label>
         <input
           type="text"
-          name="name"
+          id="demo-name" name="name"
           maxLength={255}
           value={formData.name}
           onChange={handleChange}
@@ -116,10 +116,10 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* Email */}
       <div className="flex flex-col">
-        <label className="mb-1 font-medium">Email (Optional)</label>
+        <label htmlFor="demo-email" className="mb-1 font-medium">Email (Optional)</label>
         <input
           type="email"
-          name="email"
+          id="demo-email" name="email"
           maxLength={255}
           value={formData.email}
           onChange={handleChange}
@@ -129,10 +129,10 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* Phone */}
       <div className="flex flex-col">
-        <label className="mb-1 font-medium">Phone</label>
+        <label htmlFor="demo-phone" className="mb-1 font-medium">Phone</label>
         <input
           type="tel"
-          name="phone"
+          id="demo-phone" name="phone"
           maxLength={30}
           value={formData.phone}
           onChange={handleChange}
@@ -143,10 +143,10 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* Institution Name */}
       <div className="flex flex-col">
-        <label className="mb-1 font-medium">School / College / Institution Name</label>
+        <label htmlFor="demo-institution" className="mb-1 font-medium">School / College / Institution Name</label>
         <input
           type="text"
-          name="school_name"
+          id="demo-institution" name="school_name"
           maxLength={255}
           value={formData.school_name}
           onChange={handleChange}
@@ -175,9 +175,9 @@ export default function RequestDemoForm({ onSuccess }) {
       </div>
       {/* Message (full width) */}
       <div className="flex flex-col md:col-span-2">
-        <label className="mb-1 font-medium">Message (Optional)</label>
+        <label htmlFor="demo-message" className="mb-1 font-medium">Message (Optional)</label>
         <textarea
-          name="message"
+          id="demo-message" name="message"
           maxLength={4000}
           value={formData.message}
           onChange={handleChange}
@@ -188,10 +188,11 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* CAPTCHA */}
       <div className="flex flex-col md:col-span-2">
-        <label className="mb-1 font-medium">
+        <label htmlFor="demo-captcha" className="mb-1 font-medium">
           {captcha ? `What is ${captcha.a} + ${captcha.b}?` : captchaError ? "Verification unavailable" : "Loading verification…"}
         </label>
         <input
+          id="demo-captcha"
           type="number"
           name="captchaAnswer"
           value={formData.captchaAnswer}
