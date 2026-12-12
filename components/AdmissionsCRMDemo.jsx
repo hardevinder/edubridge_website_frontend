@@ -14,7 +14,7 @@ const chapters = [
 export function AdmissionsCRMPlayer() {
   return <div id="crm-demo" className="scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl">
     <div className="aspect-video">
-      <iframe className="h-full w-full" src="https://www.youtube-nocookie.com/embed/fL4VYH0pvrA" title="EduBridge Admissions CRM product demo: AI advisor, counsellors, marketing analytics and QR registration" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+      <iframe className="h-full w-full" src="https://www.youtube-nocookie.com/embed/fL4VYH0pvrA" loading="lazy" title="EduBridge Admissions CRM product demo: AI advisor, counsellors, marketing analytics and QR registration" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
     </div>
     <div className="p-5 text-white"><p className="font-bold">Watch EduBridge Admissions CRM in action</p><p className="mt-2 text-sm leading-6 text-slate-300">A guided product demo from first enquiry to enrollment.</p><a href={crmDemoUrl} className="mt-3 inline-block text-sm font-semibold text-orange-300 underline underline-offset-4">Watch on YouTube</a></div>
   </div>;

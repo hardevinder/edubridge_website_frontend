@@ -1,0 +1,8 @@
+.page { color: #0f172a; background: #fff; }
+.page :is(button, a, select, input, summary):focus-visible { outline: 3px solid #f97316; outline-offset: 4px; }
+.page section[id] { scroll-margin-top: 110px; }
+.hero { background: radial-gradient(ellipse at 85% 20%, #4c1d9566, transparent 48%), radial-gradient(ellipse at 10% 90%, #0f766e33, transparent 45%), #0b1223; }
+.card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+.card:hover { transform: translateY(-3px); border-color: #c4b5fd; box-shadow: 0 12px 32px #4c1d950a; }
+.bar { transition: width .3s ease; }
+@media (prefers-reduced-motion: reduce) { .card, .bar { transition: none; } .card:hover { transform: none; } }

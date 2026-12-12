@@ -6,6 +6,7 @@ const groups = [
     title: 'Platform',
     links: [
       ['All Modules', '/modules'],
+      ['Accounts & Fee Management', '/school-fee-management-software'],
       ['Solutions by Role', '/roles'],
       ['School Management Software', '/school-management-software'],
       ['School Management System Guide', '/school-management-system'],

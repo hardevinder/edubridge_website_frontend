@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, ArrowRight } from 'lucide-react';
+import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight } from 'lucide-react';
 import DemoModal from './DemoModal';
 
 const solutions = [
   { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
   { title: 'College Management Software', href: '/college-erp', desc: 'Academic, administrative and campus workflows', icon: GraduationCap },
   { title: 'AI-Powered School Management Software', href: '/ai-school-management-software', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
+  { title: 'Accounts & Fee Management', href: '/school-fee-management-software', desc: 'Collections, dues, reports and transport fees', icon: Wallet },
   { title: 'Branded Mobile Apps', href: '/modules/branded-mobile-apps', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
 ];
 
 const popularModules = [
-  ['Admissions CRM', '/admission-crm'],
+  ['Admissions CRM & AI Chatbot', '/admission-crm'],
   ['Student 360°', '/modules/student-360'],
   ['Timetable', '/modules/timetable'],
   ['AI-Powered LMS', '/lms'],
@@ -22,7 +23,7 @@ const popularModules = [
   ['Exam Management', '/school-examination-management-software'],
   ['Exam Result Analysis', '/exam-result-analysis-software'],
   ['Report Card Software', '/school-report-card-software'],
-  ['Fee Management', '/school-fee-management-software'],
+  ['Accounts & Fee Management', '/school-fee-management-software'],
   ['HR & Payroll', '/school-hr-payroll-software'],
   ['Transport Management', '/school-college-transport-management-software'],
   ['Live Bus Tracking', '/modules/live-bus-tracking'],
@@ -49,9 +50,9 @@ export default function Navbar() {
 
           <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex">
             <div className="relative" onMouseEnter={() => setProductsOpen(true)} onMouseLeave={() => setProductsOpen(false)}>
-              <button className="nav-link flex items-center gap-1.5">Platform <ChevronDown size={16} /></button>
-              <div className={`absolute -left-28 top-full w-[min(940px,calc(100vw-2rem))] whitespace-normal pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
-                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-2 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
+              <button type="button" aria-expanded={productsOpen} aria-controls="platform-menu" onClick={() => setProductsOpen(!productsOpen)} onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className="nav-link flex items-center gap-1.5">Platform <ChevronDown size={16} /></button>
+              <div id="platform-menu" onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className={`absolute -left-28 top-full w-[min(940px,calc(100vw-2rem))] whitespace-normal pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
+                <div className="grid max-h-[calc(100dvh-7rem)] overflow-y-auto grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-2 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
                   <div className="rounded-2xl bg-slate-950 p-4 text-white">
                     <p className="px-2 text-xs font-bold uppercase tracking-[.18em] text-orange-300">Solutions</p>
                     <div className="mt-2 space-y-1">
@@ -97,12 +98,14 @@ export default function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-slate-100 bg-white px-5 pb-6 pt-4 xl:hidden">
+          <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-6 pt-4 xl:hidden">
             <div className="mx-auto max-w-7xl space-y-1">
               <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Explore EduBridge</p>
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
+                ['Admissions CRM & AI Chatbot', '/admission-crm'],
+                ['Accounts & Fee Management', '/school-fee-management-software'],
                 ['Transport Management', '/school-college-transport-management-software'],
                 ['Solutions by Role', '/roles'],
                 ['Examination Management', '/roles/examination'],

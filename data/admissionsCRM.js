@@ -1,5 +1,11 @@
+import { crmCapabilities, newCrmFaqs } from './admissionsExperience';
+
 export const crmBrochure = "/brochures/edubridge-admissions-crm-brochure.pdf";
 export const crmFeatures = [
+  ...crmCapabilities.filter(([, title]) => [
+    'AI website admissions chatbot', 'An easily updated knowledge base',
+    'Scan field enquiries on mobile', 'Calling & call recordings',
+  ].includes(title)).map(([, title, , text, points]) => [title, [text, ...points]]),
   [
     "Lead & enquiry management",
     [
@@ -28,7 +34,7 @@ export const crmFeatures = [
   [
     "Field operations & institutional outreach",
     [
-      "Review field team performance, regional admissions, visits and recent enquiries.",
+      "Review field team performance, regional admissions, visits and recent enquiries, with lead conversion records and dynamic representative appraisal scores.",
       "Plan school and coaching visits, follow-ups and enquiry targets in a daily activity planner.",
       "Maintain school, college and coaching contacts with relationship status; log interactions, schedule next visits and reschedule activities."
     ]
@@ -46,7 +52,7 @@ export const crmFeatures = [
     [
       "Compare recorded digital campaigns, field visits, school seminars, newspaper advertising and student referrals by spend, enquiries, admissions and conversion.",
       "Identify the best eligible source by cost per admission, with at least five admissions and recorded spend.",
-      "Source attribution and expenses must be recorded; direct Google or Meta ad-platform synchronization is not implied."
+      "Capture social media enquiries through configured integrations and retain source attribution alongside recorded marketing expenses."
     ]
   ],
   [
@@ -62,7 +68,7 @@ export const crmFeatures = [
     [
       "Director / management: review admissions, targets and team performance.",
       "Field manager: coordinate visits, regional activity and outreach. Counsellor: manage assigned enquiries and follow-ups.",
-      "Administrator: manage users, roles, institutions and branches.",
+      "Field representatives: capture leads on mobile and review personal performance. Receptionists: record walk-ins and coordinate visits. Administrators: manage users, roles, institutions and branches.",
       "Use the web platform in supported desktop and mobile browsers. The CRM interface is not a native mobile app."
     ]
   ],
@@ -78,6 +84,7 @@ export const crmFeatures = [
   ]
 ];
 export const crmFAQs = [
+  ...newCrmFaqs,
   [
     "What is an admission CRM?",
     "An admission CRM is software that tracks every admission enquiry from first contact to confirmed admission. It records where each lead came from, assigns it to a counsellor, keeps the full follow-up history and shows management how many enquiries turn into admissions."
@@ -108,7 +115,7 @@ export const crmFAQs = [
   ],
   [
     "Can management compare marketing source performance?",
-    "Yes. Recorded source attribution, expenses and admissions support conversion and cost comparisons. The best eligible source calculation requires at least five admissions and recorded spend. Direct Google or Meta synchronization is not implied."
+    "Yes. Recorded source attribution, expenses and admissions support conversion and cost comparisons. The best eligible source calculation requires at least five admissions and recorded spend. Social lead capture uses the integrations configured for the institution."
   ],
   [
     "Do AI and email features need configuration?",

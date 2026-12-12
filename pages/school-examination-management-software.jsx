@@ -1,3 +1,5 @@
-import SearchLandingPage from '../components/SearchLandingPage';
-import { seoLandingPages } from '../data/seoLandingPages';
-export default function Page(){ return <SearchLandingPage data={seoLandingPages['school-examination-management-software']} />; }
+import ExaminationManagementPage from '../components/ExaminationManagementPage';
+
+export default function Page() {
+  return <ExaminationManagementPage />;
+}

@@ -1,4 +1,6 @@
+import AccountsManagementPage from '../../components/AccountsManagementPage';
 import Link from 'next/link';
+import ExaminationManagementPage from '../../components/ExaminationManagementPage';
 import PrincipalDashboardPage from '../../components/PrincipalDashboardPage';
 import { ArrowRight, CheckCircle2, ChevronRight, MonitorSmartphone, ShieldCheck, Sparkles } from 'lucide-react';
 import Navbar from '../../components/Navbar';
@@ -9,6 +11,8 @@ import { moduleMap } from '../../data/moduleCatalog';
 import { roleMap, roles } from '../../data/roleCatalog';
 
 export default function RoleDetail({role, linkedModules}){
+  if (role.slug === 'accounts') return <AccountsManagementPage path="/roles/accounts" />;
+  if (role.slug === 'examination') return <ExaminationManagementPage path="/roles/examination" />;
   if (role.slug === 'principal') return <PrincipalDashboardPage role={role} linkedModules={linkedModules}/>;
   const schema={'@context':'https://schema.org','@type':'WebPage',name:`EduBridge ERP for ${role.title}`,description:role.summary,url:`https://www.edubridgeerp.in/roles/${role.slug}`};
   return <div className="bg-white text-slate-800"><SEOHead title={`${role.title} ERP Workspace | EduBridge`} description={`${role.summary} Explore role-specific capabilities, connected modules and mobile access in EduBridge ERP.`} path={`/roles/${role.slug}`} keywords={[`${role.title} ERP`,'education ERP','school ERP','college ERP']}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><Navbar/><main>

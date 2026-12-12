@@ -1,4 +1,5 @@
-import SearchLandingPage from '../components/SearchLandingPage';
-import { seoLandingPages } from '../data/seoLandingPages';
+import AccountsManagementPage from '../components/AccountsManagementPage';
 
-export default function Page(){ return <SearchLandingPage data={seoLandingPages['school-fee-management-software']} />; }
+export default function Page() {
+  return <AccountsManagementPage />;
+}
