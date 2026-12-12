@@ -5,6 +5,10 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  'student-360': {
+    canonicalPath: '/student-360-view',
+    mainPage: { href: '/student-360-view', label: 'See the full Student 360° View overview' },
+  },
   'secure-chat': {
     canonicalPath: '/secure-school-chat-app',
     mainPage: { href: '/secure-school-chat-app', label: 'See the full Secure School Chat overview' },

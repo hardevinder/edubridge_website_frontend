@@ -118,7 +118,7 @@ export default function HPEPage() {
         <section className="bg-slate-50 py-16 md:py-24"><div className="mx-auto max-w-4xl px-5 md:px-8">
           <h2 className="text-3xl font-black text-slate-950 md:text-4xl">Frequently asked questions</h2>
           <div className="mt-8 space-y-4">{faqs.map(({ q, a }) => <details key={q} className="rounded-2xl border border-slate-200 bg-white p-5"><summary className="cursor-pointer font-bold text-slate-950">{q}</summary><p className="mt-4 leading-7 text-slate-600">{a}</p></details>)}</div>
-          <p className="mt-8 text-sm text-slate-600">Also explore <Link className="font-bold text-orange-600 underline" href="/modules/student-360">Student 360°</Link>, <Link className="font-bold text-orange-600 underline" href="/school-hr-payroll-software">HR &amp; payroll</Link> and <Link className="font-bold text-orange-600 underline" href="/school-management-software">school management software</Link>.</p>
+          <p className="mt-8 text-sm text-slate-600">Also explore <Link className="font-bold text-orange-600 underline" href="/student-360-view">Student 360°</Link>, <Link className="font-bold text-orange-600 underline" href="/school-hr-payroll-software">HR &amp; payroll</Link> and <Link className="font-bold text-orange-600 underline" href="/school-management-software">school management software</Link>.</p>
         </div></section>
         <FinalCTA />
       </main>

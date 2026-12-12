@@ -63,3 +63,9 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - /school-hr-payroll-software rebuilt as a dedicated page: live payroll run (draft → published → paid), geo-fenced punch demo (150 m default radius), leave flow with balance update, interactive payslip calculator using the ERP's LOP formula (absent + 0.5 × half day without pay + 0.25 × short leave; per-day gross = gross ÷ working days), roles, 12 features, 15 FAQs.
 - Schema: WebPage, SoftwareApplication, BreadcrumbList, HowTo, FAQPage. Description 159 chars.
 - Checks: 0 overflow at 320–1440, no console errors. Lighthouse (local) mobile p78 a97 bp100 seo100; desktop p98 a97 bp100 seo100.
+
+## Student 360° View page (2026-12-12)
+- New dedicated page /student-360-view (keyword "student 360 view"): live read-only portal preview with the ERP's 9 tabs, a fully working timeline explorer (10 categories, 30d/90d/1y/all ranges, search, routine-records toggle, needs-attention count), ten-area grid, use cases, roles, 9 features, 13 FAQs.
+- /modules/student-360 canonicalises to it; navbar "Student 360° View" and the HPE page link to it.
+- Schema: WebPage, SoftwareApplication, BreadcrumbList, HowTo, FAQPage. Title 60 chars, description 156.
+- Checks: 0 overflow at 320–1440, no page errors. Lighthouse (local) mobile p83 a97 bp100 seo100; desktop p99 a97 bp100 seo100.
