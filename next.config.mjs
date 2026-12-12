@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 
 // Old URLs merged into a stronger page (permanent 308 redirects).
 const mergedPages = [
@@ -37,4 +37,10 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase) {
+  return {
+    ...nextConfig,
+    // Production builds must not replace a running dev server's manifests.
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+  };
+}

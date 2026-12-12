@@ -54,7 +54,7 @@ const videoMeta = {
   },
 };
 
-export default function SearchLandingPage({ data }) {
+export default function SearchLandingPage({ data, children }) {
   const pageUrl = `${base}${data.path}`;
   const faqs = data.faqs || [];
   const linkedPages = Object.values(seoLandingPages)
@@ -72,6 +72,10 @@ export default function SearchLandingPage({ data }) {
     isPartOf: { '@id': `${base}/#website` },
     about: { '@id': data.transportSections ? `${pageUrl}#software` : `${base}/#software` },
     inLanguage: 'en-IN',
+    ...(data.transportSections ? {
+      mainEntity: { '@id': `${pageUrl}#software` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    } : {}),
   };
 
   const softwareSchema = {
@@ -113,9 +117,10 @@ export default function SearchLandingPage({ data }) {
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
-      { '@type': 'ListItem', position: 2, name: data.eyebrow, item: pageUrl },
+      { '@type': 'ListItem', position: 2, name: data.transportSections ? 'School & college transport software' : data.eyebrow, item: pageUrl },
     ],
   };
 
@@ -129,6 +134,7 @@ export default function SearchLandingPage({ data }) {
 
       <Navbar />
       <main>
+        {children || <>
         <section className="relative overflow-hidden bg-slate-950 py-16 text-white md:py-24">
           <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,#f97316_0,transparent_30%),radial-gradient(circle_at_85%_10%,#0ea5e9_0,transparent_27%)]" />
           <div className="relative mx-auto max-w-7xl px-5 md:px-8">
@@ -509,6 +515,7 @@ export default function SearchLandingPage({ data }) {
         </section>
 
         <FinalCTA />
+        </>}
       </main>
       <Footer />
     </div>

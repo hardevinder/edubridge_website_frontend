@@ -30,6 +30,7 @@ import HeroVisual from '../components/home/HeroVisual';
 import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
 import TransportAppsShowcase from '../components/home/TransportAppsShowcase';
+import CampusWalkthrough from '../components/home/CampusWalkthrough';
 
 const keyModules = [
   {
@@ -217,9 +218,9 @@ export default function Home({ stats, marqueeRows }) {
                 <Link href="/contact" className="btn-primary hx-btn-glow">
                   Request a Live Demo <ArrowRight size={18} />
                 </Link>
-                <Link href="/modules" className="hx-btn-light">
-                  Explore the Platform
-                </Link>
+                <a href="#campus-walkthrough" className="hx-btn-light">
+                  Take an Interactive Tour <ArrowRight size={18} />
+                </a>
               </motion.div>
 
               <motion.div variants={heroItem} className="mt-9 border-t border-slate-200/80 pt-6">
@@ -270,6 +271,8 @@ export default function Home({ stats, marqueeRows }) {
             ))}
           </div>
         </section>
+
+        <CampusWalkthrough />
 
         <section className="home-platform-section py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">

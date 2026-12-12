@@ -177,8 +177,8 @@ export const seoLandingPages = {
   'school-college-transport-management-software': {
     path: '/school-college-transport-management-software',
     eyebrow: 'School Bus Tracking · Driver App · Parent App',
-    title: 'School & College Transport Management Software with GPS | EduBridge',
-    h1: 'Transport Management Software for Schools, Colleges & Universities',
+    title: 'School & College Transport Management Software | EduBridge',
+    h1: 'School & College Transport Management Software',
     coverageHeading: 'Live GPS tracking, driver navigation, bus arrival alerts, routes, fees and expenses in one system.',
     description:
       'School and college transport software with live GPS bus tracking, driver navigation, bus arrival alerts, routes, attendance, fees and expenses. Book a demo.',
