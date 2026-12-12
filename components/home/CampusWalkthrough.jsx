@@ -18,7 +18,7 @@ const journeys = [
     steps: [
       { time: '8:00 AM', title: 'Walk into class prepared.', text: 'See your timetable and bring your lesson plan into the same daily workflow.', label: 'Classroom preparation', rows: [['Today’s timetable', 'Know your classes'], ['Lesson plan', 'Review learning objectives'], ['Learning resources', 'Prepare class materials']], outcome: 'Spend less time switching between tools.', link: '/modules/lesson-plans' },
       { time: '10:00 AM', title: 'Make classroom work visible.', text: 'Record attendance and keep students informed through the digital diary.', label: 'During the school day', rows: [['Attendance', 'Mark your class'], ['Classwork', 'Share the day’s learning'], ['Homework', 'Set the next activity']], outcome: 'Keep classroom updates in one place.', link: '/modules/digital-diary' },
-      { time: '2:30 PM', title: 'Plan the next learning moment.', text: 'Use AI assistance to draft assessment questions, then review them with your teaching judgment.', label: 'Assessment preparation', rows: [['Topic', 'Choose learning objectives'], ['AI-assisted draft', 'Review suggested questions'], ['Teacher review', 'Edit before publishing']], outcome: 'Stay in control of what students receive.', link: '/modules/smart-assessments' },
+      { time: '2:30 PM', title: 'Plan the next learning moment.', text: 'Use AI assistance to draft assessment questions, then review them with your teaching judgment.', label: 'Assessment preparation', rows: [['Topic', 'Choose learning objectives'], ['AI-assisted draft', 'Review suggested questions'], ['Teacher review', 'Edit before publishing']], outcome: 'Stay in control of what students receive.', link: '/ai-assessment-evaluation-school' },
     ],
   },
   {

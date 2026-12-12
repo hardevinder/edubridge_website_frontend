@@ -407,13 +407,14 @@ export const seoLandingPages = {
     ],
     videos: ['jX8am6fMDHk'],
   },
+  // Used only for cross-links; the page itself is pages/ai-assessment-evaluation-school.jsx.
   'ai-assessment-evaluation-school': {
     path: '/ai-assessment-evaluation-school',
     eyebrow: 'AI Assessment & Evaluation',
-    title: 'AI Assessment & Answer Evaluation Software for Schools | EduBridge ERP',
+    title: 'Student Assessment Software with AI Evaluation | EduBridge',
     h1: 'AI-Assisted School Assessments from Question Creation to Evaluated Scripts',
     description:
-      'Create tests with AI, generate branded papers, scan handwritten answer sheets, review question-wise AI-assisted marks and feedback, then publish results with EduBridge.',
+      'AI-made papers from your syllabus, online or offline tests, handwritten answer scanning with question-wise marks and reasons, and topic-wise student insights.',
     intro:
       'EduBridge connects assessment creation, printed papers, scanned handwritten scripts, teacher-reviewed AI assistance and student performance insight in one workflow. The goal is to reduce repetitive work while keeping educators in control of final evaluation.',
     audience: 'Schools looking for AI-assisted assessment creation and written-answer evaluation within their existing ERP + LMS workflow.',
@@ -523,7 +524,7 @@ export const seoLandingPages = {
       {
             "title": "Evaluation Support",
             "text": "Use AI as an assistive evaluation layer for supported assessment workflows while the teacher retains review, correction and final control.",
-            "href": "/modules/smart-assessments",
+            "href": "/ai-assessment-evaluation-school",
             "label": "Explore smart assessments"
       },
       {

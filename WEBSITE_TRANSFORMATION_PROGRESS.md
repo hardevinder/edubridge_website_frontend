@@ -52,3 +52,9 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - Home mobile TBT ~0.5 s: consider lazy-hydrating below-fold demos (CampusWalkthrough, TransportAppsShowcase).
 - Remaining minor contrast items inside CampusWalkthrough (text-slate-400 at 10px).
 - Monthly blog plan continues (see memory / data/articles.js).
+
+## Smart Assessment page (2026-12-12)
+- /ai-assessment-evaluation-school rebuilt as a dedicated page (was a generic SearchLandingPage): live AI paper builder (syllabus topics + blueprint), online/offline modes with handwritten-scan demo, desktop + mobile insights for student, class, principal & coordinator, role benefits, video, 12 features, 16 FAQs.
+- Schema: WebPage, SoftwareApplication, BreadcrumbList, HowTo, FAQPage. Title "Student Assessment Software with AI Evaluation | EduBridge", description 158 chars.
+- /modules/smart-assessments now canonicalises to it; navbar "Smart Assessments" and internal links point to it.
+- Checks: 0 overflow at 320–1440, no console errors. Lighthouse (local) mobile p74 a97 bp100 seo100; desktop p82 a97 bp100 seo100.

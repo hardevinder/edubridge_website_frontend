@@ -74,9 +74,8 @@ export const moduleSeo = {
     mainPage: { href: '/school-college-inventory-management-software', label: 'See department-wise inventory with a super admin' },
   },
   'smart-assessments': {
-    title: 'Smart Assessments: Online Tests & AI Answer Evaluation | EduBridge',
-    description: 'Run online or paper tests, create questions with AI, scan handwritten answer sheets and get AI-suggested marks that teachers approve. Book a demo.',
-    mainPage: { href: '/lms', label: 'See the full AI-Powered LMS overview' },
+    canonicalPath: '/ai-assessment-evaluation-school',
+    mainPage: { href: '/ai-assessment-evaluation-school', label: 'See the full Smart Assessment overview' },
   },
   'transport-management': {
     canonicalPath: '/school-college-transport-management-software',

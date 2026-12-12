@@ -17,7 +17,7 @@ const popularModules = [
   ['Student 360°', '/modules/student-360'],
   ['Time Table', '/school-timetable-software'],
   ['AI-Powered LMS', '/lms'],
-  ['Smart Assessments', '/modules/smart-assessments'],
+  ['Smart Assessments', '/ai-assessment-evaluation-school'],
   ['QuestionForge AI', '/questionforge'],
   ['Examination Management', '/roles/examination'],
   ['HOD & Department Management', '/roles/hod'],
