@@ -15,6 +15,7 @@ const solutions = [
 const popularModules = [
   ['Admissions CRM & AI Chatbot', '/admission-crm'],
   ['Student 360° View', '/student-360-view'],
+  ['Teacher 360° View', '/teacher-360-view'],
   ['Time Table', '/school-timetable-software'],
   ['AI-Powered LMS', '/lms'],
   ['Smart Assessments', '/ai-assessment-evaluation-school'],

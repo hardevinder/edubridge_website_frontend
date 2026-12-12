@@ -1702,6 +1702,7 @@ export const seoLandingPages = {
     ],
     examRelatedHeading: 'Related features',
     examRelated: [
+      ['/teacher-360-view', 'Teacher 360° view'],
       ['/roles/principal', 'AI Principal Command Center'],
       ['/school-hr-payroll-software', 'HR & payroll'],
       ['/school-substitution-management-software', 'Substitution management'],
