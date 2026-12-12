@@ -829,14 +829,15 @@ export const seoLandingPages = {
       'school-erp',
     ],
   },
+  // Used only for cross-links; the page itself is pages/school-timetable-software.jsx.
   'school-timetable-software': {
     substitutionVideo: true,
     path: '/school-timetable-software',
     eyebrow: 'School Timetable Software',
-    title: 'School Timetable Software for Teachers, Classes & Periods | EduBridge ERP',
+    title: 'School Timetable Software with Live Periods & Smart Substitution | EduBridge ERP',
     h1: 'School Timetable Software Connected with Teachers, Classes and Academic Workflows',
     description:
-      'Plan school periods, classes, teachers and subject allocations with connected timetable, teacher availability and period-arrangement workflows in EduBridge ERP.',
+      'Intelligent school timetable software: live class-wise periods for principal, teachers and parents, clash detection, smart teacher substitution with lesson-plan handover, app alerts and a full mid-session record.',
     intro:
       'A school timetable is not just a grid of periods. It affects teacher workload, class schedules, subject coverage, substitutions and day-to-day academic operations. EduBridge keeps timetable information connected with classes, sections, subjects, teachers and availability so schools can manage regular schedules and operational changes from the same ecosystem.',
     audience: 'Schools that want timetable planning, teacher availability and period-arrangement workflows connected with their ERP and academic data.',
