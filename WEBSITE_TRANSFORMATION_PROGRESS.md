@@ -79,3 +79,8 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - /school-college-inventory-management-software rebuilt as a dedicated page (same URL, already in navbar Popular capabilities): live board with location switcher (super admin / store / lab / department / classroom), location tree, working stock ledger (purchase with bill, issue, transfer, sale, damage/scrap, cancel with safeguard, no negative stock), receiver "my issued items" with request-return → in-charge confirm-return flow (ERP statuses ISSUED / OVERDUE / RETURN_REQUESTED / RETURNED), bill register, roles, 12 features, 14 FAQs.
 - Sale records and external issues are included on the user's word (2026-12-12); not found in the pits code checked (transaction types: opening, receive, issue, transfer, adjustment incl. damage/loss).
 - Checks: 0 overflow at 320–1440, no page errors. Lighthouse (local) mobile p85 a97 bp100 seo100; desktop p100 a97 bp100 seo100.
+
+## Secure Chat page (2026-12-12)
+- /secure-school-chat-app rebuilt as a dedicated page (same URL, already in Popular capabilities): synchronized live chat (teacher web inbox + student phone, typing, delivered/seen ticks, attachment), "who can chat with whom" rules from pits-backend schoolChatPolicy.service.js (students → assigned teachers + authorities; teachers → assigned students + teachers; authorities → teachers; no student-to-student), AI assistant preview clearly labelled "Coming soon" (user: "we are adding"), WhatsApp comparison, 9 features, 12 FAQs.
+- Parent chat claims removed: the policy code has no parent role.
+- Checks: 0 overflow at 320–1440, no page errors. Lighthouse (local) mobile p91 a97 bp100 seo100; desktop p100 a97 bp100 seo100.

@@ -1723,13 +1723,14 @@ export const seoLandingPages = {
     ],
     videos: [],
   },
+  // Used only for cross-links; the page itself is pages/secure-school-chat-app.jsx.
   'secure-school-chat-app': {
     path: '/secure-school-chat-app',
     eyebrow: 'Secure School Chat',
-    title: 'Secure Chat App for Schools & Colleges: Students, Teachers & Parents | EduBridge',
+    title: 'Secure School Chat App for Students & Teachers | EduBridge',
     h1: 'Secure Real-Time Chat for Students, Teachers and Parents',
     description:
-      'A safe, real-time chat inside the school app: students, parents and teachers message only authorised contacts, with attachments and read receipts. No personal numbers.',
+      'Teacher–student chat inside the school app: no personal numbers, only assigned teachers, real time with seen ticks, plus a 24×7 AI assistant (coming soon).',
     intro:
       'When teachers use personal WhatsApp to talk to students and parents, phone numbers are shared, conversations are lost when staff leave, and the school has no oversight. EduBridge Secure Chat keeps every conversation inside the school or college app, in real time. Each person can message only the contacts their role allows, share files, and see when messages are read, and the conversation history stays with the institution.',
     audience: 'Schools and colleges that want safe, official communication between teachers, students, parents and staff instead of personal messaging apps.',
