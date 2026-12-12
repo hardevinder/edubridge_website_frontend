@@ -74,3 +74,8 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - New dedicated page /teacher-360-view (keyword "teacher 360 view"), built on the ERP Teacher Performance Board (no screen is literally named "Teacher 360" in the ERP): live teacher preview with 9 tabs, interactive score explorer (9 components, default weights, weight sliders, ERP rule Σ(score×weight)÷Σ(weight) over parts with evidence, "why this score", AI insight that cannot change the score), sortable management overview (support opportunity, not a leaderboard), 13 FAQs.
 - Navbar Popular capabilities: "Teacher 360° View" added (list now 22, even). Appraisal page links to it.
 - Checks: 0 overflow at 320–1440, no page errors. Lighthouse (local) mobile p84 a97 bp100 seo100; desktop p100 a97 bp100 seo100. Sitemap 196 URLs.
+
+## Inventory page (2026-12-12)
+- /school-college-inventory-management-software rebuilt as a dedicated page (same URL, already in navbar Popular capabilities): live board with location switcher (super admin / store / lab / department / classroom), location tree, working stock ledger (purchase with bill, issue, transfer, sale, damage/scrap, cancel with safeguard, no negative stock), receiver "my issued items" with request-return → in-charge confirm-return flow (ERP statuses ISSUED / OVERDUE / RETURN_REQUESTED / RETURNED), bill register, roles, 12 features, 14 FAQs.
+- Sale records and external issues are included on the user's word (2026-12-12); not found in the pits code checked (transaction types: opening, receive, issue, transfer, adjustment incl. damage/loss).
+- Checks: 0 overflow at 320–1440, no page errors. Lighthouse (local) mobile p85 a97 bp100 seo100; desktop p100 a97 bp100 seo100.

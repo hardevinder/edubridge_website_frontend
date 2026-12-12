@@ -2098,11 +2098,12 @@ export const seoLandingPages = {
     videos: ['ObbbYkWbT5U', 'Mrq-GG5RZnQ'],
   },
   /* INVENTORY_SEO_START:school-college-inventory-management-software */
+  // Used only for cross-links; the page itself is pages/school-college-inventory-management-software.jsx.
   "school-college-inventory-management-software": {
   "eyebrow": "Department-wise Inventory · Central Control",
   "title": "School & College Inventory Management Software | EduBridge",
   "h1": "Role-Based Inventory Management Software for Schools, Colleges and Universities",
-  "description": "Each department runs its own inventory while one super admin sees everything. Stock, issues, returns, transfers and low-stock reports for schools and colleges.",
+  "description": "Department-wise, class-wise and central store inventory with one super admin. Purchases with bills, issues, returns, transfers, scrap and low-stock reports.",
   "intro": "In most schools and colleges, the central store, every lab and every department keep their own registers, and nobody sees the full picture. EduBridge gives each department its own inventory to maintain: the science lab, computer lab, sports department, library or college department receives, issues and returns its own stock. One super admin sees and controls inventory across the whole institution, from one dashboard.",
   "audience": "Principals, administrators, store and inventory heads, HODs, lab in-charges and sports in-charges in schools, colleges and universities.",
   "highlights": [
