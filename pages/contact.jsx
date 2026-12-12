@@ -76,7 +76,7 @@ function ContactCard({ icon: Icon, label, value, href, action, onCopy, copied })
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-md shadow-orange-500/20"><Icon size={20} /></span>
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-black uppercase tracking-[.16em] text-slate-400">{label}</p>
-        <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined} className="mt-0.5 block font-bold leading-6 text-slate-900 after:absolute after:inset-0 hover:text-orange-700">{value}</a>
+        <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined} className="mt-0.5 block font-bold leading-6 text-slate-900 [overflow-wrap:anywhere] after:absolute after:inset-0 hover:text-orange-700">{value}</a>
         {action && <span className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-orange-600">{action} <ArrowUpRight size={13} /></span>}
       </div>
       {onCopy && (
@@ -127,7 +127,7 @@ export default function Contact() {
         {/* Form + details */}
         <section className="relative bg-slate-50 py-14 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 px-5 md:px-8 lg:grid-cols-[.8fr_1.2fr]">
-            <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+            <div className="min-w-0 space-y-6 lg:sticky lg:top-28 lg:self-start">
               <div>
                 <span className="brand-kicker">Talk to EduBridge</span>
                 <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">Reach us the way that suits you</h2>

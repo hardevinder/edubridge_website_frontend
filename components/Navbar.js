@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight } from 'lucide-react';
 import DemoModal from './DemoModal';
+import { OPEN_DEMO_EVENT } from '../utils/track';
 
 const solutions = [
   { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
@@ -14,7 +15,7 @@ const solutions = [
 const popularModules = [
   ['Admissions CRM & AI Chatbot', '/admission-crm'],
   ['Student 360°', '/modules/student-360'],
-  ['Timetable', '/modules/timetable'],
+  ['Time Table', '/school-timetable-software'],
   ['AI-Powered LMS', '/lms'],
   ['Smart Assessments', '/modules/smart-assessments'],
   ['QuestionForge AI', '/questionforge'],
@@ -39,6 +40,13 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
+
+  // Lets the sticky mobile CTA and other components open this one demo form.
+  useEffect(() => {
+    const open = () => setDemoOpen(true);
+    window.addEventListener(OPEN_DEMO_EVENT, open);
+    return () => window.removeEventListener(OPEN_DEMO_EVENT, open);
+  }, []);
 
   return (
     <>
@@ -104,6 +112,7 @@ export default function Navbar() {
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
+                ['Time Table', '/school-timetable-software'],
                 ['Admissions CRM & AI Chatbot', '/admission-crm'],
                 ['Accounts & Fee Management', '/school-fee-management-software'],
                 ['Transport Management', '/school-college-transport-management-software'],

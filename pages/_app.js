@@ -1,15 +1,42 @@
 import Head from 'next/head';
 import Script from 'next/script';
 import '../styles/globals.css';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Link from 'next/link';
+import { useEffect } from 'react';
+import { useRouter } from 'next/router';
 import RouteLoadingIndicator from '../components/RouteLoadingIndicator';
+import StickyMobileCTA from '../components/StickyMobileCTA';
+import { track } from '../utils/track';
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
+// Records phone, email and WhatsApp clicks anywhere on the site.
+function trackContactClick(e) {
+  const a = e.target.closest?.('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (href.startsWith('tel:')) track('phone_click', { link_url: href });
+  else if (href.startsWith('mailto:')) track('email_click', { link_url: href });
+  else if (/wa\.me|whatsapp\.com/.test(href)) track('whatsapp_click', { link_url: href });
+}
 
 export default function App({ Component, pageProps }) {
   const isProduction = process.env.NODE_ENV === 'production';
+  const router = useRouter();
+
+  useEffect(() => {
+    document.addEventListener('click', trackContactClick);
+    return () => document.removeEventListener('click', trackContactClick);
+  }, []);
+
+  useEffect(() => {
+    if (!GA_ID) return undefined;
+    const onRoute = (url) => window.gtag?.('config', GA_ID, { page_path: url });
+    router.events.on('routeChangeComplete', onRoute);
+    return () => router.events.off('routeChangeComplete', onRoute);
+  }, [router.events]);
 
   return (
     <>
@@ -20,6 +47,7 @@ export default function App({ Component, pageProps }) {
       </Head>
 
       <Component {...pageProps} />
+      <StickyMobileCTA />
 
       <Link
         href="/cbse-analyzer"
@@ -36,6 +64,15 @@ export default function App({ Component, pageProps }) {
         pauseOnHover
       />
 
+      {isProduction && GA_ID && (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          <Script id="ga4-init" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
+          </Script>
+        </>
+      )}
+
       {isProduction && (
         <Script
           id="tawk-live-chat"
@@ -43,6 +80,11 @@ export default function App({ Component, pageProps }) {
           dangerouslySetInnerHTML={{
             __html: `
               var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+              // Keep the chat bubble above the sticky mobile demo bar.
+              Tawk_API.customStyle = { visibility: {
+                desktop: { position: 'br', xOffset: 20, yOffset: 20 },
+                mobile: { position: 'br', xOffset: 10, yOffset: 84 }
+              } };
               (function() {
                 var s1 = document.createElement("script"),
                     s0 = document.getElementsByTagName("script")[0];

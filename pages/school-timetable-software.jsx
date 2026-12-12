@@ -42,7 +42,7 @@ import s from '../styles/Timetable.module.css';
 
 const base = 'https://www.edubridgeerp.in';
 const path = '/school-timetable-software';
-const title = 'School Timetable Software with Live Periods & Smart Substitution | EduBridge ERP';
+const title = 'School Timetable Software with Smart Substitution | EduBridge';
 const description =
   'Intelligent school timetable software: live class-wise periods for principal, teachers and parents, clash detection, smart teacher substitution with lesson-plan handover, app alerts and a full mid-session record.';
 

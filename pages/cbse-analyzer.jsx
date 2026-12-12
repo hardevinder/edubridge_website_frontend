@@ -80,7 +80,7 @@ export default function CBSEAnalyzer() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="py-20 bg-gradient-to-r from-gray-100 to-white">
+      <section className="overflow-hidden py-20 bg-gradient-to-r from-gray-100 to-white">
         <div className="max-w-6xl mx-auto px-6 flex flex-col-reverse md:flex-row items-center gap-12">
           {/* Text */}
           <motion.div

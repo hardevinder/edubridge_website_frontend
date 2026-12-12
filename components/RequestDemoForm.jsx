@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import { submitDemoRequest, getEnquiryChallenge } from "../services/api";
+import { track } from "../utils/track";
 
 export default function RequestDemoForm({ onSuccess }) {
   const [captcha, setCaptcha] = useState(null);
@@ -70,6 +71,7 @@ export default function RequestDemoForm({ onSuccess }) {
       await submitDemoRequest({ ...payload, requestId: requestRef.current.id,
         captchaToken: captcha.token, captchaAnswer: formData.captchaAnswer });
       requestRef.current = null;
+      track("generate_lead", { form: "demo_request", product: formData.product || "unspecified", institution_type: formData.institutionGroup || "unspecified" });
       toast.success("Thank you! Our team has received your demo request.");
       onSuccess?.();          // close modal or notify parent
       setFormData({

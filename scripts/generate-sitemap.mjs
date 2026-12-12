@@ -15,7 +15,8 @@ const BASE = 'https://www.edubridgeerp.in';
 const PAGES_DIR = join(ROOT, 'pages');
 
 // Routes that must never appear in the sitemap (also blocked in robots.txt).
-const EXCLUDED_ROUTES = new Set(['/dashboard', '/login']);
+// /roles/accounts and /roles/examination canonicalize to their main product pages.
+const EXCLUDED_ROUTES = new Set(['/dashboard', '/login', '/404', '/roles/accounts', '/roles/examination']);
 const EXCLUDED_DIRS = new Set(['api']);
 
 // Video entries for pages that embed a walkthrough video.
@@ -93,7 +94,7 @@ for (const { prefix, page, data, key } of dynamicRoutes) {
   const lastmod = lastCommitDate([pageFile, ...dataImports(pageFile)]);
   for (const item of mod[key]) {
     const route = `${prefix}/${item.slug}`;
-    if (!nonCanonical.has(route)) entries.push({ route, lastmod });
+    if (!nonCanonical.has(route) && !EXCLUDED_ROUTES.has(route)) entries.push({ route, lastmod });
   }
 }
 

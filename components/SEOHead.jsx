@@ -12,7 +12,11 @@ export default function SEOHead({ title, description, path = '/', image = '/og-i
   const base = 'https://www.edubridgeerp.in';
   const target = canonicalPath || path;
   const canonical = `${base}${target === '/' ? '/' : target}`;
-  const fullTitle = exactTitle || title.includes('EduBridge') ? title : `${title} | EduBridge ERP`;
+  // Google shows roughly 60 characters: add the brand only when it fits, and
+  // shorten an over-long trailing "| EduBridge ERP" to "| EduBridge".
+  let fullTitle = exactTitle || title.includes('EduBridge') ? title : title.length <= 46 ? `${title} | EduBridge ERP` : title.length <= 52 ? `${title} | EduBridge` : title;
+  if (fullTitle.length > 62 && fullTitle.endsWith(' | EduBridge ERP')) fullTitle = fullTitle.slice(0, -4);
+  if (fullTitle.length > 66 && fullTitle.endsWith(' | EduBridge')) fullTitle = fullTitle.slice(0, -12);
   return (
     <Head>
       <title>{fullTitle}</title>

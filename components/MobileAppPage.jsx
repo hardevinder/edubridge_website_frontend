@@ -272,7 +272,7 @@ export default function MobileAppPage({ data, path }) {
         </section>
 
         {/* Branding studio */}
-        <section className="py-16 md:py-24">
+        <section className="overflow-hidden py-16 md:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
             <div>
               <span className="brand-kicker"><Palette size={13} className="mr-1.5" />White-label branding</span>
