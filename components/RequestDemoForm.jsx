@@ -33,6 +33,7 @@ export default function RequestDemoForm({ onSuccess }) {
   useEffect(() => {
     const path = window.location.pathname;
     const product = /admission-crm/.test(path) ? "Admissions CRM" :
+      /cbse-analyzer|result-analysis|exam/.test(path) ? "Examination Management" :
       /college/.test(path) && !/school/.test(path) ? "College ERP" :
       /school/.test(path) && !/college/.test(path) ? "School ERP" : "";
     setFormData(fd => ({ ...fd, product }));
