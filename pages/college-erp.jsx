@@ -7,6 +7,7 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import ProductSpotlights from '../components/ProductSpotlights';
 import SEOHead from '../components/SEOHead';
 import Reveal from '../components/home/Reveal';
 import CollegeDashboardLive from '../components/college/CollegeDashboardLive';
@@ -253,6 +254,7 @@ export default function CollegeErpPage() {
             </div>
           </section>
 
+          <ProductSpotlights chatbotText="Answer applicants’ course, eligibility and campus-visit questions on your college website 24/7." fieldproText="Run Class XII outreach with field executive and manager apps: register scanning, school visits, targets and approvals." />
           <FinalCTA />
         </main>
       </MotionConfig>

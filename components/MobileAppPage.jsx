@@ -9,6 +9,7 @@ import {
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FinalCTA from './FinalCTA';
+import ProductSpotlights from './ProductSpotlights';
 import SEOHead from './SEOHead';
 import { moduleMap } from '../data/moduleCatalog';
 
@@ -346,6 +347,7 @@ export default function MobileAppPage({ data, path }) {
             </div>
           </div>
         </section>
+        <ProductSpotlights chatbotText="Your admission team can answer website visitors from their phones with the EduBridge Agent Android app, with push notifications." fieldproText="Admission field teams get their own Android apps: the Field Executive app and the Field Manager app, with AI register scanning, visits, expenses and approvals." />
         <FinalCTA />
       </main>
       <Footer />

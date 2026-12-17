@@ -44,3 +44,6 @@ next-env.d.ts
 # local backup snapshots (use git branches/tags instead)
 .*backup*/
 .*-last-backup
+
+# Runtime CMS content and uploads (edited on the server through /admin/fieldpro)
+/cms-content/

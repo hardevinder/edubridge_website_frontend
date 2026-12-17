@@ -16,11 +16,22 @@ const PAGES_DIR = join(ROOT, 'pages');
 
 // Routes that must never appear in the sitemap (also blocked in robots.txt).
 // /roles/accounts and /roles/examination canonicalize to their main product pages.
-const EXCLUDED_ROUTES = new Set(['/dashboard', '/login', '/404', '/roles/accounts', '/roles/examination']);
+const EXCLUDED_ROUTES = new Set(['/admin/fieldpro', '/dashboard', '/login', '/404', '/roles/accounts', '/roles/examination']);
 const EXCLUDED_DIRS = new Set(['api']);
 
 // Video entries for pages that embed a walkthrough video.
 const VIDEOS = {
+  '/ai-chatbot': [
+    {
+      thumbnail: 'https://i.ytimg.com/vi/ql-z9fRsFmc/maxresdefault.jpg',
+      title: 'AI Website Chatbot for Schools & Colleges | 24/7 Admission Assistant | EduBridge ERP',
+      description:
+        'EduBridge AI Website Chatbot answers parents and students on your existing institution website, captures admission enquiries and brings in your team for live human support.',
+      player: 'https://www.youtube-nocookie.com/embed/ql-z9fRsFmc',
+      duration: 193,
+      publication_date: '2026-12-15T05:51:03-08:00',
+    },
+  ],
   '/roles/principal': [
     {
       thumbnail: 'https://i.ytimg.com/vi/c3UYCTGikMM/hqdefault.jpg',
@@ -111,6 +122,7 @@ const urls = entries.map(({ route, lastmod }) => {
       `      <video:description>${escapeXml(v.description)}</video:description>`,
       `      <video:player_loc>${escapeXml(v.player)}</video:player_loc>`,
       `      <video:duration>${v.duration}</video:duration>`,
+      ...(v.publication_date ? [`      <video:publication_date>${v.publication_date}</video:publication_date>`] : []),
       `    </video:video>`,
     );
   }

@@ -1,4 +1,4 @@
-export const crmDescription = 'AI-powered admissions CRM for schools and colleges: website chatbot, call recordings, mobile field lead capture, counsellor performance and marketing analytics.';
+export const crmDescription = 'AI-powered admissions CRM for schools and colleges: web CRM, FieldPro Android apps for field teams, website chatbot, call recordings and marketing analytics.';
 export const crmCapabilityGroups = ['All capabilities', 'Capture', 'Engage', 'Teams', 'Intelligence'];
 export const crmCapabilities = [
   ['MessageCircle', 'AI website admissions chatbot', 'Capture', 'Answer prospect questions from your institution’s knowledge base, capture enquiry details and help visitors book a campus visit.', ['School & college experiences', 'Questions → enquiry → visit request']],
@@ -32,6 +32,8 @@ export const chatbotExamples = {
   ],
 };
 export const newCrmFaqs = [
+  ['Is there a mobile app for admission field teams?', 'Yes. EduBridge FieldPro is a native Android app with two role-based experiences. The Field Executive app covers enquiries, follow-ups, visit check-in and check-out, the daily planner, QR registration, SmartScan of registers and forms, voice entry in English, Hindi and Punjabi, expenses, targets and an offline mode. The Field Manager app adds team performance, team visits, regional analytics, planning for executives, enquiry re-assignment, counsellor allocation and approvals. Management, marketing, campaigns and call management stay in the web CRM. See the EduBridge FieldPro page for details.'],
+  ['How is the AI website chatbot connected to the Admissions CRM?', 'The EduBridge AI Website Chatbot answers visitors on your website, captures enquiries with consent and books campus visits. It has its own page, dashboard and Android agent app. Automatic sync of chatbot leads into the Admissions CRM is in development; today chatbot leads are managed in the chatbot dashboard and can be exported. See the AI chatbot page for details.'],
   ['Can the AI chatbot work with our existing school or college website?', 'Yes. The admissions chatbot can be integrated with websites built using WordPress, PHP, Joomla, React, Next.js or ASP.NET. Your institution can keep its existing website and add an admissions enquiry experience.'],
   ['How do we update the chatbot’s knowledge base?', 'Update the knowledge base using documents, PDFs and website content through auto-crawling. Keep programme syllabi, school activities, academic calendars, placement information and admissions guidance current as institutional information changes.'],
   ['Can the chatbot answer different questions for schools and colleges?', 'Yes. School experiences can cover Nursery learning, activities, academic calendars and parent enquiries. College experiences can cover B.Sc. or B.Pharmacy programmes, syllabi, admissions and placement processes using the institution’s own knowledge base.'],

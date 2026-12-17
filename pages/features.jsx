@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Cpu, Layers3, ShieldCheck, Smartphone, Sparkl
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import ProductSpotlights from '../components/ProductSpotlights';
 import ModuleCatalog from '../components/ModuleCatalog';
 import RoleCatalog from '../components/RoleCatalog';
 import SEOHead from '../components/SEOHead';
@@ -225,6 +226,7 @@ export default function Features() {
             </div>
           </div>
         </section>
+        <ProductSpotlights />
         <FinalCTA />
       </main>
       <Footer />

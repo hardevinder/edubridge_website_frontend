@@ -25,6 +25,7 @@ function trackContactClick(e) {
 export default function App({ Component, pageProps }) {
   const isProduction = process.env.NODE_ENV === 'production';
   const router = useRouter();
+  const isAdminPage = router.pathname.startsWith('/admin');
 
   useEffect(() => {
     document.addEventListener('click', trackContactClick);
@@ -47,14 +48,16 @@ export default function App({ Component, pageProps }) {
       </Head>
 
       <Component {...pageProps} />
-      <StickyMobileCTA />
+      {!isAdminPage && <StickyMobileCTA />}
 
+      {!isAdminPage && (
       <Link
         href="/cbse-analyzer"
         className="fixed bottom-5 left-4 z-40 hidden rounded-full border border-orange-200 bg-white/95 px-4 py-2 text-xs font-bold text-orange-700 shadow-lg backdrop-blur transition hover:bg-orange-50 sm:block"
       >
         CBSE Result Analyzer
       </Link>
+      )}
 
       <ToastContainer
         position="top-right"
@@ -73,29 +76,14 @@ export default function App({ Component, pageProps }) {
         </>
       )}
 
-      {isProduction && (
+      {/* EduBridge AI Website Chatbot (our own product), as already running in production.
+          The widget key is public by design: it only identifies this website to the chat service. */}
+      {isProduction && !isAdminPage && (
         <Script
-          id="tawk-live-chat"
+          id="edubridge-live-chat"
+          src="https://widget.edubridgeerp.in/widget.js"
+          data-widget-key="eb_23dab0abd50ab8ba994b78fda0b8b4f97e7d3300428b17c3"
           strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-              // Keep the chat bubble above the sticky mobile demo bar.
-              Tawk_API.customStyle = { visibility: {
-                desktop: { position: 'br', xOffset: 20, yOffset: 20 },
-                mobile: { position: 'br', xOffset: 10, yOffset: 84 }
-              } };
-              (function() {
-                var s1 = document.createElement("script"),
-                    s0 = document.getElementsByTagName("script")[0];
-                s1.async = true;
-                s1.src = 'https://embed.tawk.to/68062cb7dabbf4190e3f4137/1ipc1tc0q';
-                s1.charset = 'UTF-8';
-                s1.setAttribute('crossorigin', '*');
-                s0.parentNode.insertBefore(s1, s0);
-              })();
-            `,
-          }}
         />
       )}
     </>

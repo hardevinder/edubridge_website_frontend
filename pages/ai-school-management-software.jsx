@@ -25,6 +25,7 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import ProductSpotlights from '../components/ProductSpotlights';
 import SEOHead from '../components/SEOHead';
 import Reveal from '../components/home/Reveal';
 import LiteYouTube from '../components/LiteYouTube';
@@ -289,6 +290,7 @@ export default function AiSchoolPage() {
             </div>
           </section>
 
+          <ProductSpotlights chatbotText="AI for your website visitors too: an admission chatbot that answers from your approved information and hands over to your team." fieldproText="AI SmartScan reads handwritten student registers for admission field teams, with review and manager approval before import." />
           <FinalCTA />
         </main>
       </MotionConfig>

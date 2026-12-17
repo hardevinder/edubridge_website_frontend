@@ -25,6 +25,8 @@ const groups = [
       ['Examination Management', '/roles/examination'],
       ['HOD & Department Management', '/roles/hod'],
       ['Admission CRM for Schools & Colleges', '/admission-crm'],
+      ['AI Chatbot for Schools & Colleges', '/ai-chatbot'],
+      ['Admission Field Force Management (FieldPro)', '/fieldpro'],
       ['Fee Management Software', '/school-fee-management-software'],
       ['HR & Payroll Software', '/school-hr-payroll-software'],
       ['Certificates & TC Generation', '/school-certificate-generation-software'],
@@ -67,7 +69,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-16 md:px-8 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1fr_2.2fr]">
           <div>
-            <img src="/logo.png" alt="EduBridge ERP" className="h-11 brightness-0 invert" />
+            <img src="/logo.png?v=3" alt="EduBridge ERP" className="h-11 brightness-0 invert" />
             <p className="mt-5 max-w-md text-sm leading-7 text-slate-400">
               AI-powered education ERP for schools, colleges and multi-campus institutions — connecting academics, examinations, finance, HR, transport, campus operations, communication and branded mobile experiences.
             </p>
@@ -94,7 +96,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-7 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} EduBridge ERP. All rights reserved.</p>
           <p>AI-powered education management for modern institutions.</p>
         </div>

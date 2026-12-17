@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { submitDemoRequest, getEnquiryChallenge } from "../services/api";
 import { track } from "../utils/track";
 
-export default function RequestDemoForm({ onSuccess }) {
+export default function RequestDemoForm({ onSuccess, defaultProduct = "", defaultMessage = "", idPrefix = "demo" }) {
   const [captcha, setCaptcha] = useState(null);
   const requestRef = useRef(null);
   const busy = useRef(false);
@@ -32,11 +32,13 @@ export default function RequestDemoForm({ onSuccess }) {
 
   useEffect(() => {
     const path = window.location.pathname;
-    const product = /admission-crm/.test(path) ? "Admissions CRM" :
+    const product = defaultProduct || (/ai-chatbot/.test(path) ? "AI Website Chatbot" : /fieldpro/.test(path) ? "EduBridge FieldPro" : "") ||
+      (
+      /admission-crm/.test(path) ? "Admissions CRM" :
       /cbse-analyzer|result-analysis|exam/.test(path) ? "Examination Management" :
       /college/.test(path) && !/school/.test(path) ? "College ERP" :
-      /school/.test(path) && !/college/.test(path) ? "School ERP" : "";
-    setFormData(fd => ({ ...fd, product }));
+      /school/.test(path) && !/college/.test(path) ? "School ERP" : "");
+    setFormData(fd => ({ ...fd, product, message: defaultMessage || fd.message }));
     generateCaptcha();
   }, []);
 
@@ -103,10 +105,10 @@ export default function RequestDemoForm({ onSuccess }) {
     >
       {/* Name */}
       <div className="flex flex-col">
-        <label htmlFor="demo-name" className="mb-1 font-medium">Name</label>
+        <label htmlFor={`${idPrefix}-name`} className="mb-1 font-medium">Name</label>
         <input
           type="text"
-          id="demo-name" name="name"
+          id={`${idPrefix}-name`} name="name"
           maxLength={255}
           value={formData.name}
           onChange={handleChange}
@@ -117,10 +119,10 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* Email */}
       <div className="flex flex-col">
-        <label htmlFor="demo-email" className="mb-1 font-medium">Email (Optional)</label>
+        <label htmlFor={`${idPrefix}-email`} className="mb-1 font-medium">Email (Optional)</label>
         <input
           type="email"
-          id="demo-email" name="email"
+          id={`${idPrefix}-email`} name="email"
           maxLength={255}
           value={formData.email}
           onChange={handleChange}
@@ -130,10 +132,10 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* Phone */}
       <div className="flex flex-col">
-        <label htmlFor="demo-phone" className="mb-1 font-medium">Phone</label>
+        <label htmlFor={`${idPrefix}-phone`} className="mb-1 font-medium">Phone</label>
         <input
           type="tel"
-          id="demo-phone" name="phone"
+          id={`${idPrefix}-phone`} name="phone"
           maxLength={30}
           value={formData.phone}
           onChange={handleChange}
@@ -144,10 +146,10 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* Institution Name */}
       <div className="flex flex-col">
-        <label htmlFor="demo-institution" className="mb-1 font-medium">School / College / Institution Name</label>
+        <label htmlFor={`${idPrefix}-institution`} className="mb-1 font-medium">School / College / Institution Name</label>
         <input
           type="text"
-          id="demo-institution" name="school_name"
+          id={`${idPrefix}-institution`} name="school_name"
           maxLength={255}
           value={formData.school_name}
           onChange={handleChange}
@@ -157,28 +159,28 @@ export default function RequestDemoForm({ onSuccess }) {
       </div>
 
       <div className="flex flex-col">
-        <label htmlFor="demo-type" className="mb-1 font-medium">Institution Type (Optional)</label>
-        <select id="demo-type" name="institutionGroup" value={formData.institutionGroup} onChange={handleChange} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
+        <label htmlFor={`${idPrefix}-type`} className="mb-1 font-medium">Institution Type (Optional)</label>
+        <select id={`${idPrefix}-type`} name="institutionGroup" value={formData.institutionGroup} onChange={handleChange} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
           <option value="">Select institution type</option>
           <option value="SCHOOL">School</option><option value="COLLEGE">College / University</option>
         </select>
       </div>
       <div className="flex flex-col">
-        <label htmlFor="demo-state" className="mb-1 font-medium">State / Region (Optional)</label>
-        <input id="demo-state" name="state" value={formData.state} onChange={handleChange} maxLength={100} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" placeholder="e.g. Punjab" />
+        <label htmlFor={`${idPrefix}-state`} className="mb-1 font-medium">State / Region (Optional)</label>
+        <input id={`${idPrefix}-state`} name="state" value={formData.state} onChange={handleChange} maxLength={100} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50" placeholder="e.g. Punjab" />
       </div>
       <div className="flex flex-col md:col-span-2">
-        <label htmlFor="demo-product" className="mb-1 font-medium">Product Interest (Optional)</label>
-        <select id="demo-product" name="product" value={formData.product} onChange={handleChange} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
+        <label htmlFor={`${idPrefix}-product`} className="mb-1 font-medium">Product Interest (Optional)</label>
+        <select id={`${idPrefix}-product`} name="product" value={formData.product} onChange={handleChange} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
           <option value="">Select product</option>
-          {["School ERP", "College ERP", "Admissions CRM", "Transport Management", "Examination Management", "LMS", "Other / Not sure"].map(product => <option key={product}>{product}</option>)}
+          {["School ERP", "College ERP", "Admissions CRM", "AI Website Chatbot", "EduBridge FieldPro", "Transport Management", "Examination Management", "LMS", "Other / Not sure"].map(product => <option key={product}>{product}</option>)}
         </select>
       </div>
       {/* Message (full width) */}
       <div className="flex flex-col md:col-span-2">
-        <label htmlFor="demo-message" className="mb-1 font-medium">Message (Optional)</label>
+        <label htmlFor={`${idPrefix}-message`} className="mb-1 font-medium">Message (Optional)</label>
         <textarea
-          id="demo-message" name="message"
+          id={`${idPrefix}-message`} name="message"
           maxLength={4000}
           value={formData.message}
           onChange={handleChange}
@@ -189,11 +191,11 @@ export default function RequestDemoForm({ onSuccess }) {
 
       {/* CAPTCHA */}
       <div className="flex flex-col md:col-span-2">
-        <label htmlFor="demo-captcha" className="mb-1 font-medium">
+        <label htmlFor={`${idPrefix}-captcha`} className="mb-1 font-medium">
           {captcha ? `What is ${captcha.a} + ${captcha.b}?` : captchaError ? "Verification unavailable" : "Loading verification…"}
         </label>
         <input
-          id="demo-captcha"
+          id={`${idPrefix}-captcha`}
           type="number"
           name="captchaAnswer"
           value={formData.captchaAnswer}
@@ -206,7 +208,7 @@ export default function RequestDemoForm({ onSuccess }) {
       </div>
 
       {captchaError && <button type="button" onClick={generateCaptcha} className="text-orange-700">Retry verification</button>}
-      <p className="md:col-span-2 text-sm text-slate-600">We will use your details to respond to this enquiry and arrange a demo.</p>
+      <p className="md:col-span-2 text-sm text-slate-600">We will use your details to respond to this enquiry and arrange a demo. See our <a href="/privacy-policy" className="font-semibold underline">privacy policy</a>.</p>
       {/* Submit */}
       <div className="md:col-span-2 text-center">
         <button

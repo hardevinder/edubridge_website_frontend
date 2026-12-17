@@ -413,3 +413,18 @@ a, button { -webkit-tap-highlight-color: transparent; }
   body.has-sticky-cta { padding-bottom:70px; }
 }
 @media (prefers-reduced-motion: reduce) { .sticky-cta { transition:none; } }
+
+/* Chat typing indicator (AI chatbot page and homepage preview) */
+.eb-typing { display: inline-flex; align-items: center; gap: 4px; }
+.eb-typing i { width: 6px; height: 6px; border-radius: 9999px; background: #94a3b8; animation: eb-typing 1.2s infinite ease-in-out; }
+.eb-typing i:nth-child(2) { animation-delay: .15s; }
+.eb-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes eb-typing { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes eb-msg-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.eb-msg-in { animation: eb-msg-in .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .eb-typing i, .eb-msg-in { animation: none; } }
+
+/* FieldPro hero: pulsing link between the two apps and the CRM */
+.fp-dot { width: 8px; height: 8px; border-radius: 9999px; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: fp-pulse 2s infinite; }
+@keyframes fp-pulse { 70% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+@media (prefers-reduced-motion: reduce) { .fp-dot { animation: none; } }

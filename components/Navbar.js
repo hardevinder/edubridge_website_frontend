@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight } from 'lucide-react';
+import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned } from 'lucide-react';
 import DemoModal from './DemoModal';
 import { OPEN_DEMO_EVENT } from '../utils/track';
 
@@ -12,8 +12,14 @@ const solutions = [
   { title: 'Branded Mobile Apps', href: '/modules/branded-mobile-apps', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
 ];
 
+// Admissions products, shown together as a strip under the two columns.
+const admissionsSuite = [
+  { title: 'Admissions CRM', href: '/admission-crm', desc: 'Enquiries, counsellors, campus visits', icon: Workflow },
+  { title: 'AI Website Chatbot', href: '/ai-chatbot', desc: '24/7 admission assistant', icon: Bot },
+  { title: 'EduBridge FieldPro', href: '/fieldpro', desc: 'Apps for admission field teams', icon: MapPinned },
+];
+
 const popularModules = [
-  ['Admissions CRM & AI Chatbot', '/admission-crm'],
   ['Student 360° View', '/student-360-view'],
   ['Teacher 360° View', '/teacher-360-view'],
   ['Time Table', '/school-timetable-software'],
@@ -25,7 +31,6 @@ const popularModules = [
   ['Exam Management', '/school-examination-management-software'],
   ['Exam Result Analysis', '/exam-result-analysis-software'],
   ['Report Card Software', '/school-report-card-software'],
-  ['Accounts & Fee Management', '/school-fee-management-software'],
   ['HR & Payroll', '/school-hr-payroll-software'],
   ['Transport Management', '/school-college-transport-management-software'],
   ['Live Bus Tracking', '/modules/live-bus-tracking'],
@@ -54,19 +59,20 @@ export default function Navbar() {
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
           <Link href="/" className="flex items-center gap-3" aria-label="EduBridge ERP home">
-            <img src="/logo.png" alt="EduBridge ERP" className="h-11 w-auto" />
+            <img src="/logo.png?v=3" alt="EduBridge ERP" className="h-11 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex">
             <div className="relative" onMouseEnter={() => setProductsOpen(true)} onMouseLeave={() => setProductsOpen(false)}>
               <button type="button" aria-expanded={productsOpen} aria-controls="platform-menu" onClick={() => setProductsOpen(!productsOpen)} onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className="nav-link flex items-center gap-1.5">Platform <ChevronDown size={16} /></button>
               <div id="platform-menu" onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className={`absolute -left-28 top-full w-[min(940px,calc(100vw-2rem))] whitespace-normal pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
-                <div className="grid max-h-[calc(100dvh-7rem)] overflow-y-auto grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-2 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
+                <div className="max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
+                <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-2">
                   <div className="rounded-2xl bg-slate-950 p-4 text-white">
                     <p className="px-2 text-xs font-bold uppercase tracking-[.18em] text-orange-300">Solutions</p>
                     <div className="mt-2 space-y-1">
                       {solutions.map(({ title, href, desc, icon: Icon }) => (
-                        <Link key={href} href={href} className="group flex gap-3 rounded-xl p-3 hover:bg-white/10">
+                        <Link key={href} href={href} className="group flex gap-3 rounded-xl px-3 py-2 hover:bg-white/10">
                           <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-orange-300"><Icon size={18} /></span>
                           <span><b className="block text-sm">{title}</b><small className="mt-0.5 block leading-5 text-slate-400">{desc}</small></span>
                         </Link>
@@ -80,12 +86,24 @@ export default function Navbar() {
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-0.5">
                       {popularModules.map(([name, href]) => (
-                        <Link key={href} href={href} className="group/item flex min-w-0 items-start gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold leading-snug text-slate-700 transition hover:bg-orange-50 hover:text-orange-700"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 transition group-hover/item:bg-orange-500" /><span className="min-w-0">{name}</span></Link>
+                        <Link key={href} href={href} className="group/item flex min-w-0 items-start gap-2.5 rounded-xl px-3 py-1.5 text-sm font-semibold leading-snug text-slate-700 transition hover:bg-orange-50 hover:text-orange-700"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 transition group-hover/item:bg-orange-500" /><span className="min-w-0">{name}</span></Link>
                       ))}
                     </div>
                   </div>
                 </div>
+                <div className="mt-2 rounded-2xl border border-orange-100 bg-orange-50/70 p-3">
+                  <p className="px-2 text-xs font-bold uppercase tracking-[.18em] text-orange-700">Admissions suite</p>
+                  <div className="mt-1 grid grid-cols-3 gap-1">
+                    {admissionsSuite.map(({ title, href, desc, icon: Icon }) => (
+                      <Link key={href} href={href} className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-white">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-600 text-white"><Icon size={18} /></span>
+                        <span className="min-w-0"><b className="block text-sm text-slate-950">{title}</b><small className="block truncate leading-5 text-slate-600">{desc}</small></span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
+            </div>
             </div>
             <Link href="/modules" className="nav-link">Modules</Link>
             <Link href="/roles" className="nav-link">Solutions by Role</Link>
@@ -114,7 +132,9 @@ export default function Navbar() {
                 ['Home', '/'],
                 ['All Modules', '/modules'],
                 ['Time Table', '/school-timetable-software'],
-                ['Admissions CRM & AI Chatbot', '/admission-crm'],
+                ['Admissions CRM', '/admission-crm'],
+                ['AI Website Chatbot', '/ai-chatbot'],
+                ['EduBridge FieldPro', '/fieldpro'],
                 ['Accounts & Fee Management', '/school-fee-management-software'],
                 ['Transport Management', '/school-college-transport-management-software'],
                 ['Solutions by Role', '/roles'],

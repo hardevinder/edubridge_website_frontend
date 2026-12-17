@@ -1,13 +1,17 @@
 User-agent: *
 Allow: /
+Allow: /api/cms-image/
 Disallow: /api/
+Disallow: /admin
 Disallow: /dashboard
 Disallow: /login
 
 # Search and AI discovery
 User-agent: Googlebot
 Allow: /
+Allow: /api/cms-image/
 Disallow: /api/
+Disallow: /admin
 Disallow: /dashboard
 Disallow: /login
 

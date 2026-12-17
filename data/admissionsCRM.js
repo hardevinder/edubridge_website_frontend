@@ -69,7 +69,7 @@ export const crmFeatures = [
       "Director / management: review admissions, targets and team performance.",
       "Field manager: coordinate visits, regional activity and outreach. Counsellor: manage assigned enquiries and follow-ups.",
       "Field representatives: capture leads on mobile and review personal performance. Receptionists: record walk-ins and coordinate visits. Administrators: manage users, roles, institutions and branches.",
-      "Use the web platform in supported desktop and mobile browsers. The CRM interface is not a native mobile app."
+      "Directors, counsellors, receptionists and administrators use the web CRM on desktop or mobile browsers. Field executives and field managers also have EduBridge FieldPro, a native Android app."
     ]
   ],
   [
@@ -123,6 +123,6 @@ export const crmFAQs = [
   ],
   [
     "Can the admissions team use the CRM on mobile?",
-    "Yes, through a browser on supported mobile devices as well as desktop devices. The admissions CRM described here is a web platform, not a native mobile app."
+    "Yes. Field executives and field managers use EduBridge FieldPro, a native Android app with enquiries, follow-ups, visit check-in, SmartScan, voice entry and offline sync. Management, counsellor, marketing and reception work stays in the web CRM, which also runs in mobile browsers."
   ]
 ];

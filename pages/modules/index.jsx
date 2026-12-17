@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Search, Sparkles, X } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FinalCTA from '../../components/FinalCTA';
+import ProductSpotlights from '../../components/ProductSpotlights';
 import SEOHead from '../../components/SEOHead';
 import { iconFor } from '../../components/moduleIcons';
 import { moduleCategories, modules } from '../../data/moduleCatalog';
@@ -186,6 +187,7 @@ export default function ModulesPage() {
             )}
           </div>
         </section>
+        <ProductSpotlights chatbotText="Add an AI admission assistant to your existing website. It answers visitors 24/7, captures enquiries and books campus visits." />
         <FinalCTA />
       </main>
       <Footer />

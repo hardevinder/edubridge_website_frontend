@@ -25,7 +25,7 @@ export default function ModuleDetail({ module, related }) {
   const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
   const schema = {
     '@context':'https://schema.org','@type':'SoftwareApplication',name:`EduBridge ${module.title}`,
-    applicationCategory:'EducationalApplication',operatingSystem:module.slug === 'admission-crm' ? 'Web' : 'Web, iOS, Android',
+    applicationCategory:'EducationalApplication',operatingSystem:module.slug === 'admission-crm' ? 'Web, Android' : 'Web, iOS, Android',
     description:module.summary,url:`https://www.edubridgeerp.in/modules/${module.slug}`,
     brand:{'@type':'Brand',name:'EduBridge ERP'}
   };

@@ -8,6 +8,7 @@ import {
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FinalCTA from '../../components/FinalCTA';
+import ProductSpotlights from '../../components/ProductSpotlights';
 import SEOHead from '../../components/SEOHead';
 import RoleCatalog from '../../components/RoleCatalog';
 import { roleCategories, roles } from '../../data/roleCatalog';
@@ -310,6 +311,7 @@ export default function RolesPage() {
             <RoleCatalog />
           </div>
         </section>
+        <ProductSpotlights chatbotText="For admissions and front-office teams: an AI assistant that answers website visitors and hands them to your counsellors." fieldproText="For admission field executives and field managers: dedicated Android apps for visits, enquiries, targets and approvals." />
         <FinalCTA />
       </main>
       <Footer />
