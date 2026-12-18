@@ -41,6 +41,7 @@ import Reveal from '../components/home/Reveal';
 import CountUp from '../components/home/CountUp';
 import HomeChatbotSection from '../components/chatbot/HomeChatbotSection';
 import HomeFieldProSection from '../components/fieldpro/HomeFieldProSection';
+import HomeWhatsAppSection from '../components/whatsapp/HomeWhatsAppSection';
 import HeroDashboards from '../components/home/HeroDashboards';
 import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
@@ -470,6 +471,8 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
         <HomeChatbotSection />
 
         <HomeFieldProSection />
+
+        <HomeWhatsAppSection />
 
         <section className="ai-section relative overflow-hidden py-16 md:py-24">
           <div className="hx-aurora hx-aurora-soft" aria-hidden="true"><i /><i /><i /></div>

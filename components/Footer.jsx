@@ -25,6 +25,7 @@ const groups = [
       ['Examination Management', '/roles/examination'],
       ['HOD & Department Management', '/roles/hod'],
       ['Admission CRM for Schools & Colleges', '/admission-crm'],
+      ['WhatsApp Marketing for Schools & Colleges', '/whatsapp-admission-marketing'],
       ['AI Chatbot for Schools & Colleges', '/ai-chatbot'],
       ['Admission Field Force Management (FieldPro)', '/fieldpro'],
       ['Fee Management Software', '/school-fee-management-software'],
