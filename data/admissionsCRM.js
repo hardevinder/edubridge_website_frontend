@@ -52,7 +52,7 @@ export const crmFeatures = [
     [
       "Compare recorded digital campaigns, field visits, school seminars, newspaper advertising and student referrals by spend, enquiries, admissions and conversion.",
       "Identify the best eligible source by cost per admission, with at least five admissions and recorded spend.",
-      "Capture social media enquiries through configured integrations and retain source attribution alongside recorded marketing expenses."
+      "Record campaign source attribution alongside marketing expenses. Direct Meta and Google advertising integrations and ChatGPT-related referral attribution are planned, subject to platform support and tested deployment."
     ]
   ],
   [
@@ -115,7 +115,7 @@ export const crmFAQs = [
   ],
   [
     "Can management compare marketing source performance?",
-    "Yes. Recorded source attribution, expenses and admissions support conversion and cost comparisons. The best eligible source calculation requires at least five admissions and recorded spend. Social lead capture uses the integrations configured for the institution."
+    "Yes. Recorded source attribution, expenses and admissions support conversion and cost comparisons. The best eligible source calculation requires at least five admissions and recorded spend. Direct advertising integrations are planned; recorded source attribution does not imply automatic ad-platform synchronisation."
   ],
   [
     "Do AI and email features need configuration?",

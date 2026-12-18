@@ -31,7 +31,7 @@ function ModuleCard({ item }) {
   const Icon = iconFor(item.category);
   const cat = moduleCategories.find((c) => c.id === item.category);
   return (
-    <Link href={`/modules/${item.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/70">
+    <Link href={item.slug === 'admission-crm' ? '/admission-crm' : `/modules/${item.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/70">
       <div aria-hidden className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-orange-200/0 blur-2xl transition group-hover:bg-orange-200/70" />
       <div className="relative flex items-start justify-between gap-3">
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-orange-400 transition group-hover:bg-orange-500 group-hover:text-white"><Icon size={20} /></span>
@@ -40,6 +40,7 @@ function ModuleCard({ item }) {
       <span className="relative mt-4 text-[11px] font-black sm:mt-5 uppercase tracking-[.14em] text-orange-600">{item.eyebrow || cat?.label}</span>
       <h3 className="relative mt-2 text-lg font-black leading-6 text-slate-950 group-hover:text-orange-600">{item.title}</h3>
       <p className="relative mt-2 line-clamp-2 text-sm leading-6 text-slate-600 sm:mt-3 sm:line-clamp-3">{item.summary}</p>
+      {item.slug === 'admission-crm' && <span className="relative mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-700">Explore Admissions CRM <ArrowRight size={16} aria-hidden="true" /></span>}
       <div className="relative mt-auto hidden flex-wrap gap-1.5 pt-5 sm:flex">
         {item.audiences.slice(0, 3).map((r) => <span key={r} className="rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-500">{r}</span>)}
       </div>

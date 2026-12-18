@@ -98,6 +98,8 @@ export const moduleSeo = {
     description: 'Record fuel, repairs and other transport expenses with odometer and receipt photos, and review transport spend by category. Book a demo.',
   },
   'admission-crm': {
+    title: 'Admission CRM Features & Campaign Workflows | EduBridge',
+    description: 'Explore admission enquiry management, QR registration, FieldPro, email campaign preparation, WhatsApp integration requirements and marketing reports.',
     canonicalPath: '/admission-crm',
     mainPage: { href: '/admission-crm', label: 'See the full Admission CRM overview for colleges & schools' },
   },
