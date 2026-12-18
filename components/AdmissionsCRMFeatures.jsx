@@ -1,4 +1,5 @@
 import AdmissionsCRMDemo from './AdmissionsCRMDemo';
+import AdmissionsCRMCommunications from './AdmissionsCRMCommunications';
 import Link from 'next/link';
 import { ArrowRight, Download } from 'lucide-react';
 import { crmBrochure, crmFeatures, crmFAQs } from '../data/admissionsCRM';
@@ -29,7 +30,7 @@ export default function AdmissionsCRMFeatures({ path = '/admission-crm' }) {
         { '@type': 'ListItem', position: 2, name: 'Admission CRM', item: `${base}${path}` },
       ] },
       { '@type': 'FAQPage', mainEntity: crmFAQs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-      { '@type': 'DigitalDocument', name: 'EduBridge Admissions CRM Brochure', url: `${base}${crmBrochure}`, encodingFormat: 'application/pdf', about: 'Admissions CRM for colleges and universities' },
+      { '@type': 'DigitalDocument', name: 'EduBridge Admissions CRM Brochure', url: `${base}${crmBrochure}`, encodingFormat: 'application/pdf', numberOfPages: 20, about: 'Admissions CRM for colleges and universities' },
     ],
   };
   return <>
@@ -47,6 +48,7 @@ export default function AdmissionsCRMFeatures({ path = '/admission-crm' }) {
         </article>)}
       </div>
     </div></section>}
+    <AdmissionsCRMCommunications />
     <section id="crm-capabilities" className="bg-slate-50 py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-slate-600"><Link href="/" className="underline underline-offset-4">Home</Link><span aria-hidden="true"> / </span><span>Admission CRM</span></nav>
