@@ -61,6 +61,7 @@ const tour = [
 
 const related = [
   ['/admission-crm', 'Admissions CRM for schools & colleges'],
+  ['/whatsapp-admission-marketing', 'WhatsApp admission marketing & automation'],
   ['/fieldpro', 'EduBridge FieldPro field apps'],
   ['/school-admission-management-software', 'School admission management software'],
   ['/ai-school-management-software', 'AI-powered school management software'],

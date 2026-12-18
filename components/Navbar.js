@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned } from 'lucide-react';
+import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned, MessageCircle } from 'lucide-react';
 import DemoModal from './DemoModal';
 import { OPEN_DEMO_EVENT } from '../utils/track';
 
@@ -15,6 +15,7 @@ const solutions = [
 // Admissions products, shown together as a strip under the two columns.
 const admissionsSuite = [
   { title: 'Admissions CRM', href: '/admission-crm', desc: 'Enquiries, counsellors, campus visits', icon: Workflow },
+  { title: 'WhatsApp Admission Marketing', href: '/whatsapp-admission-marketing', desc: 'Automated replies, brochures, campaigns', icon: MessageCircle, isNew: true },
   { title: 'AI Website Chatbot', href: '/ai-chatbot', desc: '24/7 admission assistant', icon: Bot },
   { title: 'EduBridge FieldPro', href: '/fieldpro', desc: 'Apps for admission field teams', icon: MapPinned },
 ];
@@ -93,11 +94,11 @@ export default function Navbar() {
                 </div>
                 <div className="mt-2 rounded-2xl border border-orange-100 bg-orange-50/70 p-3">
                   <p className="px-2 text-xs font-bold uppercase tracking-[.18em] text-orange-700">Admissions suite</p>
-                  <div className="mt-1 grid grid-cols-3 gap-1">
-                    {admissionsSuite.map(({ title, href, desc, icon: Icon }) => (
-                      <Link key={href} href={href} className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-white">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-600 text-white"><Icon size={18} /></span>
-                        <span className="min-w-0"><b className="block text-sm text-slate-950">{title}</b><small className="block truncate leading-5 text-slate-600">{desc}</small></span>
+                  <div className="mt-1 grid grid-cols-4 gap-1">
+                    {admissionsSuite.map(({ title, href, desc, icon: Icon, isNew }) => (
+                      <Link key={href} href={href} className={`flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-white ${isNew ? 'bg-white ring-1 ring-emerald-200' : ''}`}>
+                        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white ${isNew ? 'bg-emerald-600' : 'bg-orange-600'}`}><Icon size={18} /></span>
+                        <span className="min-w-0"><b className="block text-sm leading-tight text-slate-950">{title}{isNew && <span className="ml-1.5 rounded-full bg-emerald-100 px-1.5 py-0.5 align-middle text-[10px] font-black uppercase tracking-wide text-emerald-800">New</span>}</b><small className="block truncate leading-5 text-slate-600">{desc}</small></span>
                       </Link>
                     ))}
                   </div>
@@ -128,6 +129,7 @@ export default function Navbar() {
           <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-6 pt-4 xl:hidden">
             <div className="mx-auto max-w-7xl space-y-1">
               <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Explore EduBridge</p>
+              <Link href="/whatsapp-admission-marketing" onClick={() => setMobileOpen(false)} className="mb-2 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-3 font-bold text-emerald-900"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white"><MessageCircle size={18} /></span><span className="min-w-0">WhatsApp Admission Marketing<small className="block font-semibold text-emerald-700">New · automated replies &amp; brochures</small></span></Link>
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
