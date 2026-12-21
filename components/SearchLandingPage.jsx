@@ -6,7 +6,8 @@ import { ArrowRight, BrainCircuit, CheckCircle2, GraduationCap, Layers3, MapPin,
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FinalCTA from './FinalCTA';
-import BrochureCTA from './brochure/BrochureCTA';
+import BrochureCTA, { BrochurePairCTA } from './brochure/BrochureCTA';
+import { collegeErpBrochure } from '../data/brochures';
 import SEOHead from './SEOHead';
 import { seoLandingPages } from '../data/seoLandingPages';
 
@@ -533,7 +534,10 @@ export default function SearchLandingPage({ data, children }) {
           </div>
         </section>
 
+        {/* School pages promote the School ERP brochure, college pages the College ERP brochure, shared pages both. */}
         {/school/.test(data.path) && !/college/.test(data.path) && <BrochureCTA location="module_page" className="py-12" />}
+        {/college/.test(data.path) && !/school/.test(data.path) && <BrochureCTA brochure={collegeErpBrochure} location="college_module_page" className="py-12" />}
+        {/school/.test(data.path) && /college/.test(data.path) && <BrochurePairCTA location="module_page" className="py-12" />}
         <FinalCTA />
         </>}
       </main>

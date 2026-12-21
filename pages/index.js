@@ -44,7 +44,7 @@ import HomeChatbotSection from '../components/chatbot/HomeChatbotSection';
 import HomeFieldProSection from '../components/fieldpro/HomeFieldProSection';
 import HomeWhatsAppSection from '../components/whatsapp/HomeWhatsAppSection';
 import HomeBrochureSection from '../components/brochure/HomeBrochureSection';
-import BrochureDownloadButton from '../components/brochure/BrochureDownloadButton';
+import BrochureChooser from '../components/brochure/BrochureChooser';
 import HeroDashboards from '../components/home/HeroDashboards';
 import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
@@ -319,16 +319,16 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
                 <Link href="/contact" className="btn-primary hx-btn-glow">
                   Request a Live Demo <ArrowRight size={18} />
                 </Link>
-                <BrochureDownloadButton location="home_hero" className="hx-btn-light gap-2">
+                <BrochureChooser location="home_hero" className="hx-btn-light gap-2">
                   <FileDown size={18} aria-hidden="true" /> Download Brochure
-                </BrochureDownloadButton>
+                </BrochureChooser>
               </motion.div>
               <motion.p variants={heroItem} className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
                 <a href="#campus-walkthrough" className="inline-flex items-center gap-1.5 text-slate-700 underline-offset-4 hover:text-orange-700 hover:underline">
                   Take an interactive tour <ArrowRight size={15} aria-hidden="true" />
                 </a>
-                <Link href="/school-erp-brochure" className="inline-flex items-center gap-1.5 text-slate-700 underline-offset-4 hover:text-orange-700 hover:underline">
-                  <BookOpen size={15} aria-hidden="true" /> Read the brochure online
+                <Link href="/brochures" className="inline-flex items-center gap-1.5 text-slate-700 underline-offset-4 hover:text-orange-700 hover:underline">
+                  <BookOpen size={15} aria-hidden="true" /> School &amp; College ERP brochures
                 </Link>
               </motion.p>
 

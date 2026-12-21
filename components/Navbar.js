@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, W
 import DemoModal from './DemoModal';
 import { OPEN_DEMO_EVENT } from '../utils/track';
 import { trackBrochure } from './brochure/brochureAnalytics';
+import { brochureList } from '../data/brochures';
 
 const solutions = [
   { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
@@ -49,10 +50,15 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
+  const [demoOptions, setDemoOptions] = useState({});
 
   // Lets the sticky mobile CTA and other components open this one demo form.
   useEffect(() => {
-    const open = () => setDemoOpen(true);
+    const open = (event) => {
+      const { product, institutionGroup, enquirySource } = event.detail || {};
+      setDemoOptions({ product, institutionGroup, enquirySource });
+      setDemoOpen(true);
+    };
     window.addEventListener(OPEN_DEMO_EVENT, open);
     return () => window.removeEventListener(OPEN_DEMO_EVENT, open);
   }, []);
@@ -81,10 +87,17 @@ export default function Navbar() {
                         </Link>
                       ))}
                     </div>
-                    <Link href="/school-erp-brochure" onClick={() => { setProductsOpen(false); trackBrochure('brochure_cta_click', { cta_location: 'navigation' }); }} className="mt-3 flex items-center gap-3 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2.5 hover:bg-amber-400/20">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-slate-950"><FileText size={18} /></span>
-                      <span><b className="block text-sm">School ERP Brochure <span className="ml-1 rounded bg-white/15 px-1.5 py-0.5 align-middle text-[10px] font-black tracking-wide text-amber-200">PDF</span></b><small className="mt-0.5 block leading-5 text-slate-400">108 modules · read online or download</small></span>
-                    </Link>
+                    <div className="mt-3 rounded-xl border border-amber-400/30 bg-amber-400/10 p-2">
+                      <p className="flex items-center gap-2 px-1.5 text-xs font-bold uppercase tracking-[.18em] text-amber-300"><FileText size={14} /> Brochures <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] tracking-wide text-amber-200">PDF</span></p>
+                      <div className="mt-1.5 grid grid-cols-2 gap-1">
+                        {brochureList.map((b) => (
+                          <Link key={b.id} href={b.landingPath} onClick={() => { setProductsOpen(false); trackBrochure('brochure_cta_click', { cta_location: 'header_navigation' }, b); }} className="rounded-lg px-2 py-1.5 hover:bg-amber-400/20">
+                            <b className="block text-sm">{b.shortTitle}</b><small className="block text-xs text-slate-400">{b.pages.length} pages · free</small>
+                          </Link>
+                        ))}
+                      </div>
+                      <Link href="/brochures" onClick={() => setProductsOpen(false)} className="mt-1 flex items-center gap-1 px-2 py-1 text-xs font-bold text-amber-300 hover:text-amber-200">View all brochures <ArrowRight size={13} /></Link>
+                    </div>
                   </div>
                   <div className="p-3">
                     <div className="flex items-center justify-between">
@@ -136,7 +149,17 @@ export default function Navbar() {
             <div className="mx-auto max-w-7xl space-y-1">
               <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Explore EduBridge</p>
               <Link href="/whatsapp-admission-marketing" onClick={() => setMobileOpen(false)} className="mb-2 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-3 font-bold text-emerald-900"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white"><MessageCircle size={18} /></span><span className="min-w-0">WhatsApp Admission Marketing<small className="block font-semibold text-emerald-700">New · automated replies &amp; brochures</small></span></Link>
-              <Link href="/school-erp-brochure" onClick={() => { setMobileOpen(false); trackBrochure('brochure_cta_click', { cta_location: 'mobile_navigation' }); }} className="mb-2 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-3 font-bold text-slate-900"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0b1736] text-amber-400"><FileText size={18} /></span><span className="min-w-0 flex-1">School ERP Brochure<small className="block text-xs font-semibold text-slate-500">108 modules · free PDF</small></span><span className="rounded bg-[#0b1736] px-1.5 py-0.5 text-[10px] font-black text-amber-300">PDF</span></Link>
+              <div className="mb-2 rounded-2xl border border-amber-200 bg-amber-50 p-2">
+                <p className="flex items-center gap-2 px-2 pb-1 pt-1 text-xs font-bold uppercase tracking-wider text-amber-800"><FileText size={14} /> Free brochures (PDF)</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {brochureList.map((b) => (
+                    <Link key={b.id} href={b.landingPath} onClick={() => { setMobileOpen(false); trackBrochure('brochure_cta_click', { cta_location: 'mobile_navigation' }, b); }} className="rounded-xl bg-white px-3 py-2.5 font-bold text-slate-900 shadow-sm">
+                      {b.shortTitle}<small className="block text-xs font-semibold text-slate-500">{b.pages.length} pages · read or download</small>
+                    </Link>
+                  ))}
+                </div>
+                <Link href="/brochures" onClick={() => setMobileOpen(false)} className="mt-1 block px-2 py-1.5 text-sm font-bold text-amber-800">View all brochures →</Link>
+              </div>
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
@@ -170,7 +193,7 @@ export default function Navbar() {
           </div>
         )}
       </header>
-      <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
+      <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} {...demoOptions} />
     </>
   );
 }

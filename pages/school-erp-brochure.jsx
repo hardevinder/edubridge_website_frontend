@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { MotionConfig } from 'framer-motion';
 import {
   ArrowRight, BookOpen, BusFront, CalendarCheck, CalendarClock, CheckCircle2, ClipboardCheck, Download, FileText,
-  GraduationCap, Landmark, Layers3, LayoutDashboard, Library, MessageCircle, MonitorSmartphone, Phone, Search,
-  ShieldCheck, Sparkles, UserPlus, UsersRound, Wallet, Briefcase, BookMarked, Boxes, DoorOpen, Globe, Fingerprint, X,
+  GraduationCap, Landmark, Layers3, LayoutDashboard, Library, MessageCircle, MonitorSmartphone, Phone,
+  ShieldCheck, Sparkles, UserPlus, UsersRound, Wallet, Briefcase, BookMarked, Boxes, DoorOpen, Globe, Fingerprint,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -15,10 +15,10 @@ import LiteYouTube from '../components/LiteYouTube';
 import RequestDemoForm from '../components/RequestDemoForm';
 import BrochureBook from '../components/brochure/BrochureBook';
 import BrochureViewer from '../components/brochure/BrochureViewer';
+import ModuleDirectory from '../components/brochure/ModuleDirectory';
 import BrochureDownloadButton from '../components/brochure/BrochureDownloadButton';
-import { trackBrochure, trackBrochureOnce } from '../components/brochure/brochureAnalytics';
+import { trackBrochure, trackBrochureOnce, openBrochureDemo } from '../components/brochure/brochureAnalytics';
 import { schoolErpBrochure as b, SITE_URL } from '../data/brochures';
-import { openDemo } from '../utils/track';
 
 const path = b.landingPath;
 const url = `${SITE_URL}${path}`;
@@ -139,6 +139,8 @@ const related = [
   ['Report Card Software', '/school-report-card-software'],
   ['Transport Management', '/school-college-transport-management-software'],
   ['AI School Management Software', '/ai-school-management-software'],
+  ['College ERP Brochure', '/college-erp-brochure'],
+  ['All Product Brochures', '/brochures'],
   ['Pricing', '/pricing'],
 ];
 
@@ -159,49 +161,6 @@ export async function getStaticProps() {
   };
 }
 
-function ModuleDirectory({ groups }) {
-  const [q, setQ] = useState('');
-  const term = q.trim().toLowerCase();
-  const filtered = useMemo(
-    () => groups.map((g) => ({ ...g, modules: term ? g.modules.filter((m) => m.title.toLowerCase().includes(term) || g.label.toLowerCase().includes(term)) : g.modules })).filter((g) => g.modules.length),
-    [groups, term],
-  );
-  const count = filtered.reduce((n, g) => n + g.modules.length, 0);
-  return (
-    <div>
-      <div className="relative max-w-md">
-        <label htmlFor="module-search" className="sr-only">Search modules</label>
-        <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-        <input id="module-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search modules, e.g. fee, bus, report card" className="h-12 w-full rounded-full border border-slate-300 bg-white pl-11 pr-11 text-sm shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" />
-        {q && <button type="button" onClick={() => setQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-slate-500 hover:bg-slate-100" aria-label="Clear search"><X size={16} /></button>}
-      </div>
-      <p className="mt-3 text-sm text-slate-500" aria-live="polite">{term ? `${count} module${count === 1 ? '' : 's'} match “${q.trim()}”` : `${count} modules in ${groups.length} functional areas`}</p>
-      <div className="mt-6 grid gap-3 lg:grid-cols-2">
-        {filtered.map((g, i) => (
-          <details key={g.id} className="group rounded-2xl border border-slate-200 bg-white open:shadow-md" open={Boolean(term) || i < 2}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
-              <span>
-                <h3 className="text-base font-black text-slate-950">{g.label} <span className="ml-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs font-black text-orange-700">{g.modules.length}</span></h3>
-                <span className="mt-1 block text-sm text-slate-500">{g.description}</span>
-              </span>
-              <ArrowRight size={18} className="shrink-0 text-orange-500 transition group-open:rotate-90" aria-hidden="true" />
-            </summary>
-            <ul className="grid gap-x-4 gap-y-1 border-t border-slate-100 px-5 pb-5 pt-3 sm:grid-cols-2">
-              {g.modules.map((m) => (
-                <li key={m.slug}>
-                  <Link href={m.href} className="flex items-start gap-2 rounded-lg py-1.5 text-sm font-semibold text-slate-700 hover:text-orange-700">
-                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-orange-500" aria-hidden="true" /> {m.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function PageLink({ page, children, className = '' }) {
   return (
     <Link href={`${path}?page=${page}#brochure-viewer`} scroll={false} shallow className={className} onClick={() => document.getElementById('brochure-viewer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
@@ -212,13 +171,10 @@ function PageLink({ page, children, className = '' }) {
 
 export default function SchoolErpBrochurePage({ moduleGroups }) {
   useEffect(() => {
-    trackBrochureOnce('brochure_landing_page_view');
+    trackBrochureOnce('brochure_landing_page_view', { cta_location: 'brochure_landing_page' }, 'brochure_landing_page_view', b);
   }, []);
 
-  const demo = (location) => {
-    trackBrochure('brochure_demo_cta_click', { cta_location: location });
-    openDemo(location);
-  };
+  const demo = (location) => openBrochureDemo(b, location);
 
   const schemas = [
     {
@@ -428,7 +384,7 @@ export default function SchoolErpBrochurePage({ moduleGroups }) {
                 <h2 id="directory-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">All {b.moduleCount} modules, grouped as in the brochure</h2>
                 <p className="mt-4 leading-7 text-slate-600">The same {b.functionalAreas} functional areas as page 18 of the brochure. Search for a module or open a group; start with what you need now and add modules as your school grows.</p>
               </Reveal>
-              <div className="mt-8"><ModuleDirectory groups={moduleGroups} /></div>
+              <div className="mt-8"><ModuleDirectory groups={moduleGroups} placeholder="Search modules, e.g. fee, bus, report card" /></div>
             </div>
           </section>
 
@@ -566,7 +522,7 @@ export default function SchoolErpBrochurePage({ moduleGroups }) {
                   <h3 className="text-xl font-black text-slate-950">Request a personalised demonstration</h3>
                   <p className="mt-1 text-sm text-slate-600">Tell us about your school and we will plan the demo around it.</p>
                 </div>
-                <RequestDemoForm idPrefix="brochure-demo" defaultProduct="School ERP" defaultMessage="I viewed the School ERP brochure and would like a personalised demo." onSuccess={() => trackBrochure('brochure_demo_enquiry_success', { cta_location: 'brochure_page_form' })} />
+                <RequestDemoForm idPrefix="brochure-demo" defaultProduct="School ERP" defaultMessage="I viewed the School ERP brochure and would like a personalised demo." enquirySource="school-erp:brochure_landing_form" />
               </div>
             </div>
           </section>

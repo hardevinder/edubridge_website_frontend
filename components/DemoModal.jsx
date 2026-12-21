@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import RequestDemoForm from './RequestDemoForm';
 import { track } from '../utils/track';
 
-export default function DemoModal({ open, onClose }) {
+export default function DemoModal({ open, onClose, product = '', institutionGroup = '', enquirySource = '' }) {
   const closeRef = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -34,7 +34,7 @@ export default function DemoModal({ open, onClose }) {
           <h2 id="demo-modal-title" className="mt-2 text-2xl font-bold text-slate-950 md:text-3xl">Book a free, personalized demo</h2>
           <p className="mt-2 text-sm text-slate-600">Tell us about your school, college or institution and we’ll focus the demo on the workflows that matter to you.</p>
         </div>
-        <RequestDemoForm onSuccess={onClose} />
+        <RequestDemoForm onSuccess={onClose} defaultProduct={product} defaultInstitutionGroup={institutionGroup} enquirySource={enquirySource} />
       </div>
     </div>
   );

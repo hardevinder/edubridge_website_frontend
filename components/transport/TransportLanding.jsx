@@ -4,6 +4,7 @@ import { MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Bell, BusFront, Check, ChevronDown, Fuel, MapPinned, Navigation, RotateCcw, ShieldCheck, Smartphone, Sparkles, Users, Wallet } from 'lucide-react';
 import TransportVideo from '../TransportVideo';
 import FinalCTA from '../FinalCTA';
+import { BrochurePairCTA } from '../brochure/BrochureCTA';
 import styles from './TransportLanding.module.css';
 
 const stops = [
@@ -117,6 +118,7 @@ export default function TransportLanding({ data }) {
         <section className={styles.audiences}><div className={styles.container}><span className={styles.lightKicker}>BUILT AROUND YOUR INSTITUTION</span><h2>From the school run<br />to the university network.</h2><div className={styles.audienceGrid}>{data.transportAudiences.map(([name, title, bullets]) => <article key={name}><span>{name}</span><h3>{title}</h3><ul>{bullets.map(bullet => <li key={bullet}><Check size={16} />{bullet}</li>)}</ul></article>)}</div></div></section>
 
         <section className={styles.faq}><div className={styles.container}><div className={styles.sectionHeading}><div><span className={styles.lightKicker}>A FEW THINGS YOU MAY BE WONDERING</span><h2>School transport software FAQs.</h2></div><p>Have a specific fleet or workflow in mind? <Link href="/contact">Talk to our team <ArrowRight size={14} /></Link></p></div><div className={styles.faqList}>{data.faqs.map(({ q, a }) => <details key={q}><summary>{q}<ChevronDown size={18} /></summary><p>{a}</p></details>)}</div></div></section>
+        <BrochurePairCTA location="module_page" className="py-12" />
         <FinalCTA />
       </div>
     </MotionConfig>

@@ -29,6 +29,7 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import { BrochurePairCTA } from '../components/brochure/BrochureCTA';
 import SEOHead from '../components/SEOHead';
 import Reveal from '../components/home/Reveal';
 import InventoryBoard from '../components/inventory/InventoryBoard';
@@ -312,6 +313,7 @@ export default function InventoryPage() {
             </div>
           </section>
 
+          <BrochurePairCTA location="module_page" className="py-12" />
           <FinalCTA />
         </main>
       </MotionConfig>

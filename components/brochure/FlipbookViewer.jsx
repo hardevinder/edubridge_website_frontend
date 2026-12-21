@@ -6,13 +6,11 @@ import {
 } from 'lucide-react';
 import styles from '../../styles/Brochure.module.css';
 import { schoolErpBrochure, SITE_URL } from '../../data/brochures';
-import { trackBrochure, trackBrochureOnce } from './brochureAnalytics';
+import { trackBrochure as trackAny, trackBrochureOnce as trackOnceAny } from './brochureAnalytics';
 
 const ZOOMS = [1, 1.5, 2, 2.5, 3];
 const FLIP_MS = 700;
 
-// First real interaction with the viewer counts as one brochure_viewer_open.
-const engaged = () => trackBrochureOnce('brochure_viewer_open', { cta_location: 'viewer_interaction' });
 
 // Spreads in book mode: the cover alone on the right, then 2–3 … 18–19, the back cover alone on the left.
 function buildSpreads(total) {
@@ -34,7 +32,7 @@ function useMediaQuery(q) {
   return match;
 }
 
-function PageImage({ page, hd, side, eager }) {
+function PageImage({ page, hd, side, eager, pdf }) {
   const [state, setState] = useState('loading');
   const src = hd ? page.hd : page.image;
   useEffect(() => setState('loading'), [src]);
@@ -45,7 +43,7 @@ function PageImage({ page, hd, side, eager }) {
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-100 p-4 text-center text-sm font-semibold text-slate-600">
           <AlertTriangle size={22} className="text-amber-600" aria-hidden="true" />
           Page {page.number} could not load.
-          <a className="text-orange-700 underline" href={`${schoolErpBrochure.pdf}#page=${page.number}`} target="_blank" rel="noopener noreferrer">Open it in the PDF</a>
+          <a className="text-orange-700 underline" href={`${pdf}#page=${page.number}`} target="_blank" rel="noopener noreferrer">Open it in the PDF</a>
         </div>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
@@ -78,6 +76,14 @@ export default function FlipbookViewer({ brochure = schoolErpBrochure, initialPa
   const router = useRouter();
   const pages = brochure.pages;
   const total = pages.length;
+  // Every event carries this brochure's product (school-erp / college-erp).
+  const trackBrochure = (event, params) => trackAny(event, params, brochure);
+  const trackBrochureOnce = (event, params, key) => trackOnceAny(event, params, key, brochure);
+  // First real interaction with the viewer counts as one brochure_viewer_open.
+  const engaged = useCallback(
+    () => trackOnceAny('brochure_viewer_open', { cta_location: 'viewer_interaction' }, 'brochure_viewer_open', brochure),
+    [brochure],
+  );
   const spreads = useMemo(() => buildSpreads(total), [total]);
   const isDesktop = useMediaQuery('(min-width: 900px)');
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -139,7 +145,7 @@ export default function FlipbookViewer({ brochure = schoolErpBrochure, initialPa
 
   // One page_view event per page per visit.
   useEffect(() => {
-    current.filter(Boolean).forEach((n) => trackBrochureOnce('brochure_page_view', { page_number: n, page_title: pages[n - 1].title }, `page_${n}`));
+    current.filter(Boolean).forEach((n) => trackBrochureOnce('brochure_page_view', { page_number: n, brochure_page_number: n, page_title: pages[n - 1].title }, `page_${n}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, bookMode]);
 
@@ -177,7 +183,7 @@ export default function FlipbookViewer({ brochure = schoolErpBrochure, initialPa
         setPage(to);
       }
     },
-    [bookMode, flip, page, reduceMotion, spreads, total, zoom],
+    [bookMode, engaged, flip, page, reduceMotion, spreads, total, zoom],
   );
 
   const step = useCallback(
@@ -223,7 +229,7 @@ export default function FlipbookViewer({ brochure = schoolErpBrochure, initialPa
   };
 
   const shareUrl = `${SITE_URL}${brochure.landingPath}${page > 1 ? `?page=${page}` : ''}`;
-  const shareText = `${brochure.title}: ${brochure.moduleCount} integrated modules for school management`;
+  const shareText = brochure.shareText;
 
   const copyLink = async () => {
     let ok = false;
@@ -408,8 +414,8 @@ export default function FlipbookViewer({ brochure = schoolErpBrochure, initialPa
             <div className={styles.stage} style={{ width: stageWidth }}>
               {bookMode ? (
                 <div className={styles.spread} style={{ width: '100%' }}>
-                  <div className={styles.slot}>{left && <PageImage key={`l${left}${hd}`} page={pages[left - 1]} hd={hd} side="left" eager />}</div>
-                  <div className={styles.slot}>{right && <PageImage key={`r${right}${hd}`} page={pages[right - 1]} hd={hd} side="right" eager />}</div>
+                  <div className={styles.slot}>{left && <PageImage key={`l${left}${hd}`} page={pages[left - 1]} hd={hd} side="left" eager pdf={brochure.pdf} />}</div>
+                  <div className={styles.slot}>{right && <PageImage key={`r${right}${hd}`} page={pages[right - 1]} hd={hd} side="right" eager pdf={brochure.pdf} />}</div>
                   {flip && (
                     <div className={`${styles.leaf} ${flip.dir === 'next' ? styles.leafNext : styles.leafPrev}`} aria-hidden="true">
                       <LeafFace page={pages[(flip.dir === 'next' ? flip.from[1] : flip.from[0]) - 1]} />
@@ -420,7 +426,7 @@ export default function FlipbookViewer({ brochure = schoolErpBrochure, initialPa
               ) : (
                 <div className={`${styles.spread} ${styles.single}`} style={{ width: '100%' }}>
                   <div key={page} className={`${styles.slot} ${slideDir === 'next' ? styles.slideIn : slideDir === 'prev' ? styles.slideInBack : ''}`}>
-                    <PageImage page={pages[page - 1]} hd={hd} eager />
+                    <PageImage page={pages[page - 1]} hd={hd} eager pdf={brochure.pdf} />
                   </div>
                 </div>
               )}

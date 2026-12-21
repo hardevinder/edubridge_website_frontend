@@ -39,14 +39,17 @@ const nextConfig = {
         source: '/brochures/:brochure/:dir(pages|hd|thumbnails)/:file*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
       },
-      // Point search engines from the PDF to its landing page so the two do not compete.
-      {
-        source: '/brochures/school-erp/edubridge-school-erp-brochure.pdf',
+      // Point search engines from each PDF to its landing page so the two do not compete.
+      ...[
+        ['/brochures/school-erp/edubridge-school-erp-brochure.pdf', '/school-erp-brochure'],
+        ['/brochures/college-erp/edubridge-college-erp-software-brochure.pdf', '/college-erp-brochure'],
+      ].map(([source, page]) => ({
+        source,
         headers: [
-          { key: 'Link', value: '<https://www.edubridgeerp.in/school-erp-brochure>; rel="canonical"' },
+          { key: 'Link', value: `<https://www.edubridgeerp.in${page}>; rel="canonical"` },
           { key: 'Cache-Control', value: 'public, max-age=86400' },
         ],
-      },
+      })),
     ];
   },
   async rewrites() {

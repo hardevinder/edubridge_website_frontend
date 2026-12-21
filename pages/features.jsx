@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, Cpu, Layers3, ShieldCheck, Smartphone, Sparkl
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
-import BrochureCTA from '../components/brochure/BrochureCTA';
+import { BrochurePairCTA } from '../components/brochure/BrochureCTA';
 import ProductSpotlights from '../components/ProductSpotlights';
 import ModuleCatalog from '../components/ModuleCatalog';
 import RoleCatalog from '../components/RoleCatalog';
@@ -228,7 +228,7 @@ export default function Features() {
           </div>
         </section>
         <ProductSpotlights />
-        <BrochureCTA location="features_page" className="py-12" />
+        <BrochurePairCTA location="features_page" className="py-12" />
         <FinalCTA />
       </main>
       <Footer />
