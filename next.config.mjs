@@ -32,6 +32,23 @@ const nextConfig = {
       ...mergedPages.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
+  async headers() {
+    return [
+      // Brochure page images rarely change: cache for a week, revalidate in the background.
+      {
+        source: '/brochures/:brochure/:dir(pages|hd|thumbnails)/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      },
+      // Point search engines from the PDF to its landing page so the two do not compete.
+      {
+        source: '/brochures/school-erp/edubridge-school-erp-brochure.pdf',
+        headers: [
+          { key: 'Link', value: '<https://www.edubridgeerp.in/school-erp-brochure>; rel="canonical"' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [{ source: "/website-enquiry-api", destination: "/api/website-enquiry" }];
   },

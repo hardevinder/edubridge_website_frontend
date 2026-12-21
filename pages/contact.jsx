@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Bus, CalendarCheck, ClipboardList, 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import RequestDemoForm from '../components/RequestDemoForm';
+import BrochureCTA from '../components/brochure/BrochureCTA';
 import SEOHead from '../components/SEOHead';
 
 const EMAIL = 'info@edubridgeerp.in';
@@ -182,6 +183,7 @@ export default function Contact() {
                 </Link>
               ))}
             </div>
+            <BrochureCTA location="contact_page" compact className="mt-8" heading="Read the School ERP brochure before your demo" text="A free 20-page PDF covering all 108 modules, so your team can shortlist what to see in the demo. No sign-up needed." />
           </div>
         </section>
       </main>

@@ -6,6 +6,7 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import BrochureCTA from '../components/brochure/BrochureCTA';
 import SEOHead from '../components/SEOHead';
 import Reveal from '../components/home/Reveal';
 import SchoolDayLive from '../components/sms/SchoolDayLive';
@@ -280,6 +281,7 @@ export default function SchoolManagementSoftware() {
             </div>
           </section>
 
+          <BrochureCTA location="school_erp_page" className="pb-16" />
           <FinalCTA />
         </main>
       </MotionConfig>

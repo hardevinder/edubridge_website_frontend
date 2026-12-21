@@ -6,6 +6,7 @@ import { ArrowRight, BrainCircuit, CheckCircle2, GraduationCap, Layers3, MapPin,
 import Navbar from './Navbar';
 import Footer from './Footer';
 import FinalCTA from './FinalCTA';
+import BrochureCTA from './brochure/BrochureCTA';
 import SEOHead from './SEOHead';
 import { seoLandingPages } from '../data/seoLandingPages';
 
@@ -532,6 +533,7 @@ export default function SearchLandingPage({ data, children }) {
           </div>
         </section>
 
+        {/school/.test(data.path) && !/college/.test(data.path) && <BrochureCTA location="module_page" className="py-12" />}
         <FinalCTA />
         </>}
       </main>

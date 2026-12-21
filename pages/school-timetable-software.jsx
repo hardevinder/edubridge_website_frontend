@@ -35,6 +35,7 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import BrochureCTA from '../components/brochure/BrochureCTA';
 import SEOHead from '../components/SEOHead';
 import SubstitutionVideo from '../components/SubstitutionVideo';
 import Reveal from '../components/home/Reveal';
@@ -525,6 +526,7 @@ export default function SchoolTimetableSoftware() {
             text="Book a demo to see the timetable builder, clash check, smart substitution and parent app view live, and ask how your own periods, classes and teachers would be set up."
             whatsappMessage={waMessage}
           />
+          <BrochureCTA location="module_page" className="pb-16" heading="See timetable and every other module in the School ERP brochure" />
           <FinalCTA />
         </main>
       </MotionConfig>
