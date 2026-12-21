@@ -32,6 +32,7 @@ import {
   ShieldCheck,
   UsersRound,
   Workflow,
+  FileDown,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -42,6 +43,8 @@ import CountUp from '../components/home/CountUp';
 import HomeChatbotSection from '../components/chatbot/HomeChatbotSection';
 import HomeFieldProSection from '../components/fieldpro/HomeFieldProSection';
 import HomeWhatsAppSection from '../components/whatsapp/HomeWhatsAppSection';
+import HomeBrochureSection from '../components/brochure/HomeBrochureSection';
+import BrochureDownloadButton from '../components/brochure/BrochureDownloadButton';
 import HeroDashboards from '../components/home/HeroDashboards';
 import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
@@ -316,10 +319,18 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
                 <Link href="/contact" className="btn-primary hx-btn-glow">
                   Request a Live Demo <ArrowRight size={18} />
                 </Link>
-                <a href="#campus-walkthrough" className="hx-btn-light">
-                  Take an Interactive Tour <ArrowRight size={18} />
-                </a>
+                <BrochureDownloadButton location="home_hero" className="hx-btn-light gap-2">
+                  <FileDown size={18} aria-hidden="true" /> Download Brochure
+                </BrochureDownloadButton>
               </motion.div>
+              <motion.p variants={heroItem} className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
+                <a href="#campus-walkthrough" className="inline-flex items-center gap-1.5 text-slate-700 underline-offset-4 hover:text-orange-700 hover:underline">
+                  Take an interactive tour <ArrowRight size={15} aria-hidden="true" />
+                </a>
+                <Link href="/school-erp-brochure" className="inline-flex items-center gap-1.5 text-slate-700 underline-offset-4 hover:text-orange-700 hover:underline">
+                  <BookOpen size={15} aria-hidden="true" /> Read the brochure online
+                </Link>
+              </motion.p>
 
               <motion.div variants={heroItem} className="mt-9 border-t border-slate-200/80 pt-6">
                 <p className="mb-3 text-[11px] font-black uppercase tracking-[.18em] text-slate-400">One secure experience for</p>
@@ -459,6 +470,8 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
           </div>
         </section>
 
+        <HomeBrochureSection />
+
         <section className="overflow-hidden border-y border-orange-100 bg-orange-50/60 py-16">
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 md:px-8 lg:grid-cols-[1.3fr_1fr]">
             <Reveal><span className="brand-kicker">Updated Admissions CRM</span><h2 className="mt-4 text-3xl font-black text-slate-950 md:text-4xl">Connect your entire admissions journey.</h2><p className="mt-5 leading-7 text-slate-600">Manage college and university enquiries, QR registration, counsellor follow-ups and FieldPro outreach. Prepare communication campaigns and compare marketing spend with admission outcomes.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/admission-crm" className="btn-primary">Explore Admissions CRM <ArrowRight size={18}/></Link><a href={crmBrochure} download className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-800">Download CRM brochure (PDF)</a></div></Reveal>
@@ -576,6 +589,9 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
                 </Link>
               </Reveal>
             </div>
+            <p className="mt-6 text-center text-sm font-semibold text-slate-600">
+              Planning timetables? See <Link href="/school-timetable-software" className="font-bold text-orange-700 hover:underline">school timetable software</Link> or <Link href="/college-timetable-software" className="font-bold text-orange-700 hover:underline">college timetable software</Link>.
+            </p>
           </div>
         </section>
 

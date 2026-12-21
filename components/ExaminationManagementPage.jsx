@@ -7,6 +7,7 @@ import Footer from './Footer';
 import SEOHead from './SEOHead';
 import { ScaledA4, SeniorCard } from './ReportCardMockups';
 import { seoLandingPages } from '../data/seoLandingPages';
+import BrochureCTA from './brochure/BrochureCTA';
 
 const canonical = '/school-examination-management-software';
 const groups = ['All features', 'Plan & conduct', 'Capture & evaluate', 'Publish & analyse'];
@@ -88,6 +89,7 @@ export default function ExaminationManagementPage({ path = canonical }) {
       <section id="demo" className="scroll-mt-28 py-16 md:py-20"><div className={container}><span className="brand-kicker">See the workflow</span><h2 className="mt-4 text-3xl font-black md:text-4xl">Take a closer look at EduBridge examinations.</h2><div className="mt-8 grid gap-6 lg:grid-cols-2">{[['ObbbYkWbT5U', 'Connected examination management'], ['JGlX1PpvmOI', 'AI-powered seating & invigilator allocation']].map(([id, title]) => <article key={id} className="overflow-hidden rounded-2xl border border-slate-200"><LiteYouTube id={id} title={title} className="aspect-video w-full  bg-slate-950" /><h3 className="p-5 font-bold">{title}</h3></article>)}</div><p className="mt-6 leading-7 text-slate-600">Managing higher education? <Link href="/college-examination-management-software" className="font-bold text-orange-700 underline">Explore examination management for colleges and universities</Link>.</p></div></section>
       <section id="faq" className="scroll-mt-28 bg-slate-50 py-16"><div className="mx-auto max-w-4xl px-5"><span className="brand-kicker">Quick answers</span><h2 className="mt-4 text-3xl font-black md:text-4xl">Examination management FAQs</h2><div className="mt-8 space-y-3">{faqs.map(({ q, a }) => <details key={q} className="rounded-2xl border border-slate-200 bg-white p-5"><summary className="cursor-pointer font-bold leading-7">{q}</summary><p className="mt-3 leading-7 text-slate-600">{a}</p></details>)}</div></div></section>
       <section className="bg-slate-950 py-16 text-white"><div className={`${container} flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center`}><div><span className="text-sm font-bold text-orange-300">A clearer examination cycle starts here</span><h2 className="mt-3 text-3xl font-black md:text-4xl">See your exam workflow in EduBridge.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-300">Bring your marks sheet, report-card format and exam planning requirements. Explore how the connected workflow fits your institution.</p></div><Link href="/contact" className="btn-primary shrink-0">Book a personalised demo <ArrowRight size={18} /></Link></div></section>
+      <BrochureCTA location="module_page" className="pb-16" />
     </main><Footer />
   </div>;
 }

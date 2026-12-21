@@ -7,6 +7,7 @@ import { ArrowRight, BarChart3, CheckCircle2, ChevronRight, FileText, Layers3, M
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import FinalCTA from '../../components/FinalCTA';
+import BrochureCTA from '../../components/brochure/BrochureCTA';
 import SEOHead from '../../components/SEOHead';
 import { getCategory, moduleMap, modules } from '../../data/moduleCatalog';
 import { categoryExperience, deepDive } from '../../data/moduleDetailContent';
@@ -75,6 +76,7 @@ export default function ModuleDetail({ module, related }) {
       {extra.videos?.length > 0 && <section className="bg-slate-50 py-16 md:py-24"><div className="mx-auto max-w-3xl px-5 md:px-8">{extra.videos.map(v=><article key={v.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"><div className="aspect-video bg-slate-950"><LiteYouTube id={v.id} title={v.title} className="h-full w-full" /></div><div className="p-6"><h2 className="text-xl font-black text-slate-950">{v.title}</h2><p className="mt-3 text-sm leading-6 text-slate-600">{v.description}</p></div></article>)}</div></section>}
       {faqs.length > 0 && <section className="py-16 md:py-24"><div className="mx-auto max-w-5xl px-5 md:px-8"><div className="text-center"><span className="brand-kicker">FAQ</span><h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Questions institutions commonly ask</h2></div><div className="mt-10 space-y-4">{faqs.map(item=><div key={item.q} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7"><h3 className="text-lg font-black text-slate-950">{item.q}</h3><p className="mt-3 leading-7 text-slate-600">{item.a}</p></div>)}</div></div></section>}
       {related.length > 0 && <section className="py-16 md:py-24"><div className="mx-auto max-w-7xl px-5 md:px-8"><div className="mb-8 flex items-end justify-between gap-4"><div><span className="brand-kicker">Connected platform</span><h2 className="mt-3 text-3xl font-black text-slate-950">Related modules</h2></div><Link href="/modules" className="hidden items-center gap-2 font-bold text-orange-600 md:flex">All modules <ArrowRight size={17}/></Link></div><div className="grid gap-4 md:grid-cols-3">{related.map(r=><Link key={r.slug} href={`/modules/${r.slug}`} className="group rounded-3xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg"><span className="text-xs font-bold uppercase tracking-wider text-orange-600">{r.eyebrow}</span><h3 className="mt-3 text-xl font-bold text-slate-950 group-hover:text-orange-600">{r.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{r.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-orange-600">View module <ArrowRight size={15}/></span></Link>)}</div></div></section>}
+      <BrochureCTA location="module_page" className="pb-16" />
       <FinalCTA />
     </main><Footer />
   </div>

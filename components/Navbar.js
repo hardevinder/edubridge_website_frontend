@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned, MessageCircle } from 'lucide-react';
+import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned, MessageCircle, FileText } from 'lucide-react';
 import DemoModal from './DemoModal';
 import { OPEN_DEMO_EVENT } from '../utils/track';
+import { trackBrochure } from './brochure/brochureAnalytics';
 
 const solutions = [
   { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
@@ -23,7 +24,8 @@ const admissionsSuite = [
 const popularModules = [
   ['Student 360° View', '/student-360-view'],
   ['Teacher 360° View', '/teacher-360-view'],
-  ['Time Table', '/school-timetable-software'],
+  ['School Timetable', '/school-timetable-software'],
+  ['College Timetable', '/college-timetable-software'],
   ['AI-Powered LMS', '/lms'],
   ['Smart Assessments', '/ai-assessment-evaluation-school'],
   ['QuestionForge AI', '/questionforge'],
@@ -79,6 +81,10 @@ export default function Navbar() {
                         </Link>
                       ))}
                     </div>
+                    <Link href="/school-erp-brochure" onClick={() => { setProductsOpen(false); trackBrochure('brochure_cta_click', { cta_location: 'navigation' }); }} className="mt-3 flex items-center gap-3 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2.5 hover:bg-amber-400/20">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-slate-950"><FileText size={18} /></span>
+                      <span><b className="block text-sm">School ERP Brochure <span className="ml-1 rounded bg-white/15 px-1.5 py-0.5 align-middle text-[10px] font-black tracking-wide text-amber-200">PDF</span></b><small className="mt-0.5 block leading-5 text-slate-400">108 modules · read online or download</small></span>
+                    </Link>
                   </div>
                   <div className="p-3">
                     <div className="flex items-center justify-between">
@@ -130,10 +136,12 @@ export default function Navbar() {
             <div className="mx-auto max-w-7xl space-y-1">
               <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Explore EduBridge</p>
               <Link href="/whatsapp-admission-marketing" onClick={() => setMobileOpen(false)} className="mb-2 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-3 font-bold text-emerald-900"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white"><MessageCircle size={18} /></span><span className="min-w-0">WhatsApp Admission Marketing<small className="block font-semibold text-emerald-700">New · automated replies &amp; brochures</small></span></Link>
+              <Link href="/school-erp-brochure" onClick={() => { setMobileOpen(false); trackBrochure('brochure_cta_click', { cta_location: 'mobile_navigation' }); }} className="mb-2 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-3 font-bold text-slate-900"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0b1736] text-amber-400"><FileText size={18} /></span><span className="min-w-0 flex-1">School ERP Brochure<small className="block text-xs font-semibold text-slate-500">108 modules · free PDF</small></span><span className="rounded bg-[#0b1736] px-1.5 py-0.5 text-[10px] font-black text-amber-300">PDF</span></Link>
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
-                ['Time Table', '/school-timetable-software'],
+                ['School Timetable', '/school-timetable-software'],
+                ['College Timetable', '/college-timetable-software'],
                 ['Admissions CRM', '/admission-crm'],
                 ['AI Website Chatbot', '/ai-chatbot'],
                 ['EduBridge FieldPro', '/fieldpro'],

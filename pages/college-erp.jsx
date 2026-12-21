@@ -41,6 +41,7 @@ const lms = [
 ];
 
 const more = [
+  [CalendarDays, 'Timetable & workload', 'Program and semester timetables, lab periods, faculty clash checks and weekly load.', '/college-timetable-software'],
   [UserPlus, 'Admissions CRM', 'Programme-wise enquiries, counsellors, follow-ups and conversion to enrollment.', '/admission-crm'],
   [ClipboardCheck, 'Lecture attendance', 'Attendance by lecture and subject, from the faculty app.', '/college-lecture-attendance-software'],
   [FileText, 'Examinations', 'Date sheets, seating plans, invigilation, answer scripts and marks.', '/college-examination-management-software'],
@@ -69,6 +70,7 @@ const faqs = [
   { q: 'Can we use our university’s grade scale?', a: 'Yes. The grade scale and minimum pass marks are configurable, so results follow your university’s rules.' },
   { q: 'How are backlogs and reappears handled?', a: 'A failed or absent paper automatically opens a backlog in the reappear register. When the student passes on a later attempt, the backlog is cleared.' },
   { q: 'Does EduBridge support lecture-wise attendance?', a: 'Yes. Faculty mark attendance by lecture and subject from the app or web, and students and HODs see it.' },
+  { q: 'Does the college ERP include timetable management?', a: 'Yes. Timetables are built for each program, semester and section with lecture, lab and tutorial periods. Faculty clashes are flagged before saving, and each faculty member’s weekly load is shown against minimum and maximum hours.' },
   { q: 'Is there an LMS for colleges?', a: 'Yes. Syllabus tracking, lesson plans, assignments with submissions, online and offline assessments, Zoom-linked online classes, digital diary and academic calendar are included.' },
   { q: 'Does it have a training and placement module?', a: 'Yes. The placement cell plans drives and tracks each student from registered to shortlisted, selected and joined.' },
   { q: 'Can faculty be mapped to papers and batches?', a: 'Yes. Faculty are mapped to a subject/paper, program, batch and section, with a primary faculty marked.' },
@@ -80,6 +82,7 @@ const faqs = [
 ];
 
 const related = [
+  ['/college-timetable-software', 'College timetable software'],
   ['/college-lecture-attendance-software', 'College lecture attendance'],
   ['/college-examination-management-software', 'College examination management'],
   ['/group-of-colleges-management-software', 'Group of colleges'],

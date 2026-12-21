@@ -101,3 +101,12 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - RequestDemoForm: product auto-selects "Examination Management" on /cbse-analyzer, result-analysis and exam pages.
 - No privacy claims about uploads: the Streamlit apps save uploaded TXT files on the server (save_uploaded_file).
 - Schema: WebPage, WebApplication (free), Breadcrumb, HowTo, FAQPage. Description 160 chars.
+
+## School ERP Brochure (2026-12-21, uncommitted)
+- New /school-erp-brochure: hero with 3D brochure, custom CSS-3D flipbook (spreads on desktop, single page < 900 px, zoom 100–300 % with HD pages only when zoomed, swipe/keyboard/thumbnails/jump, fullscreen, share/copy/WhatsApp, ?page=N deep links, error boundary → PDF fallback), 19 feature areas linked to existing pages, searchable 108-module directory from data/moduleCatalog.js, stakeholders, dashboard previews, principal video, 11 FAQs, inline demo form.
+- Schema: WebPage, DigitalDocument (hasPart per page), SoftwareApplication, BreadcrumbList, FAQPage. No VideoObject (no verified upload date for c3UYCTGikMM).
+- Config: data/brochures.js (add future brochures there). Assets: public/brochures/school-erp/ (digital PDF, pages 1000 px, hd 1656 px, thumbnails 220 px, cover, overview, OG 1200×630). QR codes on page 20 decode from both WebP sizes.
+- Homepage: hero "Download Brochure" secondary CTA; brochure section after Core platform. Navbar Platform menu + mobile menu, footer Company, BrochureCTA on school ERP, features, contact, module pages, school SearchLandingPages, fees and exam pages.
+- next.config headers: week-long cache for brochure images; PDF sends Link rel=canonical to the landing page (only applies if Next serves /public; check nginx).
+- Events (dataLayer/gtag): brochure_section_view, brochure_landing_page_view, brochure_cta_click, brochure_viewer_open, brochure_page_view, brochure_download_click, brochure_fullscreen_open, brochure_share, brochure_whatsapp_click, brochure_demo_cta_click, brochure_demo_enquiry_success.
+- Not repeated from the brochure: "400+ schools" (p. 19), unverified.

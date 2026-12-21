@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react';
+import { trackBrochure } from './brochure/brochureAnalytics';
 
 const groups = [
   {
@@ -31,6 +32,8 @@ const groups = [
       ['Fee Management Software', '/school-fee-management-software'],
       ['HR & Payroll Software', '/school-hr-payroll-software'],
       ['Certificates & TC Generation', '/school-certificate-generation-software'],
+      ['School Timetable Software', '/school-timetable-software'],
+      ['College Timetable Software', '/college-timetable-software'],
       ['Teacher Performance & Appraisal', '/teacher-performance-appraisal-software'],
       ['AI Principal Command Center', '/roles/principal'],
       ['Secure School Chat', '/secure-school-chat-app'],
@@ -51,6 +54,7 @@ const groups = [
   {
     title: 'Company',
     links: [
+      ['School ERP Brochure (PDF)', '/school-erp-brochure'],
       ['Features', '/features'],
       ['Case Studies', '/case-studies'],
       ['Blog', '/blog'],
@@ -88,7 +92,7 @@ export default function Footer() {
                 <ul className={g.wide ? 'mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2' : 'mt-5 space-y-3'}>
                   {g.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className="group inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">{label}<ArrowUpRight size={12} className="opacity-0 transition group-hover:opacity-100" /></Link>
+                      <Link href={href} onClick={href === '/school-erp-brochure' ? () => trackBrochure('brochure_cta_click', { cta_location: 'footer' }) : undefined} className="group inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">{label}<ArrowUpRight size={12} className="opacity-0 transition group-hover:opacity-100" /></Link>
                     </li>
                   ))}
                 </ul>
