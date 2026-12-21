@@ -4,7 +4,7 @@ import { schoolErpBrochure } from '../../data/brochures';
 
 // Lightweight 3D presentation of the brochure: the real cover, page thickness, one inner page
 // behind the cover and a floating inner-page preview. Only the cover loads eagerly when `priority`.
-export default function BrochureBook({ brochure = schoolErpBrochure, priority = false, badge = '20 Pages', innerPage = 4, floatPage = 9, className = '' }) {
+export default function BrochureBook({ brochure = schoolErpBrochure, priority = false, badge = brochure.badge, innerPage = brochure.innerPage, floatPage = brochure.floatPage, sizes = '(max-width: 768px) 70vw, 360px', className = '' }) {
   const inner = brochure.pages[innerPage - 1];
   const floating = floatPage ? brochure.pages[floatPage - 1] : null;
   return (
@@ -12,15 +12,15 @@ export default function BrochureBook({ brochure = schoolErpBrochure, priority = 
       <div className={styles.book}>
         <div className={styles.pages} aria-hidden="true" />
         <div className={styles.inner} aria-hidden="true">
-          <Image src={inner.image} alt="" width={1000} height={1412} sizes="(max-width: 768px) 70vw, 360px" loading="lazy" />
+          <Image src={inner.image} alt="" width={1000} height={1412} sizes={sizes} loading="lazy" />
         </div>
         <div className={styles.cover}>
           <Image
             src={brochure.cover}
-            alt={`${brochure.title} cover: One School. One Platform. Endless Possibilities. 108 integrated modules`}
+            alt={brochure.coverAlt}
             width={720}
             height={1017}
-            sizes="(max-width: 768px) 70vw, 360px"
+            sizes={sizes}
             priority={priority}
           />
         </div>

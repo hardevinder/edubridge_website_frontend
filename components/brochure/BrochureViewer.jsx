@@ -1,11 +1,15 @@
-import { Component } from 'react';
+import { Component, createContext, useContext } from 'react';
 import dynamic from 'next/dynamic';
 import { Download, ExternalLink } from 'lucide-react';
 import { schoolErpBrochure } from '../../data/brochures';
 
+// The dynamic() loading component gets no props, so it reads the brochure from context.
+const BrochureContext = createContext(schoolErpBrochure);
+
 // Server/loading placeholder: same footprint as the viewer, shows the real cover (no layout shift),
 // and works as a plain fallback with links to the PDF if JavaScript never runs.
-function ViewerPlaceholder({ brochure = schoolErpBrochure }) {
+function ViewerPlaceholder() {
+  const brochure = useContext(BrochureContext);
   return (
     <div className="rounded-3xl bg-[#0b1736] p-4 text-white md:p-6">
       <div className="h-[46px] border-b border-white/10" aria-hidden="true" />
@@ -57,8 +61,10 @@ class ViewerBoundary extends Component {
 
 export default function BrochureViewer({ brochure = schoolErpBrochure }) {
   return (
-    <ViewerBoundary brochure={brochure}>
-      <FlipbookViewer brochure={brochure} />
-    </ViewerBoundary>
+    <BrochureContext.Provider value={brochure}>
+      <ViewerBoundary brochure={brochure}>
+        <FlipbookViewer brochure={brochure} />
+      </ViewerBoundary>
+    </BrochureContext.Provider>
   );
 }

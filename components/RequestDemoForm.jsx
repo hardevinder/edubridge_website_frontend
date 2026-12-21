@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { submitDemoRequest, getEnquiryChallenge } from "../services/api";
 import { track } from "../utils/track";
 
-export default function RequestDemoForm({ onSuccess, defaultProduct = "", defaultMessage = "", idPrefix = "demo" }) {
+export default function RequestDemoForm({ onSuccess, defaultProduct = "", defaultInstitutionGroup = "", enquirySource = "", defaultMessage = "", idPrefix = "demo" }) {
   const [captcha, setCaptcha] = useState(null);
   const requestRef = useRef(null);
   const busy = useRef(false);
@@ -38,7 +38,8 @@ export default function RequestDemoForm({ onSuccess, defaultProduct = "", defaul
       /cbse-analyzer|result-analysis|exam/.test(path) ? "Examination Management" :
       /college/.test(path) && !/school/.test(path) ? "College ERP" :
       /school/.test(path) && !/college/.test(path) ? "School ERP" : "");
-    setFormData(fd => ({ ...fd, product, message: defaultMessage || fd.message }));
+    const institutionGroup = defaultInstitutionGroup || (product === "College ERP" ? "COLLEGE" : product === "School ERP" ? "SCHOOL" : "");
+    setFormData(fd => ({ ...fd, product, institutionGroup: institutionGroup || fd.institutionGroup, message: defaultMessage || fd.message }));
     generateCaptcha();
   }, []);
 
@@ -65,7 +66,8 @@ export default function RequestDemoForm({ onSuccess, defaultProduct = "", defaul
         institutionGroup: formData.institutionGroup, state: formData.state.trim(),
         email: formData.email.trim(), phone: formData.phone.trim(),
         product: formData.product, message: formData.message.trim(),
-        sourcePage: window.location.pathname.slice(0, 1024),
+        // The CTA that opened the form (e.g. "college-erp:home_brochure_showcase") rides along as a query string.
+        sourcePage: (window.location.pathname + (enquirySource ? `?enquiry_source=${encodeURIComponent(enquirySource)}` : "")).slice(0, 1024),
         utmSource: (params.get("utm_source") || "").slice(0, 255),
         utmCampaign: (params.get("utm_campaign") || "").slice(0, 255),
       };
@@ -74,7 +76,11 @@ export default function RequestDemoForm({ onSuccess, defaultProduct = "", defaul
       await submitDemoRequest({ ...payload, requestId: requestRef.current.id,
         captchaToken: captcha.token, captchaAnswer: formData.captchaAnswer });
       requestRef.current = null;
-      track("generate_lead", { form: "demo_request", product: formData.product || "unspecified", institution_type: formData.institutionGroup || "unspecified" });
+      track("generate_lead", { form: "demo_request", product: formData.product || "unspecified", institution_type: formData.institutionGroup || "unspecified", ...(enquirySource ? { enquiry_source: enquirySource } : {}) });
+      if (enquirySource) {
+        const [brochure, location] = enquirySource.split(":");
+        if (brochure === "school-erp" || brochure === "college-erp") track("brochure_enquiry_success", { product: brochure, brochure_type: brochure.replace("-", "_"), cta_location: location, source_page: window.location.pathname });
+      }
       toast.success("Thank you! Our team has received your demo request.");
       onSuccess?.();          // close modal or notify parent
       setFormData({

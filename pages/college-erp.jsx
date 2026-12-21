@@ -7,6 +7,8 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import BrochureCTA from '../components/brochure/BrochureCTA';
+import { collegeErpBrochure } from '../data/brochures';
 import ProductSpotlights from '../components/ProductSpotlights';
 import SEOHead from '../components/SEOHead';
 import Reveal from '../components/home/Reveal';
@@ -258,6 +260,7 @@ export default function CollegeErpPage() {
           </section>
 
           <ProductSpotlights chatbotText="Answer applicants’ course, eligibility and campus-visit questions on your college website 24/7." fieldproText="Run Class XII outreach with field executive and manager apps: register scanning, school visits, targets and approvals." />
+          <BrochureCTA brochure={collegeErpBrochure} location="college_product_page" className="py-12" />
           <FinalCTA />
         </main>
       </MotionConfig>

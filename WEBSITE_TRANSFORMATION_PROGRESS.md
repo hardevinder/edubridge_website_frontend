@@ -110,3 +110,21 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - next.config headers: week-long cache for brochure images; PDF sends Link rel=canonical to the landing page (only applies if Next serves /public; check nginx).
 - Events (dataLayer/gtag): brochure_section_view, brochure_landing_page_view, brochure_cta_click, brochure_viewer_open, brochure_page_view, brochure_download_click, brochure_fullscreen_open, brochure_share, brochure_whatsapp_click, brochure_demo_cta_click, brochure_demo_enquiry_success.
 - Not repeated from the brochure: "400+ schools" (p. 19), unverified.
+
+## College ERP Brochure and shared brochure architecture (2026-12-21)
+
+- Source: `~/Downloads/EduBridge_ERP_College_Brochure_Print.pdf` (42.1 MB, CMYK, 3 mm bleed; original untouched).
+- Digital PDF made with Ghostscript (TrimBox crop to A4, CMYK→RGB, photos downsampled) plus a pypdf pass that
+  shrinks pattern images; text, fonts, links and QR codes kept. 5.8 MB at
+  `public/brochures/college-erp/edubridge-college-erp-software-brochure.pdf`. Metadata title/author/subject set.
+- Assets follow the School layout: pages/ (2.1 MB), hd/ (4.4 MB), thumbnails/ (204 KB), cover.webp, og jpg.
+- `data/brochures.js` is the single config for both brochures; `npm run verify:brochures` checks files and PDF size.
+- New: `/college-erp-brochure`, `/brochures`, BrochureCard, BrochureChooser (hero), BrochurePairCTA, ModuleDirectory,
+  `data/collegeErpModules.js` (96 modules / 10 areas from brochure p.18).
+- Homepage: hero "Download Brochure" opens a School/College chooser; brochure section now shows both brochures.
+- Nav, mobile nav and footer list both brochures plus /brochures. College pages show the College CTA,
+  school pages the School CTA, shared pages (features, contact, transport, inventory, college-applicable modules) both.
+- Demo form: openDemo(source, { product, institutionGroup, enquirySource }) preselects product/type and appends
+  `?enquiry_source=<product>:<location>` to sourcePage.
+- CRM (separate repo, uncommitted): thank-you email adds trusted brochure links (no attachment: PDFs exceed the
+  2.5 MB attachment cap). See `src/modules/website-enquiries/brochures.ts`.

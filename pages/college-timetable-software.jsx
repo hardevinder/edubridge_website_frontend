@@ -8,6 +8,8 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
+import BrochureCTA from '../components/brochure/BrochureCTA';
+import { collegeErpBrochure } from '../data/brochures';
 import SEOHead from '../components/SEOHead';
 import Reveal from '../components/home/Reveal';
 import CollegeTimetableBoard from '../components/college/CollegeTimetableBoard';
@@ -375,6 +377,7 @@ export default function CollegeTimetableSoftware() {
             text="Book a demo to see program and semester timetables, lab scheduling, faculty workload and the student app view, and ask how your own departments would be set up."
             whatsappMessage={waMessage}
           />
+          <BrochureCTA brochure={collegeErpBrochure} location="college_module_page" className="py-12" />
           <FinalCTA />
         </main>
       </MotionConfig>
