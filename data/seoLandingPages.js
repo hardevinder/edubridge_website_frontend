@@ -488,6 +488,11 @@ export const seoLandingPages = {
     faqs:[{q:'Can EduBridge manage more than one college?',a:'EduBridge supports multiple branches and configurable institutional structures. A demonstration can establish the campus-level permissions and reporting needed for your group.'},{q:'Can each college have its own departments and users?',a:'Yes. Institution, department and role setups can be configured for authorized staff and faculty.'},{q:'Can college groups use a shared LMS?',a:'The college ERP and LMS work in the same ecosystem while course, branch and user permissions are configurable.'},{q:'Can management view data for the whole group?',a:'Management visibility depends on the roles and institution structure configured during implementation; specific consolidated reports can be reviewed in a demo.'}], videos:[],
   },
   'college-lecture-attendance-software': {
+    contextLinks:[
+      { href:'/college-timetable-software', label:'College timetable software', text:'Faculty mark attendance against the lecture slots in their timetable for the day.' },
+      { href:'/college-erp', label:'EduBridge College ERP', text:'Programs, semesters, papers and faculty shared across attendance, timetable and exams.' },
+      { href:'/college-examination-management-software', label:'College examination management', text:'Semester exams, SGPA/CGPA and results for the same students and papers.' },
+    ],
     path:'/college-lecture-attendance-software', eyebrow:'Lecture-Wise College Attendance',
     title:'College Lecture Attendance Software & Student Progress | EduBridge',
     h1:'Lecture-Wise Attendance Management Software for Colleges and Institutions',
@@ -670,6 +675,11 @@ export const seoLandingPages = {
     videos: [],
   },
   'school-attendance-management-software': {
+    contextLinks: [
+      { href: '/school-timetable-software', label: 'School timetable software', text: 'Teachers marked absent or on leave are picked up for period-wise substitution.' },
+      { href: '/college-lecture-attendance-software', label: 'College lecture attendance', text: 'Lecture-wise attendance for colleges, taken from the faculty timetable.' },
+      { href: '/school-management-software', label: 'EduBridge School ERP', text: 'Attendance, timetable, exams and fees on the same student records.' },
+    ],
     path: '/school-attendance-management-software',
     eyebrow: 'School Attendance Management',
     title: 'School Attendance Management Software for Students & Staff | EduBridge ERP',
@@ -836,10 +846,10 @@ export const seoLandingPages = {
     substitutionVideo: true,
     path: '/school-timetable-software',
     eyebrow: 'School Timetable Software',
-    title: 'School Timetable Software with Live Periods & Smart Substitution | EduBridge ERP',
-    h1: 'School Timetable Software Connected with Teachers, Classes and Academic Workflows',
+    title: 'School Timetable Software in India | EduBridge ERP',
+    h1: 'School Timetable Software That Runs Live, All Day',
     description:
-      'Intelligent school timetable software: live class-wise periods for principal, teachers and parents, clash detection, smart teacher substitution with lesson-plan handover, app alerts and a full mid-session record.',
+      'School timetable software in India: class-wise timetables, teacher workload, clash detection, smart substitution, PDF printing and parent app access.',
     intro:
       'A school timetable is not just a grid of periods. It affects teacher workload, class schedules, subject coverage, substitutions and day-to-day academic operations. EduBridge keeps timetable information connected with classes, sections, subjects, teachers and availability so schools can manage regular schedules and operational changes from the same ecosystem.',
     audience: 'Schools that want timetable planning, teacher availability and period-arrangement workflows connected with their ERP and academic data.',
@@ -1640,6 +1650,11 @@ export const seoLandingPages = {
     videos: [],
   },
   'teacher-performance-appraisal-software': {
+    contextLinks: [
+      { href: '/school-timetable-software', label: 'School timetable software', text: 'Classes taken as per the timetable and substitutions covered feed the performance score.' },
+      { href: '/college-timetable-software', label: 'College timetable software', text: 'Weekly faculty workload from lecture, lab and tutorial periods.' },
+      { href: '/school-substitution-management-software', label: 'Substitution management', text: 'Fair, recorded teacher covers.' },
+    ],
     path: '/teacher-performance-appraisal-software',
     eyebrow: 'Teacher Performance & Appraisal',
     title: 'Teacher Performance Appraisal Software for Schools & Colleges | EduBridge',
@@ -1859,6 +1874,11 @@ export const seoLandingPages = {
     videos: [],
   },
   'lms': {
+    contextLinks: [
+      { href: '/school-timetable-software', label: 'School timetable software', text: 'Lesson plans link to timetable periods, and substitutes see the regular teacher’s plan.' },
+      { href: '/college-timetable-software', label: 'College timetable software', text: 'Lecture, lab and tutorial periods with faculty workload for colleges.' },
+      { href: '/ai-lesson-plan-generator-school', label: 'AI lesson plan generator', text: 'Create lesson plans from the syllabus breakup.' },
+    ],
     path: '/lms',
     eyebrow: 'AI-Powered LMS',
     title: 'AI-Powered LMS for Schools & Colleges in India | EduBridge',
@@ -2039,6 +2059,11 @@ export const seoLandingPages = {
     videos: ['JGlX1PpvmOI', 'ObbbYkWbT5U'],
   },
   'college-examination-management-software': {
+    contextLinks: [
+      { href: '/college-timetable-software', label: 'College timetable software', text: 'Program and semester timetables with faculty workload, using the same papers and faculty.' },
+      { href: '/college-lecture-attendance-software', label: 'College lecture attendance', text: 'Lecture-wise attendance alongside semester results.' },
+      { href: '/college-erp', label: 'EduBridge College ERP', text: 'The complete college ERP with LMS, placements and fees.' },
+    ],
     path: '/college-examination-management-software',
     eyebrow: 'College & University Examination Management',
     title: 'Examination Management System for Colleges & Universities | EduBridge',

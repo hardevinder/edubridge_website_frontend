@@ -31,6 +31,8 @@ const groups = [
       ['Fee Management Software', '/school-fee-management-software'],
       ['HR & Payroll Software', '/school-hr-payroll-software'],
       ['Certificates & TC Generation', '/school-certificate-generation-software'],
+      ['School Timetable Software', '/school-timetable-software'],
+      ['College Timetable Software', '/college-timetable-software'],
       ['Teacher Performance & Appraisal', '/teacher-performance-appraisal-software'],
       ['AI Principal Command Center', '/roles/principal'],
       ['Secure School Chat', '/secure-school-chat-app'],

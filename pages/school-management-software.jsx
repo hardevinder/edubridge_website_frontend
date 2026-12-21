@@ -76,7 +76,7 @@ const related = [
   ['/ai-school-management-software', 'AI school management software'],
   ['/school-fee-management-software', 'Fee management'],
   ['/school-examination-management-software', 'Exam management'],
-  ['/school-timetable-software', 'Timetable & substitution'],
+  ['/school-timetable-software', 'School timetable software'],
   ['/parent-app-for-schools', 'Parent app'],
   ['/college-erp', 'College ERP'],
   ['/pricing', 'Pricing'],

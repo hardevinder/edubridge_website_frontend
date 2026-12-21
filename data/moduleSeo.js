@@ -5,6 +5,10 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  timetable: {
+    canonicalPath: '/school-timetable-software',
+    mainPage: { href: '/school-timetable-software', label: 'See the full School Timetable Software overview' },
+  },
   'student-360': {
     canonicalPath: '/student-360-view',
     mainPage: { href: '/student-360-view', label: 'See the full Student 360° View overview' },

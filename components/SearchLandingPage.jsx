@@ -488,6 +488,23 @@ export default function SearchLandingPage({ data, children }) {
           </section>
         )}
 
+        {/* contextLinks: hand-picked contextual links to closely related product pages */}
+        {data.contextLinks?.length > 0 && (
+          <section className="border-t border-slate-100 bg-white py-14" aria-labelledby="context-links-title">
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <h2 id="context-links-title" className="text-2xl font-black text-slate-950 md:text-3xl">{data.contextLinksTitle || 'Works together with'}</h2>
+              <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {data.contextLinks.map(({ href, label, text }) => (
+                  <Link key={href} href={href} className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-orange-300">
+                    <span className="flex items-center justify-between gap-3 font-black text-slate-900 group-hover:text-orange-700">{label}<ArrowRight size={18} className="shrink-0" /></span>
+                    {text && <span className="mt-2 text-sm leading-6 text-slate-600">{text}</span>}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="bg-slate-950 py-16 text-white md:py-24">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">

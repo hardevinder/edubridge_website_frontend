@@ -23,7 +23,8 @@ const admissionsSuite = [
 const popularModules = [
   ['Student 360° View', '/student-360-view'],
   ['Teacher 360° View', '/teacher-360-view'],
-  ['Time Table', '/school-timetable-software'],
+  ['School Timetable', '/school-timetable-software'],
+  ['College Timetable', '/college-timetable-software'],
   ['AI-Powered LMS', '/lms'],
   ['Smart Assessments', '/ai-assessment-evaluation-school'],
   ['QuestionForge AI', '/questionforge'],
@@ -133,7 +134,8 @@ export default function Navbar() {
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
-                ['Time Table', '/school-timetable-software'],
+                ['School Timetable', '/school-timetable-software'],
+                ['College Timetable', '/college-timetable-software'],
                 ['Admissions CRM', '/admission-crm'],
                 ['AI Website Chatbot', '/ai-chatbot'],
                 ['EduBridge FieldPro', '/fieldpro'],

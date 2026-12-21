@@ -6,6 +6,9 @@ import {
   BookOpenCheck,
   BookText,
   Building2,
+  FileDown,
+  Printer,
+  School,
   CalendarClock,
   CalendarRange,
   CheckCircle2,
@@ -27,6 +30,7 @@ import {
   Timer,
   UserCheck,
   UsersRound,
+  MessageCircle,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -39,13 +43,16 @@ import SubstitutionSimulator from '../components/timetable/SubstitutionSimulator
 import ClashResolver from '../components/timetable/ClashResolver';
 import CoverageLedger from '../components/timetable/CoverageLedger';
 import SubstitutionRules from '../components/timetable/SubstitutionRules';
+import TimetableContact, { whatsappLink } from '../components/timetable/TimetableContact';
+import { openDemo, track } from '../utils/track';
 import s from '../styles/Timetable.module.css';
 
 const base = 'https://www.edubridgeerp.in';
 const path = '/school-timetable-software';
-const title = 'School Timetable Software with Smart Substitution | EduBridge';
+const title = 'School Timetable Software in India | EduBridge ERP';
 const description =
-  'Intelligent school timetable software: live class-wise periods for principal, teachers and parents, clash detection, smart teacher substitution with lesson-plan handover, app alerts and a full mid-session record.';
+  'School timetable software in India: class-wise timetables, teacher workload, clash detection, smart substitution, PDF printing and parent app access.';
+const waMessage = 'Hi, I would like a demo of the EduBridge school timetable software.';
 
 const heroPoints = [
   'Shows which period is running right now, class by class',
@@ -95,6 +102,30 @@ const roleViews = [
   { icon: GraduationCap, role: 'Parent & student', points: ['Which subject is running right now', 'Teacher in class, including substitutes', 'What comes next in the day', 'Diary and homework from each lesson'] },
 ];
 
+const printing = [
+  { icon: Printer, title: 'Class timetable PDF', text: 'Print or share the timetable of any class and section as a ready-to-use PDF for notice boards and class diaries.' },
+  { icon: FileDown, title: 'Teacher timetable PDF', text: 'Give every teacher a printable copy of their weekly periods, classes and subjects.' },
+  { icon: Scale, title: 'Teacher workload report', text: 'Periods per day and per week for each teacher, so coordinators can rebalance before the session starts.' },
+  { icon: UserCheck, title: 'Teacher availability', text: 'See which teachers are free in any period, on any date, before you assign extra work or a cover.' },
+  { icon: ClipboardCheck, title: 'Daily substitution report', text: 'The principal gets the day’s covers and teacher availability in one report.' },
+  { icon: History, title: 'Session coverage record', text: 'Which teacher taught each subject to each class, for how many days and what percentage of the session.' },
+];
+
+const erpLinks = [
+  ['/school-attendance-management-software', 'Attendance', 'Teachers on leave, absent or on duty are picked up for substitution, so every class period stays covered.'],
+  ['/ai-lesson-plan-generator-school', 'Lesson plans & academics', 'Lesson plans, diary, daily tests and practicals link to timetable periods.'],
+  ['/school-substitution-management-software', 'Substitution', 'Smart Pick ranks free teachers for every period left without a teacher.'],
+  ['/teacher-performance-appraisal-software', 'Teacher performance', 'Classes taken and substitutions covered count in each teacher’s performance score.'],
+  ['/school-hr-payroll-software', 'Teacher management & HR', 'Staff records, leave and on-duty status feed teacher availability.'],
+  ['/school-examination-management-software', 'Examinations', 'Exam syllabus and results connect back to the lessons taught in each period.'],
+];
+
+const useCases = [
+  { icon: School, title: 'CBSE, ICSE and state board schools', text: 'Class and section-wise timetables for primary, middle, secondary and senior secondary classes, with streams and electives handled as combined periods.' },
+  { icon: Building2, title: 'Multi-branch school groups', text: 'Each branch keeps its own periods, timetable and substitution rules, while management sees every branch.' },
+  { icon: UsersRound, title: 'Schools with frequent teacher absence', text: 'Covers are suggested in seconds and every cover is recorded, so no class is left without a teacher.' },
+];
+
 const faqs = [
   { q: 'What is school timetable software?', a: 'School timetable software builds and manages class-wise and teacher-wise timetables: periods, subjects, teachers and rooms. EduBridge also runs the timetable live during the day, handles teacher substitutions and keeps a record of who taught what.' },
   { q: 'Can the principal and parents see which period is running right now?', a: 'Yes. EduBridge follows the school clock and shows the running period class by class. The principal sees every class, teachers see their own day, and parents see what their child is studying now and next, including when a substitute is in class.' },
@@ -104,16 +135,25 @@ const faqs = [
   { q: 'Do substitutions count in teacher performance?', a: 'Yes. Each substitution a teacher covers is recorded and counted in their performance score. The same history keeps covers fair, because teachers who covered recently are ranked lower next time.' },
   { q: 'How does EduBridge prevent timetable clashes?', a: 'Before a timetable is saved, EduBridge checks whether any teacher is booked in two classes in the same period and flags the clash with suggestions, such as moving the class to a period when the teacher is free or giving it to another free teacher.' },
   { q: 'What happens when the timetable changes in the middle of the session?', a: 'Each change takes effect from a chosen date and the earlier timetable is kept. EduBridge records which teacher taught each subject to each class for how many days, with the percentage share, so reports stay correct for the whole session.' },
+  { q: 'Does EduBridge generate the whole timetable automatically?', a: 'No. Your coordinator arranges classes, subjects and teachers period by period in a quick builder. EduBridge checks every teacher for clashes before saving, shows each teacher’s workload while you plan and suggests fixes, so building a clash-free timetable is fast without handing control to an automatic generator. Automatic suggestions are used for substitutions.' },
+  { q: 'Can we print class and teacher timetables?', a: 'Yes. Any class and section timetable and any teacher’s timetable can be opened as a PDF to print or share. Teacher workload, availability and daily substitution reports are also available.' },
+  { q: 'Can teachers, students and parents see the timetable on the mobile app?', a: 'Yes. Teachers see their own periods and covers, and students and parents see the class timetable with the running period, on the web ERP and the school’s branded iOS and Android apps.' },
+  { q: 'Is EduBridge school timetable software suitable for schools in India?', a: 'Yes. EduBridge is built for Indian schools, including CBSE, ICSE and state board schools, and multi-branch school groups. It is part of EduBridge School ERP, so timetables share the same classes, sections, subjects and teachers as attendance, lesson plans and exams.' },
+  { q: 'Does EduBridge also have timetable software for colleges?', a: 'Yes. EduBridge College ERP has its own timetable for departments, programs and semesters, with lecture, lab and tutorial hours and faculty workload limits.' },
   { q: 'Is the timetable linked with lesson plans, diary, tests and exams?', a: 'Yes. Lesson plans are linked to timetable periods, and the digital diary, daily tests, practicals and exams are linked to those lesson plans, so academic work stays connected from planning to results.' },
 ];
 
 const related = [
+  ['/school-management-software', 'EduBridge School ERP'],
+  ['/college-timetable-software', 'College timetable software'],
   ['/school-substitution-management-software', 'Substitution management software'],
   ['/ai-lesson-plan-generator-school', 'AI lesson plan generator'],
   ['/teacher-performance-appraisal-software', 'Teacher performance appraisal'],
   ['/school-attendance-management-software', 'Attendance management'],
   ['/roles/coordinator', 'Academic coordinator dashboard'],
   ['/roles/principal', 'Principal dashboard'],
+  ['/school-examination-management-software', 'Examination management'],
+  ['/roles/teacher', 'Teacher app and workspace'],
 ];
 
 export default function SchoolTimetableSoftware() {
@@ -135,16 +175,22 @@ export default function SchoolTimetableSoftware() {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       '@id': `${url}#software`,
-      name: 'EduBridge School Timetable & Substitution Management',
+      name: 'EduBridge School Timetable Software',
       applicationCategory: 'EducationalApplication',
-      applicationSubCategory: 'School timetable software',
+      applicationSubCategory: 'School timetable management software',
       operatingSystem: 'Web, iOS, Android',
       url,
       description,
+      image: `${base}/og-image.png`,
+      areaServed: { '@type': 'Country', name: 'India' },
+      isPartOf: { '@type': 'SoftwareApplication', name: 'EduBridge School ERP', url: `${base}/school-management-software` },
       provider: { '@id': `${base}/#organization` },
       featureList: [
+        'Class and section-wise timetables',
+        'Teacher allocation by subject and period',
+        'Teacher workload per day and per week',
+        'Class and teacher timetable PDF printing',
         'Live class-wise period tracking for principal, teachers and parents',
-        'Class-wise and teacher-wise timetables',
         'Timetable clash detection with suggested fixes',
         'Smart teacher substitution ranked by subject fit, workload and fairness',
         'Regular teacher lesson plan shown to the substitute',
@@ -180,14 +226,14 @@ export default function SchoolTimetableSoftware() {
         path={path}
         keywords={[
           'school timetable software',
+          'school timetable management software',
+          'school timetable software in India',
           'school timetable management system',
+          'teacher timetable management software',
+          'school class scheduling software',
+          'school ERP timetable module',
+          'online school timetable software',
           'teacher substitution software',
-          'automatic timetable generator for schools',
-          'school period arrangement software',
-          'teacher timetable software',
-          'live class timetable',
-          'timetable clash detection',
-          'school ERP timetable India',
         ]}
       />
       {schemas.map((x) => (
@@ -216,7 +262,8 @@ export default function SchoolTimetableSoftware() {
                   {heroPoints.map((p) => <li key={p}><CheckCircle2 size={18} /> {p}</li>)}
                 </ul>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href="/contact" className="btn-primary hx-btn-glow">Book a timetable demo <ArrowRight size={18} /></Link>
+                  <button type="button" onClick={() => { track('cta_click', { cta: 'school_timetable_hero_demo' }); openDemo('school_timetable_hero'); }} className="btn-primary hx-btn-glow">Book a timetable demo <ArrowRight size={18} /></button>
+                  <a href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { source: 'school_timetable_hero' })} className="hx-btn-light gap-2"><MessageCircle size={18} className="text-emerald-600" /> WhatsApp us</a>
                   <a href="#smart-substitution" className="hx-btn-light">See smart substitution <ArrowRight size={18} /></a>
                 </div>
               </Reveal>
@@ -231,6 +278,38 @@ export default function SchoolTimetableSoftware() {
                   <Reveal key={l} delay={i * 0.08} className="hx-stat"><b>{v}</b><span>{l}</span></Reveal>
                 ))}
               </div>
+            </div>
+          </section>
+
+          <section className="border-y border-slate-100 bg-white py-14 md:py-20" aria-labelledby="what-title">
+            <div className="mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1fr]">
+              <Reveal>
+                <span className="brand-kicker">What it is</span>
+                <h2 id="what-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">What is EduBridge school timetable software?</h2>
+                <p className="mt-5 leading-7 text-slate-600">
+                  EduBridge school timetable software is the timetable module of <Link href="/school-management-software" className="font-bold text-orange-700 hover:underline">EduBridge School ERP</Link>. Coordinators use it to set the school’s periods, allocate a teacher and subject to every class and section for each period of the week, and publish the timetable to teachers, students and parents.
+                </p>
+                <p className="mt-4 leading-7 text-slate-600">
+                  It checks for teacher clashes before saving, shows each teacher’s workload, prints class and teacher timetables as PDF, and handles daily substitution when a teacher is absent or on duty. Running a college? See <Link href="/college-timetable-software" className="font-bold text-orange-700 hover:underline">college timetable software</Link> for departments, programs and semesters.
+                </p>
+              </Reveal>
+              <Reveal delay={0.08}>
+                <dl className="grid gap-3 sm:grid-cols-2">
+                  {[
+                    ['Schedules', 'Class and section-wise, teacher-wise, day and period-wise'],
+                    ['Teacher allocation', 'Subject + teacher per period, up to five per combined period'],
+                    ['Conflict checks', 'Teacher double booking flagged before saving'],
+                    ['Workload', 'Periods per day and per week for every teacher'],
+                    ['Access', 'Web ERP and branded iOS & Android apps'],
+                    ['Output', 'Class and teacher timetable PDFs, workload and substitution reports'],
+                  ].map(([k, v]) => (
+                    <div key={k} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+                      <dt className="text-xs font-black uppercase tracking-[.14em] text-orange-700">{k}</dt>
+                      <dd className="mt-1.5 text-sm font-semibold leading-6 text-slate-700">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
             </div>
           </section>
 
@@ -342,6 +421,55 @@ export default function SchoolTimetableSoftware() {
             </div>
           </section>
 
+          <section className="border-t border-slate-100 py-16 md:py-24" aria-labelledby="print-title">
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <Reveal className="max-w-3xl">
+                <span className="brand-kicker">Printing & reporting</span>
+                <h2 id="print-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Timetable printing and reports, ready when you need them</h2>
+                <p className="mt-5 leading-7 text-slate-600">Print timetables for notice boards and staff rooms, and keep the reports principals and coordinators ask for one click away.</p>
+              </Reveal>
+              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {printing.map(({ icon: Icon, title: t, text }, i) => (
+                  <Reveal key={t} delay={(i % 3) * 0.06} className="h-full rounded-3xl border border-slate-200 bg-white p-6">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950 text-orange-400"><Icon size={20} /></span>
+                    <h3 className="mt-4 font-black text-slate-950">{t}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-gradient-to-b from-slate-50 to-white py-16 md:py-24" aria-labelledby="erp-title">
+            <div className="mx-auto max-w-7xl px-5 md:px-8">
+              <Reveal className="max-w-3xl">
+                <span className="brand-kicker">School ERP timetable module</span>
+                <h2 id="erp-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Built into EduBridge School ERP, not bolted on</h2>
+                <p className="mt-5 leading-7 text-slate-600">The timetable uses the same classes, sections, subjects and staff as the rest of the <Link href="/school-management-software" className="font-bold text-orange-700 hover:underline">school management software</Link>, so nothing is entered twice.</p>
+              </Reveal>
+              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {erpLinks.map(([href, h, t]) => (
+                  <Link key={href} href={href} className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg">
+                    <h3 className="font-black text-slate-950 group-hover:text-orange-700">{h}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{t}</p>
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-bold text-orange-700">Learn more <ArrowRight size={13} /></span>
+                  </Link>
+                ))}
+              </div>
+
+              <h3 className="mt-16 text-2xl font-black tracking-tight text-slate-950 md:text-3xl">Who uses EduBridge school timetable software</h3>
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                {useCases.map(({ icon: Icon, title: t, text }) => (
+                  <article key={t} className="h-full rounded-3xl bg-slate-950 p-6 text-white">
+                    <Icon size={22} className="text-orange-400" />
+                    <h4 className="mt-4 font-black">{t}</h4>
+                    <p className="mt-2 text-sm leading-6 text-slate-300">{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <section className="border-t border-slate-100 bg-slate-50/70 py-16 md:py-24" aria-labelledby="features-title">
             <div className="mx-auto max-w-7xl px-5 md:px-8">
               <Reveal className="max-w-3xl">
@@ -391,6 +519,12 @@ export default function SchoolTimetableSoftware() {
             </div>
           </section>
 
+          <TimetableContact
+            source="school_timetable"
+            heading="See school timetable software working on your own classes"
+            text="Book a demo to see the timetable builder, clash check, smart substitution and parent app view live, and ask how your own periods, classes and teachers would be set up."
+            whatsappMessage={waMessage}
+          />
           <FinalCTA />
         </main>
       </MotionConfig>
