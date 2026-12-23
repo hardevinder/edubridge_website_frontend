@@ -137,3 +137,25 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - The demo matcher (`engine.js`) follows the ERP's rules on fictional data and makes no network calls.
 - Check with the owner: the invigilator suggestion engine is in pits-backend, but the current pits-frontend seating screen
   only has manual selection (the smart UI was removed in commit cb9c1e0).
+
+## School Management System pillar page (2026-12-23)
+- `/school-management-system` rebuilt as the pillar guide and interactive showcase. Copy in `data/schoolSystem.js`, demos in
+  `components/school-system/`, styles in `styles/SchoolSystem.module.css`. All demos use sample data and make no network calls.
+- The build fails if `moduleGroups` does not list every module in `data/moduleCatalog.js` exactly once.
+- Do not wrap the demo sections in `<Suspense>`: their HTML leaves `<main>` and needs JavaScript to appear.
+- Seating, substitution and invigilator suggestions are described as rules, not AI.
+- Lighthouse (local, 2026-12-23): mobile 80-81 performance, desktop 97; accessibility and SEO 100. Mobile is limited by blocking
+  time; `/ai-school-management-software` scored 84 on the same machine.
+
+## College ERP and higher education (2026-12-23)
+- `/college-erp` rebuilt. Copy in `data/collegeSystem.js`; IQAC/NAAC demo data in `data/accreditation.js`; demos in
+  `components/higher-ed/` and `components/college/`. The school-system components now take their data as props.
+- New pages: `/iqac-management-software`, `/naac-record-keeping-software`, `/college-hostel-management-software`,
+  `/college-placement-management-software`, `/college-alumni-management-software`. Copy in `data/higherEdPages.js`, layout in
+  `components/higher-ed/FeaturePage.jsx`. Each page has a "What it does not do" list: update it when the ERP changes.
+- No `/college-academic-management-software` page: it would compete with `/college-erp`.
+- Homepage: school/college switch in the hero, `HomeHigherEd` section after the proof points, new title.
+- Not in the ERP, so not claimed: SSR/AQAR generation, NAAC submission, evidence search, AI for accreditation, MoU module,
+  donation ledger, hostel fees through the main fee ledger.
+- NAAC was still rolling out Basic Accreditation and Maturity-Based Graded Levels in December 2026. Review the note on the NAAC
+  page when it launches.

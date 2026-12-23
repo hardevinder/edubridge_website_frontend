@@ -54,6 +54,20 @@ const groups = [
     ],
   },
   {
+    title: 'Higher Education',
+    row: true,
+    links: [
+      ['College ERP', '/college-erp'],
+      ['IQAC Management', '/iqac-management-software'],
+      ['NAAC Record Keeping', '/naac-record-keeping-software'],
+      ['College Placements', '/college-placement-management-software'],
+      ['College Hostel', '/college-hostel-management-software'],
+      ['Alumni & Convocation', '/college-alumni-management-software'],
+      ['Lecture Attendance', '/college-lecture-attendance-software'],
+      ['Group of Colleges', '/group-of-colleges-management-software'],
+    ],
+  },
+  {
     title: 'Company',
     links: [
       ['School ERP Brochure (PDF)', '/school-erp-brochure'],
@@ -91,9 +105,9 @@ export default function Footer() {
 
           <div className="grid gap-8 sm:grid-cols-4">
             {groups.map((g) => (
-              <div key={g.title} className={g.wide ? 'sm:col-span-2' : undefined}>
+              <div key={g.title} className={g.row ? 'sm:order-last sm:col-span-4' : g.wide ? 'sm:col-span-2' : undefined}>
                 <h3 className="text-sm font-bold uppercase tracking-[.16em] text-slate-300">{g.title}</h3>
-                <ul className={g.wide ? 'mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2' : 'mt-5 space-y-3'}>
+                <ul className={g.row ? 'mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-4' : g.wide ? 'mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2' : 'mt-5 space-y-3'}>
                   {g.links.map(([label, href]) => (
                     <li key={href}>
                       <Link href={href} onClick={brochureIds[href] ? () => trackBrochure('brochure_cta_click', { cta_location: 'footer' }, brochureIds[href]) : undefined} className="group inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">{label}<ArrowUpRight size={12} className="opacity-0 transition group-hover:opacity-100" /></Link>

@@ -22,6 +22,16 @@ const admissionsSuite = [
   { title: 'EduBridge FieldPro', href: '/fieldpro', desc: 'Apps for admission field teams', icon: MapPinned },
 ];
 
+// College products, shown together under the popular capabilities.
+const higherEd = [
+  ['College ERP', '/college-erp'],
+  ['IQAC Management', '/iqac-management-software'],
+  ['NAAC Record Keeping', '/naac-record-keeping-software'],
+  ['Placements', '/college-placement-management-software'],
+  ['Hostel', '/college-hostel-management-software'],
+  ['Alumni & Convocation', '/college-alumni-management-software'],
+];
+
 const popularModules = [
   ['Student 360° View', '/student-360-view'],
   ['Teacher 360° View', '/teacher-360-view'],
@@ -109,6 +119,12 @@ export default function Navbar() {
                         <Link key={href} href={href} className="group/item flex min-w-0 items-start gap-2.5 rounded-xl px-3 py-1.5 text-sm font-semibold leading-snug text-slate-700 transition hover:bg-orange-50 hover:text-orange-700"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 transition group-hover/item:bg-orange-500" /><span className="min-w-0">{name}</span></Link>
                       ))}
                     </div>
+                    <div className="mt-4 rounded-2xl bg-slate-100 p-3">
+                      <p className="px-2.5 text-xs font-bold uppercase tracking-[.18em] text-slate-600">Higher education</p>
+                      <div className="mt-1 grid grid-cols-3">
+                        {higherEd.map(([name, href]) => <Link key={href} href={href} className="rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-900 transition hover:bg-white hover:text-orange-700">{name}</Link>)}
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div className="mt-2 rounded-2xl border border-orange-100 bg-orange-50/70 p-3">
@@ -175,6 +191,7 @@ export default function Navbar() {
                 ['HOD & Department Management', '/roles/hod'],
                 ['School ERP', '/school-management-software'],
                 ['College Management Software', '/college-erp'],
+                ...higherEd.slice(1),
                 ['AI-Powered School Management Software', '/ai-school-management-software'],
                 ['QuestionForge AI', '/questionforge'],
                 ['Branded iOS & Android Apps', '/modules/branded-mobile-apps'],

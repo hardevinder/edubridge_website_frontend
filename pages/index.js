@@ -45,7 +45,7 @@ import HomeFieldProSection from '../components/fieldpro/HomeFieldProSection';
 import HomeWhatsAppSection from '../components/whatsapp/HomeWhatsAppSection';
 import HomeBrochureSection from '../components/brochure/HomeBrochureSection';
 import BrochureChooser from '../components/brochure/BrochureChooser';
-import HeroDashboards from '../components/home/HeroDashboards';
+import HomeHigherEd, { HeroAudience } from '../components/higher-ed/HomeHigherEd';
 import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
 import TransportAppsShowcase from '../components/home/TransportAppsShowcase';
@@ -150,7 +150,7 @@ const homeFaqs = [
   },
   {
     q: 'Does EduBridge work for colleges as well as schools?',
-    a: 'Yes. Along with K-12 schools, EduBridge supports colleges and multi-campus groups, including semester-based examinations, the credit system and SGPA/CGPA results.',
+    a: 'Yes. Along with K-12 schools, EduBridge supports colleges and multi-campus groups, including semester examinations, credits, SGPA/CGPA results, IQAC and NAAC record keeping, placements, hostels and alumni.',
   },
   {
     q: 'How does AI help teachers and leadership?',
@@ -239,6 +239,7 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
       'AI-assisted evaluation with educator review',
       'Examination and result management',
       'Fees, admissions, HR and payroll',
+      'College IQAC and NAAC record keeping, placements, hostel and alumni',
       'Transport and live bus operations',
       'Institution-branded iOS and Android apps',
       'Role-based dashboards for principal, teachers, parents, accounts, examination, transport and HR',
@@ -269,8 +270,9 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
   return (
     <div className="bg-white text-slate-800">
       <SEOHead
-        title="School & College Management Software (ERP) in India | EduBridge ERP"
-        description="EduBridge is AI-powered school and college management software (ERP + LMS) for Indian institutions: admissions, fees, attendance, exams, transport, HR and your own branded parent app. Book a free demo."
+        title="AI School & College ERP Software in India | EduBridge ERP"
+        exactTitle
+        description="AI-powered school and college management software (ERP + LMS) for India: admissions, fees, exams, IQAC and NAAC records, placements, transport and branded apps."
         path="/"
         keywords={[
           'education ERP India',
@@ -345,7 +347,7 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
               </motion.div>
             </motion.div>
 
-            <HeroDashboards />
+            <HeroAudience />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-5 pb-10 md:px-8">
@@ -380,6 +382,8 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
             ))}
           </div>
         </section>
+
+        <HomeHigherEd />
 
         <section className="home-roles-section py-16 md:py-24" aria-labelledby="home-roles-title">
           <div className="mx-auto max-w-7xl px-5 md:px-8">
@@ -583,14 +587,14 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
                   <div>
                     <p className="text-xs font-black uppercase tracking-[.16em] text-orange-600">Higher Education</p>
                     <h3 className="mt-2 text-2xl font-black text-slate-950">College Management Software</h3>
-                    <p className="mt-3 leading-7 text-slate-600">Manage academic administration, students, faculty, finance, communication and campus operations on a connected digital platform.</p>
+                    <p className="mt-3 leading-7 text-slate-600">Manage programs, credits, results, IQAC and NAAC records, placements, hostels, faculty and finance on a connected digital platform.</p>
                     <span className="mt-5 inline-flex items-center gap-2 font-bold text-orange-600">Explore College Management Software <ArrowRight size={17} /></span>
                   </div>
                 </Link>
               </Reveal>
             </div>
             <p className="mt-6 text-center text-sm font-semibold text-slate-600">
-              Planning timetables? See <Link href="/school-timetable-software" className="font-bold text-orange-700 hover:underline">school timetable software</Link> or <Link href="/college-timetable-software" className="font-bold text-orange-700 hover:underline">college timetable software</Link>.
+              New to school software? Read how a <Link href="/school-management-system" className="font-bold text-orange-700 hover:underline">school management system</Link> works. Planning timetables? See <Link href="/school-timetable-software" className="font-bold text-orange-700 hover:underline">school timetable software</Link> or <Link href="/college-timetable-software" className="font-bold text-orange-700 hover:underline">college timetable software</Link>.
             </p>
           </div>
         </section>
@@ -599,7 +603,7 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
           <div className="mx-auto max-w-4xl px-5 md:px-8">
             <Reveal className="text-center">
               <span className="brand-kicker">FAQ</span>
-              <h2 id="home-faq-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Questions schools ask us</h2>
+              <h2 id="home-faq-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Questions schools and colleges ask us</h2>
             </Reveal>
             <div className="mt-10 space-y-3">
               {homeFaqs.map((item, i) => (

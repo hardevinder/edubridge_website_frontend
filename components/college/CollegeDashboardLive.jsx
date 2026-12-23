@@ -27,7 +27,7 @@ const feed = [
   ['Lecture attendance marked', 'BCA Sem 3 · Data Structures · 58/64'],
   ['Assignment submitted', 'B.Com Sem 5 · Income Tax · 41 of 60'],
   ['Backlog cleared', 'Reappear passed · DBMS · Sem 4'],
-  ['Student shortlisted', 'Campus drive · Infosys · BCA 2023–26'],
+  ['Student shortlisted', 'Campus drive · Northwind Tech · BCA 2023–26'],
   ['Fee paid online', 'B.Sc Sem 1 · ₹32,000'],
   ['SGPA recalculated', 'MCA Sem 1 · marks entered for 5 papers'],
   ['Online class started', 'M.Com Sem 3 · Zoom'],

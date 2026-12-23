@@ -74,6 +74,7 @@ const faqs = [
 ];
 
 const related = [
+  ['/school-management-system', 'How a school management system works'],
   ['/ai-school-management-software', 'AI school management software'],
   ['/school-fee-management-software', 'Fee management'],
   ['/school-examination-management-software', 'Exam management'],

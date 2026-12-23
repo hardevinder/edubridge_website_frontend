@@ -105,75 +105,12 @@ export const seoLandingPages = {
   ],
   "videos": []
 },
+  // Used only for cross-links; the page itself is pages/school-management-system.jsx.
   'school-management-system': {
-    exactTitle: true,
-    topLink: { href: '/school-management-software', label: 'Looking for software? See EduBridge School Management Software' },
-    detailHeading: "How information moves between school departments",
-    detailSections: [
-      {
-            "title": "Admissions: from enquiry to student records",
-            "text": "The admissions team tracks enquiries and admission activity; student information then provides the foundation for class assignments and academic records. Map the fields your office collects and decide who can create, verify and update each record.",
-            "href": "/admission-crm",
-            "label": "Explore admissions CRM"
-      },
-      {
-            "title": "Accounts: from fee setup to collection reports",
-            "text": "Accounts staff work with fee structures, dues, receipts and payments. Define your fee categories, concessions and approval responsibilities before configuration, then check that a sample student\u2019s charges and receipts match the school\u2019s records.",
-            "href": "/school-fee-management-software",
-            "label": "See fee collection workflows"
-      },
-      {
-            "title": "Teachers: from daily attendance to learning activities",
-            "text": "Teachers need the correct class and subject assignments to record attendance and manage learning activities. Review timetables, attendance responsibilities, homework and assessment access with academic coordinators before introducing the system to staff.",
-            "href": "/school-attendance-management-software",
-            "label": "Explore attendance management"
-      },
-      {
-            "title": "Examinations: from scheme setup to report cards",
-            "text": "The examination team defines the approved assessment structure; teachers enter marks and authorized staff review results. Validate subjects, components, grading and a sample report card before publishing results to families.",
-            "href": "/school-report-card-software",
-            "label": "Review report-card workflows"
-      },
-      {
-            "title": "Families: role-based access to school information",
-            "text": "Parent and student experiences connect families with school information and communication. During evaluation, check what each role can see and how staff control updates so access matches your school\u2019s communication policy.",
-            "href": "/parent-app-for-schools",
-            "label": "Explore the parent app"
-      },
-      {
-            "title": "Rollout: prepare, validate and introduce each workflow",
-            "text": "Inventory existing records and remove duplicates before migration planning. Assign owners for configuration and validation, pilot agreed scenarios with staff, and confirm a support process before wider rollout. Discuss feasibility and timing with the implementation team.",
-            "href": "/school-management-software",
-            "label": "Evaluate EduBridge school management software"
-      }
-],
-
     path: '/school-management-system',
     eyebrow: 'School Management System',
-    title: "What Is a School Management System? Guide for Indian Schools",
-    h1: 'How a Connected School Management System Works',
-    description:
-      "How a school management system connects admissions, academics, exams, fees and transport, and what to check before you buy one.",
-    intro:
-      'A modern school management system should do more than maintain student records. EduBridge connects the school office, teachers, examination team, accounts, transport staff, students and parents through coordinated workflows so information moves across departments without repeated manual entry.',
-    audience: 'Schools replacing disconnected software, spreadsheets or manual processes with a centralized school management system.',
-    highlights: [
-      'Central student, parent, teacher and institutional information management',
-      'Attendance, leave, timetable and day-to-day academic operations',
-      'Fee collection, dues, online payments and financial reporting',
-      'Examination setup, marks, grading, seating, invigilation and report cards',
-      'Integrated LMS for content, homework, worksheets, lesson planning and assessment',
-      'Transport assignment, stops, routes, tracking and pickup/drop visibility',
-      'Communication and quick notifications for important school updates',
-      'Management dashboards and role-based access across departments and campuses',
-    ],
-    keywords: ['school management system', 'school management system India', 'school information system', 'school administration system', 'school ERP system', 'school LMS ERP'],
-    faqs: [
-      { q: 'What does a school management system manage?', a: 'A complete system can manage student information, academics, attendance, fees, examinations, staff, transport, communication, LMS activities and reporting through connected role-based workflows.' },
-      { q: 'Can EduBridge support more than one branch or campus?', a: 'Yes. EduBridge supports multi-branch and multi-campus institution structures with role-based visibility and management.' },
-      ...commonFaq,
-    ],
-    videos: ['Mrq-GG5RZnQ', 'JGlX1PpvmOI'],
+    title: 'AI-Powered School Management System in India | EduBridge',
+    h1: 'AI-Powered School Management System for Modern Schools',
   },
   'school-college-transport-management-software': {
     path: '/school-college-transport-management-software',
@@ -491,6 +428,7 @@ export const seoLandingPages = {
     contextLinks:[
       { href:'/college-timetable-software', label:'College timetable software', text:'Faculty mark attendance against the lecture slots in their timetable for the day.' },
       { href:'/college-erp', label:'EduBridge College ERP', text:'Programs, semesters, papers and faculty shared across attendance, timetable and exams.' },
+      { href:'/iqac-management-software', label:'IQAC management', text:'Meetings, audits, follow-ups and department evidence kept through the year.' },
       { href:'/college-examination-management-software', label:'College examination management', text:'Semester exams, SGPA/CGPA and results for the same students and papers.' },
     ],
     path:'/college-lecture-attendance-software', eyebrow:'Lecture-Wise College Attendance',
@@ -2063,6 +2001,8 @@ export const seoLandingPages = {
       { href: '/college-timetable-software', label: 'College timetable software', text: 'Program and semester timetables with faculty workload, using the same papers and faculty.' },
       { href: '/college-lecture-attendance-software', label: 'College lecture attendance', text: 'Lecture-wise attendance alongside semester results.' },
       { href: '/college-erp', label: 'EduBridge College ERP', text: 'The complete college ERP with LMS, placements and fees.' },
+      { href: '/naac-record-keeping-software', label: 'NAAC record keeping', text: 'Keep result summaries as verified evidence, by criterion and year.' },
+      { href: '/college-alumni-management-software', label: 'Graduation and convocation', text: 'Eligibility from credits and backlogs, no-dues and degree records.' },
     ],
     path: '/college-examination-management-software',
     eyebrow: 'College & University Examination Management',

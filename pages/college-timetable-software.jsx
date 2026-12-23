@@ -112,6 +112,7 @@ const faqs = [
 
 const related = [
   ['/college-erp', 'EduBridge College ERP'],
+  ['/iqac-management-software', 'IQAC management software'],
   ['/college-lecture-attendance-software', 'College lecture attendance'],
   ['/college-examination-management-software', 'College examination management'],
   ['/group-of-colleges-management-software', 'Group of colleges'],
