@@ -128,3 +128,12 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
   `?enquiry_source=<product>:<location>` to sourcePage.
 - CRM (separate repo, uncommitted): thank-you email adds trusted brochure links (no attachment: PDFs exceed the
   2.5 MB attachment cap). See `src/modules/website-enquiries/brochures.ts`.
+
+## Exam Invigilation page (2026-12-23)
+- `/exam-invigilation-management-software` rebuilt as a dedicated page. Copy and feature status in `data/invigilation.js`,
+  demos in `components/invigilation/`. `/modules/invigilation` now canonicalises to it and left the sitemap.
+- Every feature is tagged Available now / Enabled at setup / Planned, checked against the ERP code. Only "Available now"
+  items are in the SoftwareApplication schema. Update `data/invigilation.js` when the ERP changes.
+- The demo matcher (`engine.js`) follows the ERP's rules on fictional data and makes no network calls.
+- Check with the owner: the invigilator suggestion engine is in pits-backend, but the current pits-frontend seating screen
+  only has manual selection (the smart UI was removed in commit cb9c1e0).

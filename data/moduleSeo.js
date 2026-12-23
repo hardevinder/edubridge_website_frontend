@@ -5,6 +5,10 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  invigilation: {
+    canonicalPath: '/exam-invigilation-management-software',
+    mainPage: { href: '/exam-invigilation-management-software', label: 'See the full Exam Invigilation Management Software overview' },
+  },
   timetable: {
     canonicalPath: '/school-timetable-software',
     mainPage: { href: '/school-timetable-software', label: 'See the full School Timetable Software overview' },
