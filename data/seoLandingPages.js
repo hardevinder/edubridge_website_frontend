@@ -1171,13 +1171,13 @@ export const seoLandingPages = {
   "exam-invigilation-management-software": {
   "path": "/exam-invigilation-management-software",
   "eyebrow": "Examination Management",
-  "title": "Intelligent Invigilator Allocation & Exam Duty Software | EduBridge",
-  "h1": "Intelligent Exam Invigilator Allocation and Duty Management",
+  "title": "Invigilator Allocation & Exam Duty Software | EduBridge",
+  "h1": "Exam Invigilator Allocation and Duty Management",
   "description": "Coordinate school invigilator duties, conflict-aware allocations, room assignments, duty acknowledgements and attendance in EduBridge ERP.",
   "intro": "Connect invigilator assignment with rooms, dates and examination sessions instead of allocating staff from separate spreadsheets. Duty plans can be reviewed by authorized examination teams.",
   "audience": "School principals, examination controllers, coordinators and teachers evaluating connected examination software.",
   "highlights": [
-    "Intelligent invigilator allocation support",
+    "Rule-based invigilator allocation support",
     "Room-wise staff and session assignments",
     "Conflict-aware duty planning",
     "Invigilator duty charts",
@@ -1268,12 +1268,12 @@ export const seoLandingPages = {
   "title": "School Examination Management System & Software | EduBridge",
   "h1": "School Examination Management System: From Date Sheets to Report Cards and Result Analysis",
   "description": "Date sheets, seating plans, invigilation, marks entry, dynamic report cards and result analysis in one school exam system. Book a free demo.",
-  "intro": "Examination operations should not depend on disconnected registers. EduBridge brings schedules, rooms, invigilation, answer-script accountability, marks and report-card workflows together. AI supports seating and academic tasks while authorized staff review important decisions.",
+  "intro": "Examination operations should not depend on disconnected registers. EduBridge brings schedules, rooms, invigilation, answer-script accountability, marks and report-card workflows together. AI supports academic tasks while authorized staff review important decisions.",
   "audience": "School principals, examination controllers, coordinators and teachers evaluating connected examination software.",
   "highlights": [
     "Exam schedules, date sheets and publishing",
-    "AI-assisted seating plans and room allocation",
-    "Intelligent invigilator duty planning",
+    "Seating plans and room allocation",
+    "Rule-based invigilator duty planning",
     "Answer script collection and chain of custody",
     "Marks entry, schemes and publication controls",
     "Custom report cards and results",
@@ -1285,7 +1285,7 @@ export const seoLandingPages = {
     "school examination management system",
     "school examination management software",
     "exam management software for schools",
-    "AI exam seating plan software",
+    "exam seating plan software",
     "invigilator allocation software",
     "answer sheet tracking software",
     "custom school report card software"
@@ -1332,17 +1332,17 @@ export const seoLandingPages = {
       ]
     },
     {
-      "title": "AI-assisted seating plans and room allocation",
+      "title": "Seating plans and room allocation",
       "text": "Plan examination seating using room capacities and student information, review allocations and publish printable seating layouts.",
       "bullets": [
         "Room capacity and student allocations",
-        "AI-assisted seating analysis",
+        "Rule-based seating checks",
         "Manual review and adjustments",
         "Seating-plan PDF and audit history"
       ]
     },
     {
-      "title": "Intelligent invigilator duty planning",
+      "title": "Rule-based invigilator duty planning",
       "text": "Allocate staff to examination rooms and sessions with duty coordination and conflict awareness.",
       "bullets": [
         "Room-wise invigilator duties",
@@ -1955,7 +1955,7 @@ export const seoLandingPages = {
       'Seating plans generated from the exam schedule, students and rooms',
       'Room capacity respected for every room and session',
       'Rules to avoid students of the same class sitting together',
-      'AI-assisted seating analysis to catch problems before exam day',
+      'Seating checks to catch problems before exam day',
       'Change any seat manually before publishing',
       'Printable seating charts and seating-plan PDFs',
       'Seat assignments shown to students on mobile',
@@ -1970,7 +1970,7 @@ export const seoLandingPages = {
     examIntro: 'The seating plan uses the students, rooms and schedule already in EduBridge, so there is nothing to copy from spreadsheets.',
     examSections: [
       { title: 'Set up rooms and capacity', text: 'Add your exam rooms and how many students each can seat. The same rooms are reused for every exam.', bullets: ['Exam rooms', 'Room capacity', 'Reusable for every exam', 'Schools, colleges and universities'] },
-      { title: 'Generate the seating plan', text: 'Choose the exam and session. EduBridge places students room by room, keeps within capacity and mixes classes so students of the same class do not sit together.', bullets: ['Room-wise allocation', 'Mixed-class seating', 'Uses the exam schedule', 'AI-assisted analysis'] },
+      { title: 'Generate the seating plan', text: 'Choose the exam and session. EduBridge places students room by room, keeps within capacity and mixes classes so students of the same class do not sit together.', bullets: ['Room-wise allocation', 'Mixed-class seating', 'Uses the exam schedule', 'Rule-based seating checks'] },
       { title: 'Review and adjust', text: 'Check the plan room by room and move any student by hand, for example for medical needs. Every change is recorded.', bullets: ['Manual seat changes', 'Room-by-room review', 'Change history', 'Checked before publishing'] },
       { title: 'Assign invigilators', text: 'Allocate invigilators to rooms and sessions, avoiding clashes. Invigilators see and acknowledge their duty.', bullets: ['Room-wise duties', 'Clash-aware allocation', 'Duty acknowledgement', 'Duty charts'] },
       { title: 'Publish and print', text: 'Print seating charts and seating-plan PDFs for notice boards and rooms, and publish seats so students can see them on mobile.', bullets: ['Printable seating charts', 'Seating-plan PDFs', 'Seats on mobile', 'Ready in minutes'] },

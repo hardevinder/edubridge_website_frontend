@@ -252,7 +252,7 @@ export default function SchoolTimetableSoftware() {
                 <nav aria-label="Breadcrumb" className="mb-5 text-xs font-bold text-slate-500">
                   <Link href="/" className="hover:text-orange-600">Home</Link> <span aria-hidden="true">/</span> <span className="text-slate-700">School Timetable Software</span>
                 </nav>
-                <span className="brand-kicker inline-flex items-center gap-2"><CalendarClock size={14} /> Intelligent timetable & substitution</span>
+                <span className="brand-kicker inline-flex items-center gap-2"><CalendarClock size={14} /> Smart timetable & substitution</span>
                 <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-[-.04em] text-slate-950 md:text-5xl lg:text-[3.6rem]">
                   School timetable software that runs <span className="hx-gradient-text">live, all day.</span>
                 </h1>
