@@ -103,6 +103,7 @@ const faqs = [
 const related = [
   ['/school-management-system', 'School management system guide'],
   ['/college-erp', 'College ERP software'],
+  ['/lms', 'AI-powered LMS'],
   ['/ai-assessment-evaluation-school', 'Smart assessments'],
   ['/ai-lesson-plan-generator-school', 'AI lesson plan generator'],
   ['/ai-question-paper-generator-school', 'AI question paper generator'],

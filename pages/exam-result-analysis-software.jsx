@@ -86,6 +86,7 @@ const related = [
   ['/student-360-view', 'Student 360° view'],
   ['/school-examination-management-software', 'School exam management'],
   ['/college-examination-management-software', 'College & university exams'],
+  ['/lms', 'AI-powered LMS'],
   ['/ai-assessment-evaluation-school', 'AI assessment & evaluation'],
   ['/cbse-analyzer', 'Free CBSE Result Analyzer'],
 ];

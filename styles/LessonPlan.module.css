@@ -1,0 +1,23 @@
+/* /ai-lesson-plan-generator-school. The planner page is the motif: ruled lines and a red margin.
+   Everything that moves stops for people who prefer reduced motion. */
+.sheet { --rule:32px; position:relative; background-color:#fffdf8; background-image:linear-gradient(90deg,transparent 43px,#f3a6a0 43px,#f3a6a0 45px,transparent 45px),repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px),#dbe6f3 calc(var(--rule) - 1px) var(--rule)); line-height:var(--rule); padding-left:60px; }
+.sheet p,.sheet h3,.sheet li,.sheet dt,.sheet dd { line-height:var(--rule); }
+.write { animation:write .55s cubic-bezier(.22,1,.36,1) both; }
+.fill { transform-origin:left; animation:fill 1.7s cubic-bezier(.3,.6,.3,1) both; }
+.pop { animation:pop .4s cubic-bezier(.22,1,.36,1) both; }
+.bar { transition:width .5s cubic-bezier(.22,1,.36,1); }
+.read { position:absolute; left:0; right:0; height:32px; background:rgba(234,88,12,.16); border-bottom:3px solid #ea580c; animation:read 1.8s ease-in-out both; }
+@keyframes write { from { opacity:0; clip-path:inset(0 100% 0 0) } to { opacity:1; clip-path:inset(0 0 0 0) } }
+@keyframes fill { from { transform:scaleX(0) } }
+@keyframes pop { from { opacity:0; transform:translateY(8px) } }
+@keyframes read { from { top:0 } to { top:calc(100% - 32px) } }
+.field { width:100%; min-height:48px; border-radius:.75rem; border:1px solid #94a3b8; background:#fff; padding:.6rem .8rem; font-weight:600; color:#0f172a; }
+.field:focus-visible { outline:3px solid #fb923c; outline-offset:1px; }
+/* Tree connecting the plan to what follows from it. */
+.tree { position:relative; }
+.tree > li { position:relative; padding-left:2.5rem; }
+.tree > li::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:#fdba74; }
+.tree > li:last-child::before { bottom:auto; height:2.1rem; }
+.tree > li::after { content:""; position:absolute; left:0; top:2rem; width:1.8rem; height:3px; background:#fdba74; }
+@media (max-width:480px) { .sheet { padding-left:44px; background-image:linear-gradient(90deg,transparent 31px,#f3a6a0 31px,#f3a6a0 33px,transparent 33px),repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px),#dbe6f3 calc(var(--rule) - 1px) var(--rule)); } }
+@media (prefers-reduced-motion:reduce) { .write,.fill,.pop,.read { animation:none } .read { display:none } .bar { transition:none } }

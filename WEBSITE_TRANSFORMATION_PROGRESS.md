@@ -159,3 +159,27 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
   donation ledger, hostel fees through the main fee ledger.
 - As of December 2026, NAAC had not announced the launch of Basic Accreditation or Maturity-Based Graded Levels on its website. Review the note on the NAAC
   page when it launches.
+
+## AI lesson plan page (2026-12-23)
+
+- `/ai-lesson-plan-generator-school` rebuilt as a dedicated page. Copy and feature status in `data/lessonPlan.js`, demos in `components/lessonplan/`, styles in `styles/LessonPlan.module.css`.
+- Every feature carries a status (available, enabled at setup, planned) checked against the ERP code. The lesson demo is sample content; no AI service is called.
+- `/modules/lesson-plans` now points its canonical to this page. Four AI pages link to it. Run `npm run sitemap` again after committing so lastmod is right.
+
+## LMS page (2026-12-23)
+
+- `/lms` rebuilt as the hub for learning software. Copy and feature status in `data/lms.js`, demo questions in `data/lmsBank.js`, demos in `components/lms/`, styles in `styles/Lms.module.css`.
+- Checked against the ERP code. Class assignments accept student uploads (app and web); work set for chosen students on the web page does not. Study material and learning gaps are web only. QuestionForge is a separate workspace.
+- All demos run in the browser with sample content. Feature pages keep their own search intent; `/lms` targets the general LMS terms.
+
+## AI syllabus breakup page (2026-12-23)
+
+- `/ai-syllabus-breakup-school` rebuilt as the main page for syllabus planning and monitoring. `/modules/syllabus-monitoring` now canonicalises to it.
+- Copy in `data/syllabus.js`, sample units and progress in `data/syllabusSample.js`, demos and date arithmetic in `components/syllabus/`, styles in `styles/Syllabus.module.css`.
+- Checked against the ERP code. AI reads an existing document; it does not invent units or periods. The period and calendar calculators exist only on this page, and the page says so.
+
+## College examination page (2026-12-23)
+
+- `/college-examination-management-software` rebuilt as the main page for college and university examinations. Copy and feature status in `data/collegeExam.js`, demos and result arithmetic in `components/collegeexam/`, styles in `styles/CollegeExam.module.css`.
+- Checked against the ERP code. Faculty marks entry (with locks and audit) and college semester results (components, credits, SGPA, backlogs, grade cards) are two separate tracks. Marks do not pass from one to the other, and faculty have no access to the second. Do not write copy that joins them.
+- The page has a "Not in EduBridge today" list. Update it when the ERP changes.

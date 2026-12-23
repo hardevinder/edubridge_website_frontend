@@ -31,6 +31,14 @@
   <url>
     <loc>https://www.edubridgeerp.in/ai-lesson-plan-generator-school</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7OnB0fdPtGc/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>AI lesson plans, tests, evaluation and analytics</video:title>
+      <video:description>The academic side in one walkthrough: plan, test, evaluate and suggest remedial work.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/7OnB0fdPtGc</video:player_loc>
+      <video:duration>296</video:duration>
+      <video:publication_date>2026-03-04T00:39:17-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/ai-question-paper-generator-school</loc>
@@ -82,19 +90,19 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/case-studies</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/case-studies/ai-academic-workflow</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/case-studies/custom-report-card-school</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/case-studies/school-transport-management</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/cbse-analyzer</loc>
@@ -171,6 +179,30 @@
   <url>
     <loc>https://www.edubridgeerp.in/college-examination-management-software</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ObbbYkWbT5U/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Exam management, from seating plan to report card</video:title>
+      <video:description>Marks entry, seating, student and invigilator apps, and the exam department dashboard.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/ObbbYkWbT5U</video:player_loc>
+      <video:duration>63</video:duration>
+      <video:publication_date>2026-11-05T07:17:22-08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/JGlX1PpvmOI/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Exam seating plans and invigilator allocation</video:title>
+      <video:description>Choose rooms, set seating rules, check that everyone fits and print the hall plan.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/JGlX1PpvmOI</video:player_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2026-09-09T01:34:31-07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/jX8am6fMDHk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>AI question papers and answer-sheet evaluation</video:title>
+      <video:description>A teacher creates a test, scans handwritten sheets, reviews the suggested marks and publishes.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/jX8am6fMDHk</video:player_loc>
+      <video:duration>308</video:duration>
+      <video:publication_date>2026-09-08T00:28:35-07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/college-hostel-management-software</loc>
@@ -202,7 +234,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/exam-result-analysis-software</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/exam-seating-plan-software</loc>
@@ -243,6 +275,30 @@
   <url>
     <loc>https://www.edubridgeerp.in/lms</loc>
     <lastmod>2026-12-23</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/jX8am6fMDHk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>AI question papers and answer-sheet evaluation</video:title>
+      <video:description>A teacher creates a test, scans handwritten sheets, reviews the suggested marks and publishes.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/jX8am6fMDHk</video:player_loc>
+      <video:duration>308</video:duration>
+      <video:publication_date>2026-09-08T00:28:35-07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/7OnB0fdPtGc/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>AI lesson plans, tests, evaluation and analytics</video:title>
+      <video:description>The academic side in one walkthrough: plan, test, evaluate and suggest remedial work.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/7OnB0fdPtGc</video:player_loc>
+      <video:duration>296</video:duration>
+      <video:publication_date>2026-03-04T00:39:17-08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Mrq-GG5RZnQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Marks entry, report cards and performance analytics</video:title>
+      <video:description>Enter marks, generate PDF report cards and compare results across exams.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/Mrq-GG5RZnQ</video:player_loc>
+      <video:duration>124</video:duration>
+      <video:publication_date>2026-11-03T22:45:42-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/locations</loc>
@@ -469,10 +525,6 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/lesson-plans</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/library</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -613,10 +665,6 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/syllabus-monitoring</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/teacher-app</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -686,7 +734,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/questionforge</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles</loc>
@@ -949,7 +997,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/student-360-view</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/student-information-system-school</loc>
@@ -957,7 +1005,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/teacher-360-view</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/teacher-performance-appraisal-software</loc>

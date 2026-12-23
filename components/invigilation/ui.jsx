@@ -97,8 +97,8 @@ export function Tabs({ tabs, value, onChange, label, idBase, dark = false }) {
 export const panelProps = (idBase, value) => ({ role: 'tabpanel', id: `${idBase}-panel`, 'aria-labelledby': `${idBase}-tab-${value}` });
 
 // Steps that only move when the visitor asks: pick one, or press play to run through once.
-export function usePlayThrough(count, ms = 1600) {
-  const [step, setStep] = useState(0);
+export function usePlayThrough(count, ms = 1600, first = 0) {
+  const [step, setStep] = useState(first);
   const [playing, setPlaying] = useState(false);
   const reduce = useReducedMotion();
   useEffect(() => {
