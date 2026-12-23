@@ -4,10 +4,10 @@ import { ArrowRight, Search } from 'lucide-react';
 import { Panel, Tabs } from './ui';
 import s from '../../styles/SchoolSystem.module.css';
 
-const Row = ({ m }) => <li><Link href={m.href} className={s.module}><b>{m.title}</b><span>{m.summary}</span></Link></li>;
+const Row = ({ m }) => <li>{m.href ? <Link href={m.href} className={s.module}><b>{m.title}</b>{m.summary && <span>{m.summary}</span>}</Link> : <div className={s.module}><b>{m.title}</b>{m.summary && <span>{m.summary}</span>}</div>}</li>;
 
 // `groups` comes from getStaticProps: [{ id, name, blurb, pages, modules: [{ title, summary, href }] }].
-export default function ModuleFinder({ groups }) {
+export default function ModuleFinder({ groups, example = 'gate pass or concession' }) {
   const [id, setId] = useState(groups[0].id);
   const [q, setQ] = useState('');
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -15,7 +15,7 @@ export default function ModuleFinder({ groups }) {
 
   return (
     <div>
-      <label className={s.search}><Search size={19} aria-hidden="true" /><span className="sr-only">Search all modules</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search modules, for example gate pass or concession" /></label>
+      <label className={s.search}><Search size={19} aria-hidden="true" /><span className="sr-only">Search all modules</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search modules, for example ${example}`} /></label>
       <p className="sr-only" role="status">{hits ? `${hits.length} modules found` : ''}</p>
       {hits && (
         <div className="mt-6">

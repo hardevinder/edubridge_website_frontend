@@ -75,8 +75,9 @@ export function Tabs({ items, value, onChange, label, idBase, className = '', it
   );
 }
 
+// The class is dropped while hidden, because a display utility such as `grid` would override the hidden attribute.
 export function Panel({ id, idBase, value, children, className = '' }) {
-  return <div role="tabpanel" id={`${idBase}-${id}`} aria-labelledby={`${idBase}-tab-${id}`} hidden={id !== value} className={className}>{children}</div>;
+  return <div role="tabpanel" id={`${idBase}-${id}`} aria-labelledby={`${idBase}-tab-${id}`} hidden={id !== value} className={id === value ? className : undefined}>{children}</div>;
 }
 
 export function PhoneNote({ from, text }) {

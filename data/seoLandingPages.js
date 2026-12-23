@@ -428,6 +428,7 @@ export const seoLandingPages = {
     contextLinks:[
       { href:'/college-timetable-software', label:'College timetable software', text:'Faculty mark attendance against the lecture slots in their timetable for the day.' },
       { href:'/college-erp', label:'EduBridge College ERP', text:'Programs, semesters, papers and faculty shared across attendance, timetable and exams.' },
+      { href:'/iqac-management-software', label:'IQAC management', text:'Meetings, audits, follow-ups and department evidence kept through the year.' },
       { href:'/college-examination-management-software', label:'College examination management', text:'Semester exams, SGPA/CGPA and results for the same students and papers.' },
     ],
     path:'/college-lecture-attendance-software', eyebrow:'Lecture-Wise College Attendance',
@@ -2000,6 +2001,8 @@ export const seoLandingPages = {
       { href: '/college-timetable-software', label: 'College timetable software', text: 'Program and semester timetables with faculty workload, using the same papers and faculty.' },
       { href: '/college-lecture-attendance-software', label: 'College lecture attendance', text: 'Lecture-wise attendance alongside semester results.' },
       { href: '/college-erp', label: 'EduBridge College ERP', text: 'The complete college ERP with LMS, placements and fees.' },
+      { href: '/naac-record-keeping-software', label: 'NAAC record keeping', text: 'Keep result summaries as verified evidence, by criterion and year.' },
+      { href: '/college-alumni-management-software', label: 'Graduation and convocation', text: 'Eligibility from credits and backlogs, no-dues and degree records.' },
     ],
     path: '/college-examination-management-software',
     eyebrow: 'College & University Examination Management',

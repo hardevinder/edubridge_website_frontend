@@ -84,7 +84,7 @@ export default function StructureExplorer() {
     <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4 md:p-6">
       <p className="mb-5 flex flex-wrap items-center gap-1.5 text-sm font-bold text-slate-600">
         {[dep.name, prog.code, `Batch ${batch.name}`, `Semester ${batch.sem}`, paper.code].map((x, i) => (
-          <span key={x} className="inline-flex items-center gap-1.5">{i > 0 && <ChevronRight size={14} className="text-slate-400" />}<span className="rounded-full bg-white px-2.5 py-1 ring-1 ring-slate-200">{x}</span></span>
+          <span key={x} className="inline-flex items-center gap-1.5">{i > 0 && <ChevronRight size={14} className="text-slate-600" />}<span className="rounded-full bg-white px-2.5 py-1 ring-1 ring-slate-200">{x}</span></span>
         ))}
       </p>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.25fr)]">

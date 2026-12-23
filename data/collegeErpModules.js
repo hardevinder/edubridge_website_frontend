@@ -83,7 +83,7 @@ export const collegeModuleGroups = [
       ['Student Activities & Achievements', 'student-activities-achievements'],
       ['Disciplinary Actions', 'disciplinary-actions'],
       ['Document Vault', 'document-vault'],
-      ['Training & Placement Cell', '/college-erp', '◆'],
+      ['Training & Placement Cell', '/college-placement-management-software', '◆'],
     ],
   },
   {

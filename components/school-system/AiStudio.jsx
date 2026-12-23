@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, Sparkles } from 'lucide-react';
-import { aiGroups, lessonDrafts } from '../../data/schoolSystem';
+import { lessonDrafts } from '../../data/schoolSystem';
 import { Panel, Sample, Tabs } from './ui';
 import s from '../../styles/SchoolSystem.module.css';
 
@@ -55,7 +55,7 @@ export function LessonDemo() {
   );
 }
 
-export function AiByRole() {
+export function AiByRole({ groups: aiGroups }) {
   const [id, setId] = useState(aiGroups[0].id);
   return (
     <div>

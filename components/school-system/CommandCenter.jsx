@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Bell, BusFront, Check, ClipboardCheck, GraduationCap, LayoutDashboard, Wallet } from 'lucide-react';
-import { approvals, commandViews, liveFeed } from '../../data/schoolSystem';
+import { Award, BedDouble, Bell, Briefcase, BusFront, Check, ClipboardCheck, GraduationCap, LayoutDashboard, Wallet } from 'lucide-react';
 import { WidgetGrid } from './Widget';
 import { Panel, Sample, Tabs, useOnScreen, useReducedMotion } from './ui';
 import s from '../../styles/SchoolSystem.module.css';
 
-const icons = { overview: LayoutDashboard, academics: GraduationCap, fees: Wallet, exams: ClipboardCheck, transport: BusFront };
+const icons = { overview: LayoutDashboard, academics: GraduationCap, fees: Wallet, exams: ClipboardCheck, transport: BusFront, placements: Briefcase, hostel: BedDouble, quality: Award };
 
 // Hero preview: a working (fictional) command center. Every view is in the server HTML.
-export default function CommandCenter() {
+export default function CommandCenter({ name, views: commandViews, approvals, feed: liveFeed }) {
   const [view, setView] = useState('overview');
   const [done, setDone] = useState([]);
   const [n, setN] = useState(3);
@@ -29,9 +28,9 @@ export default function CommandCenter() {
   });
 
   return (
-    <div ref={ref} className={s.console} role="group" aria-label="Interactive preview of the school command center, with sample data">
+    <div ref={ref} className={s.console} role="group" aria-label={`Interactive preview of the ${name.toLowerCase()}, with sample data`}>
       <div className={s.consoleBar}>
-        <b>School command center</b>
+        <b>{name}</b>
         <Sample />
         <span className="relative ml-auto inline-flex" role="img" aria-label={`${open} approvals waiting`}><Bell size={19} aria-hidden="true" />{open > 0 && <i className={s.badge}>{open}</i>}</span>
       </div>

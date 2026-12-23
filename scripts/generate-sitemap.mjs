@@ -20,13 +20,16 @@ const EXCLUDED_ROUTES = new Set(['/admin/fieldpro', '/dashboard', '/login', '/40
 const EXCLUDED_DIRS = new Set(['api']);
 
 const { videos: systemVideos } = await import(pathToFileURL(join(ROOT, 'data/schoolSystem.js')).href);
+const { videos: collegeVideos } = await import(pathToFileURL(join(ROOT, 'data/collegeSystem.js')).href);
+const listVideos = (videos) => videos.map((v) => ({
+  thumbnail: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, title: v.title, description: v.text,
+  player: `https://www.youtube-nocookie.com/embed/${v.id}`, duration: v.sec, publication_date: v.date,
+}));
 
 // Video entries for pages that embed a walkthrough video.
 const VIDEOS = {
-  '/school-management-system': systemVideos.map((v) => ({
-    thumbnail: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, title: v.title, description: v.text,
-    player: `https://www.youtube-nocookie.com/embed/${v.id}`, duration: v.sec, publication_date: v.date,
-  })),
+  '/school-management-system': listVideos(systemVideos),
+  '/college-erp': listVideos(collegeVideos),
   '/ai-chatbot': [
     {
       thumbnail: 'https://i.ytimg.com/vi/ql-z9fRsFmc/maxresdefault.jpg',

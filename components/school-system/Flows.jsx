@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
-import { flows } from '../../data/schoolSystem';
 import { Panel, Tabs, useOnScreen, useReducedMotion } from './ui';
 import s from '../../styles/SchoolSystem.module.css';
 
 // Each flow lights up step by step once it is on screen, then stays complete.
-export default function Flows() {
+export default function Flows({ flows }) {
   const [id, setId] = useState(flows[0].id);
   const [step, setStep] = useState(99);
   const [ref, on] = useOnScreen();

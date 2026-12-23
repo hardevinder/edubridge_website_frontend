@@ -262,6 +262,11 @@ const faqs = [
 
 const related = [
   ['College ERP Software', '/college-erp'],
+  ['IQAC Management Software', '/iqac-management-software'],
+  ['NAAC Record Keeping Software', '/naac-record-keeping-software'],
+  ['College Hostel Management', '/college-hostel-management-software'],
+  ['College Placement Management', '/college-placement-management-software'],
+  ['Alumni & Convocation Management', '/college-alumni-management-software'],
   ['College Timetable Software', '/college-timetable-software'],
   ['College Lecture Attendance', '/college-lecture-attendance-software'],
   ['College Examination Management', '/college-examination-management-software'],

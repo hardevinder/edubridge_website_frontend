@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronRight } from 'lucide-react';
-import { workspaces } from '../../data/schoolSystem';
 import { WidgetGrid } from './Widget';
 import { Panel, Sample, Tabs } from './ui';
 import s from '../../styles/SchoolSystem.module.css';
 
-const items = workspaces.map((w) => ({ id: w.slug, name: w.name }));
-
-export default function Workspaces() {
-  const [id, setId] = useState('coordinator');
+export default function Workspaces({ workspaces, start }) {
+  const [id, setId] = useState(start);
+  const items = workspaces.map((w) => ({ id: w.slug, name: w.name }));
   return (
     <div>
       <Tabs items={items} value={id} onChange={setId} label="Choose a role" idBase="ws" className={s.roleTabs} />
@@ -28,7 +26,7 @@ export default function Workspaces() {
               <b className="block text-lg font-black leading-6 text-white">{w.name}</b>
               <ul>{w.app.map((a) => <li key={a}>{a}<ChevronRight size={16} aria-hidden="true" /></li>)}</ul>
             </div>
-            <Link href={`/roles/${w.slug}`} className={`${s.link} mt-5`}>Everything in the {w.name.toLowerCase().replace('hod', 'HOD').replace('hr', 'HR')} workspace <ArrowRight size={15} className="shrink-0" aria-hidden="true" /></Link>
+            <Link href={w.href || `/roles/${w.slug}`} className={`${s.link} mt-5`}>{w.label || `Everything in the ${w.name.toLowerCase().replace('hod', 'HOD').replace('hr', 'HR')} workspace`} <ArrowRight size={15} className="shrink-0" aria-hidden="true" /></Link>
           </div>
         </Panel>
       ))}

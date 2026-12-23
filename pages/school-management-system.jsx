@@ -11,7 +11,7 @@ import { Heading } from '../components/school-system/ui';
 import BrochureDownloadButton from '../components/brochure/BrochureDownloadButton';
 import { trackBrochure } from '../components/brochure/brochureAnalytics';
 import { schoolErpBrochure as brochure } from '../data/brochures';
-import { alsoUseful, checks, comparison, erpVsLms, faqs, guide, heroFacts, moduleGroups, rollout, smartRules, videos } from '../data/schoolSystem';
+import { aiGroups, alsoUseful, approvals, checks, commandViews, comparison, erpVsLms, examSteps, faqs, flows, guide, heroFacts, liveFeed, moduleGroups, rollout, sections, smartRules, videos, workspaces } from '../data/schoolSystem';
 import { openDemo, track } from '../utils/track';
 import s from '../styles/SchoolSystem.module.css';
 
@@ -102,11 +102,11 @@ export default function SchoolManagementSystem({ groups, total }) {
               </div>
               <dl className={s.facts}>{heroFacts.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
             </div>
-            <div className="mt-12"><CommandCenter /></div>
+            <div className="mt-12"><CommandCenter name="School command center" views={commandViews} approvals={approvals} feed={liveFeed} /></div>
           </div>
         </section>
 
-        <SectionNav />
+        <SectionNav sections={sections} />
 
         <section id="what-is" className={pad} aria-labelledby="what-title">
           <div className={wrap}>
@@ -141,7 +141,7 @@ export default function SchoolManagementSystem({ groups, total }) {
             <Ecosystem />
             <div className="mt-20 border-t border-slate-300 pt-14">
               <h3 className="mb-6 text-2xl font-black tracking-tight text-[#0b1736] md:text-3xl">Follow one piece of work across the school</h3>
-              <Flows />
+              <Flows flows={flows} />
             </div>
           </div>
         </section>
@@ -159,7 +159,7 @@ export default function SchoolManagementSystem({ groups, total }) {
             <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
               <LessonDemo />
               <div className="min-w-0">
-                <AiByRole />
+                <AiByRole groups={aiGroups} />
                 <Link href="/ai-school-management-software" className="btn-primary mt-6">Explore AI Capabilities <ArrowRight size={17} aria-hidden="true" /></Link>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function SchoolManagementSystem({ groups, total }) {
         <section id="examinations" className={`bg-[#101f47] ${pad}`} aria-labelledby="exam-title">
           <div className={wrap}>
             <Heading dark id="exam-title" title="Complete examination management, in thirteen steps" sub="Each step uses what the step before it recorded. Move through a full examination." className="mb-10" />
-            <ExamLifecycle />
+            <ExamLifecycle steps={examSteps} />
           </div>
         </section>
 
@@ -218,7 +218,7 @@ export default function SchoolManagementSystem({ groups, total }) {
         <section id="roles" className={`bg-[#f4f6fb] ${pad}`} aria-labelledby="roles-title">
           <div className={wrap}>
             <Heading id="roles-title" title="One platform. A dedicated workspace for every role." sub="Eighteen roles, eighteen different working days. Choose one to see its desktop screen and its phone." className="mb-8" />
-            <Workspaces />
+            <Workspaces workspaces={workspaces} start="coordinator" />
           </div>
         </section>
 
@@ -238,7 +238,7 @@ export default function SchoolManagementSystem({ groups, total }) {
         <section id="videos" className={`bg-[#071026] ${pad}`} aria-labelledby="videos-title">
           <div className={wrap}>
             <Heading dark id="videos-title" title="Watch EduBridge at work" sub="Recorded product demonstrations. Nothing loads from YouTube until you press play." className="mb-10" />
-            <Videos />
+            <Videos videos={videos} />
           </div>
         </section>
 

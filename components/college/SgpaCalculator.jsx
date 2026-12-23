@@ -70,10 +70,10 @@ export default function SgpaCalculator() {
                     {r.max[j] ? (
                       <input type="number" min="0" max={r.max[j]} value={marks[i][j]} disabled={absent[i]} onChange={(e) => set(i, j, e.target.value)} aria-label={`${r.name} ${['internal', 'external', 'practical'][j]} marks out of ${r.max[j]}`} className="w-16 rounded-lg border border-slate-200 px-2 py-1.5 text-center font-bold tabular-nums focus:border-indigo-500 focus:outline-none disabled:bg-slate-100" />
                     ) : <span className="text-slate-300">—</span>}
-                    {r.max[j] ? <small className="block text-[10px] text-slate-400">/ {r.max[j]}</small> : null}
+                    {r.max[j] ? <small className="block text-[10px] text-slate-600">/ {r.max[j]}</small> : null}
                   </td>
                 ))}
-                <td className="p-3 text-center font-black tabular-nums">{r.total}<small className="block text-[10px] font-semibold text-slate-400">/ {r.maxM}</small></td>
+                <td className="p-3 text-center font-black tabular-nums">{r.total}<small className="block text-[10px] font-semibold text-slate-600">/ {r.maxM}</small></td>
                 <td className="p-3 text-center"><span className={`inline-block min-w-[38px] rounded-full px-2 py-1 text-xs font-black ${r.status === 'pass' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}`}>{r.grade}</span><small className="block text-[10px] text-slate-500">{r.point} pts</small></td>
                 <td className="p-3 text-center"><input type="checkbox" checked={absent[i]} onChange={(e) => { const v = e.target.checked; setAbsent((a) => a.map((x, k) => (k === i ? v : x))); setBacklogs((b) => [...new Set([...b, ...failing])]); }} aria-label={`${r.name} absent`} className="h-4 w-4 accent-indigo-600" /></td>
               </tr>

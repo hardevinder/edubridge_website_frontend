@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
-import { videos } from '../../data/schoolSystem';
 import { track } from '../../utils/track';
 import s from '../../styles/SchoolSystem.module.css';
 
 const time = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 
 // The YouTube player loads only after a click. Thumbnails are local copies in public/images/school-system.
-export default function Videos() {
+export default function Videos({ videos }) {
   const [cur, setCur] = useState(videos[0]);
   const [play, setPlay] = useState(false);
   const start = (v) => { setCur(v); setPlay(true); track('video_play', { video_id: v.id, video_title: v.title }); };

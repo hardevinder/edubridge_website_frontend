@@ -2,12 +2,12 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { examSteps, pipeline } from '../../data/schoolSystem';
+import { pipeline } from '../../data/schoolSystem';
 import { Sample } from './ui';
 import s from '../../styles/SchoolSystem.module.css';
 
-// Thirteen exam steps on one track. All text is in the HTML; the slider only highlights.
-export function ExamLifecycle() {
+// Exam steps on one track. All text is in the HTML; the slider only highlights.
+export function ExamLifecycle({ steps: examSteps }) {
   const [i, setI] = useState(0);
   const [title, text, who, href, label] = examSteps[i];
   const go = (d) => setI((x) => Math.min(examSteps.length - 1, Math.max(0, x + d)));
