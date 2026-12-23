@@ -32,8 +32,8 @@ const ExamDaySimulator = dynamic(() => import('../components/invigilation/ExamDa
 const base = 'https://www.edubridgeerp.in';
 const path = '/exam-invigilation-management-software';
 const pageUrl = `${base}${path}`;
-const title = 'Exam Invigilation Management Software with AI | EduBridge ERP';
-const description = "Simplify exam invigilation with EduBridge ERP's AI-assisted duty allocation, teacher scheduling, seating plans, attendance, notifications and real-time dashboards.";
+const title = 'Exam Invigilation Management Software | EduBridge ERP';
+const description = "Simplify exam invigilation with EduBridge ERP's rule-based duty allocation, teacher scheduling, seating plans, attendance, notifications and real-time dashboards.";
 const ogImage = '/images/og-exam-invigilation.jpg';
 
 const schemas = [
@@ -112,7 +112,7 @@ export default function ExamInvigilationPage() {
         path={path}
         image={ogImage}
         keywords={[
-          'exam invigilation management software', 'AI exam invigilation management software', 'invigilator duty allocation software', 'examination duty management system',
+          'exam invigilation management software', 'rule-based exam invigilation software', 'invigilator duty allocation software', 'examination duty management system',
           'exam invigilator scheduling software', 'examination hall management software', 'exam seating arrangement software', 'invigilator attendance management system', 'examination duty roster software',
         ]}
       />
@@ -129,8 +129,8 @@ export default function ExamInvigilationPage() {
                   <Link href="/school-examination-management-software" className="hover:text-orange-800">Examination Management</Link> <span aria-hidden="true">/</span>{' '}
                   <span aria-current="page" className="text-slate-900">Invigilation</span>
                 </nav>
-                <h1 className="text-balance text-4xl font-black leading-[1.05] tracking-tight text-slate-950 md:text-5xl lg:text-[3.5rem]">AI-Powered Exam Invigilation Management Software</h1>
-                <p className="mt-5 text-xl font-bold leading-8 text-orange-800">Intelligent duty allocation. Seamless examination operations.</p>
+                <h1 className="text-balance text-4xl font-black leading-[1.05] tracking-tight text-slate-950 md:text-5xl lg:text-[3.5rem]">Exam Invigilation Management Software for Schools and Colleges</h1>
+                <p className="mt-5 text-xl font-bold leading-8 text-orange-800">Smart, rule-based duty allocation. Seamless examination operations.</p>
                 <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">Give every examination hall the right teacher, catch double bookings before they happen, and follow attendance and answer scripts from the first bell to the final handover.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <button type="button" onClick={() => demo('hero')} className="btn-primary"><CalendarCheck size={18} /> Book a free demo</button>
@@ -157,7 +157,7 @@ export default function ExamInvigilationPage() {
 
           <section id="ai-assignment" className="scroll-mt-20 bg-slate-950 py-16 md:py-24" aria-labelledby="ai-title">
             <div className={wrap}>
-              <Head id="ai-title" dark sub="Assisted assignment compares every available teacher with every hall, then explains its suggestion. Change a rule below and watch the list reorder.">AI-assisted invigilator assignment, with reasons you can check</Head>
+              <Head id="ai-title" dark sub="Assisted assignment compares every available teacher with every hall, then explains its suggestion. Change a rule below and watch the list reorder.">Smart, rule-based invigilator assignment, with reasons you can check</Head>
               <Reveal delay={0.05} className="mt-10"><AssignmentLab /></Reveal>
               <div className="mt-12 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
                 <div>
@@ -170,7 +170,7 @@ export default function ExamInvigilationPage() {
                   <h3 className="text-xl font-black text-white">Your team makes the decision</h3>
                   <p className="mt-3 leading-7 text-slate-300">The engine follows written scheduling rules. It does not score teachers, learn hidden preferences or publish anything by itself. The Examination Head can accept a suggestion, pick someone else or ignore it completely.</p>
                   <p className="mt-3 leading-7 text-slate-300">If there are too few eligible teachers, it says which halls are short. You can then ask for a best-possible plan that reports each rule it had to relax.</p>
-                  <button type="button" onClick={() => demo('ai')} className="btn-primary mt-6">Explore AI invigilation <ArrowRight size={17} /></button>
+                  <button type="button" onClick={() => demo('ai')} className="btn-primary mt-6">Explore smart invigilation <ArrowRight size={17} /></button>
                 </div>
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function ExamInvigilationPage() {
             <div className={`${wrap} grid gap-12 lg:grid-cols-[.9fr_1.1fr]`}>
               <div>
                 <Head id="connect-title" sub="Invigilation shares its students, staff and schedules with the rest of the ERP.">Connected to the rest of EduBridge</Head>
-                <figure className="mt-8"><LiteYouTube id="JGlX1PpvmOI" title="AI-powered exam seating and invigilator allocation" className="aspect-video w-full rounded-3xl" /><figcaption className="mt-3 text-sm leading-6 text-slate-600">Watch: exam seating and invigilator allocation in EduBridge.</figcaption></figure>
+                <figure className="mt-8"><LiteYouTube id="JGlX1PpvmOI" title="Exam seating and invigilator allocation" className="aspect-video w-full rounded-3xl" /><figcaption className="mt-3 text-sm leading-6 text-slate-600">Watch: exam seating and invigilator allocation in EduBridge.</figcaption></figure>
               </div>
               <ul className="self-start border-t border-slate-200">
                 {related.map(([href, label, text]) => <li key={href} className="border-b border-slate-200"><Link href={href} className="group flex items-center justify-between gap-4 py-3.5"><span><b className="block text-slate-950 group-hover:text-orange-800">{label}</b><span className="text-sm leading-6 text-slate-600">{text}</span></span><ArrowRight size={17} className="shrink-0 text-orange-700 transition group-hover:translate-x-1" aria-hidden="true" /></Link></li>)}

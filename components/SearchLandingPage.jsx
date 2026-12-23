@@ -30,7 +30,7 @@ const videoMeta = {
   },
   ObbbYkWbT5U: {
     title: 'Connected Examination Management Workflow',
-    description: 'See how EduBridge brings examination schedules, assessments, marks entry and performance analytics into one platform. This overview demonstrates AI-assisted seating plans with mobile seat assignments, invigilator tools for attendance and student verification, evaluation progress tracking, and customized, branded report cards.',
+    description: 'See how EduBridge brings examination schedules, assessments, marks entry and performance analytics into one platform. This overview demonstrates seating plans with mobile seat assignments, invigilator tools for attendance and student verification, evaluation progress tracking, and customized, branded report cards.',
     chapters: [
       { seconds: 0, time: '0:00', label: 'Examination planning and assessment schedules' },
       { seconds: 13, time: '0:13', label: 'Student and class performance insights' },
@@ -48,7 +48,7 @@ const videoMeta = {
     description: 'Create tests, scan handwritten answer sheets, review AI-assisted evaluation and publish detailed student results.',
   },
   JGlX1PpvmOI: {
-    title: 'AI-Powered Exam Seating & Invigilator Allocation',
+    title: 'Exam Seating & Invigilator Allocation',
     description: 'Build smart examination seating plans with room, student and invigilator workflows.',
   },
   '3VY6eYMfHro': {

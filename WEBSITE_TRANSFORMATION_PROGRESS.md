@@ -157,5 +157,5 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - Homepage: school/college switch in the hero, `HomeHigherEd` section after the proof points, new title.
 - Not in the ERP, so not claimed: SSR/AQAR generation, NAAC submission, evidence search, AI for accreditation, MoU module,
   donation ledger, hostel fees through the main fee ledger.
-- NAAC was still rolling out Basic Accreditation and Maturity-Based Graded Levels in December 2026. Review the note on the NAAC
+- As of December 2026, NAAC had not announced the launch of Basic Accreditation or Maturity-Based Graded Levels on its website. Review the note on the NAAC
   page when it launches.

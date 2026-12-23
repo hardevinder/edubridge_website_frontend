@@ -6,7 +6,7 @@ import HandoverBoard from './HandoverBoard';
 import { Phone, SampleTag, Tabs, panelProps } from './ui';
 
 const tabs = [
-  { id: 'duty', label: 'AI duty allocation', icon: Sparkles },
+  { id: 'duty', label: 'Smart duty allocation', icon: Sparkles },
   { id: 'seating', label: 'Seating plan', icon: LayoutGrid },
   { id: 'head', label: 'Examination Head', icon: LayoutDashboard },
   { id: 'phone', label: 'Teacher mobile', icon: Smartphone },
