@@ -264,6 +264,7 @@ export default function QuestionForgePage() {
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/ai-assessment-evaluation-school" className="btn-primary">Explore Smart Assessments <ArrowRight size={18} /></Link>
+                <Link href="/lms" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-50">See the full LMS</Link>
                 <Link href="/ai-school-management-software" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-slate-800 hover:border-orange-300 hover:text-orange-700">AI-Powered School ERP</Link>
               </div>
             </div>

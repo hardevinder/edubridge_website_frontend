@@ -111,6 +111,7 @@ const faqs = [
 const related = [
   ['/student-information-system-school', 'Student information system'],
   ['/school-fee-management-software', 'Fee management'],
+  ['/lms', 'AI-powered LMS'],
   ['/ai-assessment-evaluation-school', 'Smart assessment'],
   ['/exam-result-analysis-software', 'Exam result analysis'],
   ['/school-college-transport-management-software', 'Transport management'],

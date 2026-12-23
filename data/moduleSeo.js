@@ -21,6 +21,23 @@ export const moduleSeo = {
       { q: 'Can a closed visit be edited?', a: 'No. Once a visit is checked out or cancelled, its details can no longer be changed.' },
     ],
   },
+  'assignments': {
+    mainPage: { href: '/lms', label: 'See the full AI-powered LMS' },
+  },
+  'online-classes': {
+    mainPage: { href: '/lms', label: 'See the full AI-powered LMS' },
+  },
+  'digital-diary': {
+    mainPage: { href: '/lms', label: 'See the full AI-powered LMS' },
+  },
+  'syllabus-monitoring': {
+    canonicalPath: '/ai-syllabus-breakup-school',
+    mainPage: { href: '/ai-syllabus-breakup-school', label: 'See the full AI Syllabus Breakup overview' },
+  },
+  'lesson-plans': {
+    canonicalPath: '/ai-lesson-plan-generator-school',
+    mainPage: { href: '/ai-lesson-plan-generator-school', label: 'See the full AI Lesson Plan Generator overview' },
+  },
   invigilation: {
     canonicalPath: '/exam-invigilation-management-software',
     mainPage: { href: '/exam-invigilation-management-software', label: 'See the full Exam Invigilation Management Software overview' },

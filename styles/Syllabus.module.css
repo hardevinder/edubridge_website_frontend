@@ -1,0 +1,13 @@
+/* /ai-syllabus-breakup-school. The motif is the school year laid out as a wall planner. */
+/* No display here: the page's own hidden and md:grid classes decide that. */
+.year { grid-template-columns:repeat(12,minmax(0,1fr)); gap:3px; }
+.up { writing-mode:vertical-rl; transform:rotate(180deg); }
+.pop { animation:pop .35s cubic-bezier(.22,1,.36,1) both; }
+.bar { transition:width .45s cubic-bezier(.22,1,.36,1),background-color .3s; }
+@keyframes pop { from { opacity:0; transform:translateY(6px) } }
+.field { width:100%; min-height:48px; border-radius:.6rem; border:1px solid #94a3b8; background:#fff; padding:.55rem .75rem; font-weight:600; color:#0f172a; }
+.field:focus-visible { outline:3px solid #fb923c; outline-offset:1px; }
+.range { width:100%; height:44px; accent-color:#ea580c; }
+.scan { background-color:#fffdf5; background-image:repeating-linear-gradient(transparent 0 35px,#dbe6f3 35px 36px); }
+.hand { color:#1e3a8a; font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive; line-height:36px; }
+@media (prefers-reduced-motion:reduce) { .pop { animation:none } .bar { transition:none } }

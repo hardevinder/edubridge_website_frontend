@@ -1,0 +1,15 @@
+/* /college-examination-management-software. The motif is the examination cell's register: papers down, stages across. */
+.cell { position:relative; overflow:hidden; background:#e2e8f0; border-radius:4px; }
+.fill { position:absolute; inset:0; transform-origin:left; transition:transform .4s cubic-bezier(.22,1,.36,1); }
+.pop { animation:pop .35s cubic-bezier(.22,1,.36,1) both; }
+@keyframes pop { from { opacity:0; transform:translateY(6px) } }
+.bar { transition:width .4s cubic-bezier(.22,1,.36,1); }
+.range { width:100%; height:44px; accent-color:#ea580c; }
+.field { width:100%; min-height:46px; border-radius:.6rem; border:1px solid #94a3b8; background:#fff; padding:.45rem .7rem; font-weight:600; color:#0f172a; }
+.field:focus-visible { outline:3px solid #fb923c; outline-offset:1px; }
+.field[aria-invalid='true'] { border-color:#be123c; background:#fff1f2; }
+.sheet { background-color:#fffdf5; background-image:repeating-linear-gradient(transparent 0 33px,#dbe6f3 33px 34px); }
+.hand { color:#1e3a8a; font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive; line-height:34px; }
+.doc { background:#fff; color:#0f172a; box-shadow:0 24px 60px -24px rgb(2 6 23 / .45); }
+.serif { font-family:Georgia,'Times New Roman',serif; }
+@media (prefers-reduced-motion:reduce) { .pop { animation:none } .fill,.bar { transition:none } }

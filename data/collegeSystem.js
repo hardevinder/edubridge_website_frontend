@@ -74,7 +74,7 @@ export const examSteps = [
   ['Script collection', 'Scripts are counted against attendance before they leave the hall.', 'Invigilator', '/school-answer-script-management-software', 'Answer scripts'],
   ['Evaluator handover', 'Bundles are assigned to an evaluator, who accepts the count.', 'Exam cell', '/school-answer-script-management-software', 'Answer scripts'],
   ['Checking progress', 'See how many scripts are checked, and handle recheck requests.', 'Evaluator', '/school-answer-script-management-software', 'Answer scripts'],
-  ['Marks entry', 'Enter component marks in bulk. Absent papers and failed components are handled by the rules you set.', 'Faculty', '/school-exam-marks-entry-software', 'Marks entry'],
+  ['Semester marks', 'Enter component marks in bulk. Absent papers and failed components are handled by the rules you set.', 'Exam cell or HOD', '/college-examination-management-software', 'Semester marks'],
   ['Semester result', 'Publish grades to SGPA and CGPA. Failed papers open a backlog.', 'Exam cell', '/college-examination-management-software', 'Semester results'],
   ['Grade card and transcript', 'Generate semester grade cards and a consolidated transcript with credits and university details.', 'Exam cell', '/college-examination-management-software', 'Grade cards'],
   ['Analysis', 'Compare papers, programs and semesters, and follow up on weak areas.', 'HOD', '/exam-result-analysis-software', 'Result analysis'],

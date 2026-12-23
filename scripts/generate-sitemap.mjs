@@ -30,6 +30,9 @@ const listVideos = (videos) => videos.map((v) => ({
 const VIDEOS = {
   '/school-management-system': listVideos(systemVideos),
   '/college-erp': listVideos(collegeVideos),
+  '/ai-lesson-plan-generator-school': listVideos(systemVideos.filter((v) => v.id === '7OnB0fdPtGc')),
+  '/lms': listVideos(systemVideos.filter((v) => ['jX8am6fMDHk', '7OnB0fdPtGc', 'Mrq-GG5RZnQ'].includes(v.id))),
+  '/college-examination-management-software': listVideos(systemVideos.filter((v) => ['ObbbYkWbT5U', 'JGlX1PpvmOI', 'jX8am6fMDHk'].includes(v.id))),
   '/ai-chatbot': [
     {
       thumbnail: 'https://i.ytimg.com/vi/ql-z9fRsFmc/maxresdefault.jpg',

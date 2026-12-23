@@ -105,6 +105,8 @@ const related = [
   ['/teacher-performance-appraisal-software', 'Teacher performance appraisal'],
   ['/student-360-view', 'Student 360° view'],
   ['/school-substitution-management-software', 'Substitution management'],
+  ['/lms', 'AI-powered LMS'],
+  ['/ai-syllabus-breakup-school', 'AI syllabus breakup'],
   ['/ai-assessment-evaluation-school', 'Smart assessment'],
   ['/school-hr-payroll-software', 'HR & payroll'],
   ['/school-timetable-software', 'Timetable software'],
