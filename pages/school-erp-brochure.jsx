@@ -128,6 +128,7 @@ const faqs = [
 ];
 
 const related = [
+  ['School Management System Guide', '/school-management-system'],
   ['School Management Software', '/school-management-software'],
   ['All 108 modules', '/modules'],
   ['Features', '/features'],

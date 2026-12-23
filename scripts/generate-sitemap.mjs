@@ -19,8 +19,14 @@ const PAGES_DIR = join(ROOT, 'pages');
 const EXCLUDED_ROUTES = new Set(['/admin/fieldpro', '/dashboard', '/login', '/404', '/roles/accounts', '/roles/examination']);
 const EXCLUDED_DIRS = new Set(['api']);
 
+const { videos: systemVideos } = await import(pathToFileURL(join(ROOT, 'data/schoolSystem.js')).href);
+
 // Video entries for pages that embed a walkthrough video.
 const VIDEOS = {
+  '/school-management-system': systemVideos.map((v) => ({
+    thumbnail: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, title: v.title, description: v.text,
+    player: `https://www.youtube-nocookie.com/embed/${v.id}`, duration: v.sec, publication_date: v.date,
+  })),
   '/ai-chatbot': [
     {
       thumbnail: 'https://i.ytimg.com/vi/ql-z9fRsFmc/maxresdefault.jpg',

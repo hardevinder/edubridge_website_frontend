@@ -590,7 +590,7 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
               </Reveal>
             </div>
             <p className="mt-6 text-center text-sm font-semibold text-slate-600">
-              Planning timetables? See <Link href="/school-timetable-software" className="font-bold text-orange-700 hover:underline">school timetable software</Link> or <Link href="/college-timetable-software" className="font-bold text-orange-700 hover:underline">college timetable software</Link>.
+              New to school software? Read how a <Link href="/school-management-system" className="font-bold text-orange-700 hover:underline">school management system</Link> works. Planning timetables? See <Link href="/school-timetable-software" className="font-bold text-orange-700 hover:underline">school timetable software</Link> or <Link href="/college-timetable-software" className="font-bold text-orange-700 hover:underline">college timetable software</Link>.
             </p>
           </div>
         </section>
