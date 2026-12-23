@@ -5,6 +5,22 @@
 // title / description: exact <title> and meta description (replace the generated ones).
 // extraHighlights / faqs / videos: content moved here from a page that now redirects to this module.
 export const moduleSeo = {
+  // Reference detail for people who already know the product; /visitor-management is the main landing page.
+  'visitor-management': {
+    title: 'Visitor Management Module: Fields, Statuses & Access Rights',
+    description: 'Reference for the EduBridge Visitor Management module: what each visit records, the visit and approval statuses, and which roles can register, approve or view visitors.',
+    mainPage: { href: '/visitor-management', label: 'See the full Visitor Management System overview' },
+    extraHighlightsHeading: 'What the module records',
+    extraHighlights: [
+      'Visit statuses: Checked in, Inside, Checked out, Cancelled', 'Host response: Pending, Accepted, Declined', 'Visitor name, phone, gender, address, purpose and remarks',
+      'Host, department or linked student', 'ID type and number, with a photo kept for 30 days', 'Check-in, expected exit, meeting start, meeting end and check-out times',
+    ],
+    faqs: [
+      { q: 'Which roles can register a visitor?', a: 'Front-office and administrator accounts can register, edit, check out and cancel visitors. A host can respond to and manage only the visitors who came to meet them.' },
+      { q: 'What happens when a host declines?', a: 'The visit status changes to Cancelled and the decision is saved with its date and time. Reception sees the response against the visit.' },
+      { q: 'Can a closed visit be edited?', a: 'No. Once a visit is checked out or cancelled, its details can no longer be changed.' },
+    ],
+  },
   invigilation: {
     canonicalPath: '/exam-invigilation-management-software',
     mainPage: { href: '/exam-invigilation-management-software', label: 'See the full Exam Invigilation Management Software overview' },

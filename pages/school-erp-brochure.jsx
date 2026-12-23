@@ -57,7 +57,7 @@ const areas = [
   { icon: Boxes, title: 'Inventory management', page: 15, href: '/school-college-inventory-management-software', link: 'School inventory management software',
     text: 'Every department, lab, classroom and store keeps its own stock while one super admin sees it all: purchases with vendor and bill, issues, returns and transfers.' },
   { icon: DoorOpen, title: 'Visitor & gate management', page: 15, href: '/visitor-management', link: 'Visitor management',
-    text: 'Visitor entries with the host to meet, and gate passes approved in the system and verified at the gate by QR.' },
+    text: 'Visitor entries with the host to meet, and gate passes approved in the system and checked at the gate.' },
   { icon: Globe, title: 'School website management', page: 18, href: '/school-website', link: 'School website',
     text: 'A school website connected to the ERP, with department pages published from the ERP by authorised staff.' },
   { icon: LayoutDashboard, title: 'Analytics & management dashboards', page: 4, href: '/roles/principal', link: 'Principal command center',

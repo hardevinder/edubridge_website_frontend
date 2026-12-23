@@ -70,14 +70,6 @@ export const solutions = {
     bullets:['Online and offline assessment modes','AI question and assessment generation','AI-assisted evaluation with teacher override','Results connected to the ERP'],
     seo:'Online assessment and CBT software for schools and colleges with AI question generation, submissions, evaluation and analytics.'
   },
-  'visitor-management': {
-    title:'Visitor & Campus Entry Management', kicker:'Professional Campus Safety',
-    description:'Digitize visitor entry, host approvals, meetings, check-out and gate movement with searchable records, QR verification and printable documents.',
-    image:'/images/screenshots/visitor-management.png', imageAlt:'EduBridge visitor management system',
-    modules:['visitor-management','gate-pass','lost-found-discipline','document-vault'],
-    bullets:['Visitor check-in and host response','Meeting and checkout lifecycle','QR-ready gate workflows','Searchable campus entry records'],
-    seo:'Visitor management software for schools and colleges with host approvals, QR tokens, gate passes and campus entry records.'
-  },
   'school-website': {
     title:'School & College Website Solutions', kicker:'Your Public Digital Presence',
     description:'Create a modern, responsive website for your school or college and connect approved institutional content from EduBridge workflows.',
