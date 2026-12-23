@@ -83,7 +83,7 @@ export const roles = [
     'Dedicated Driver mobile role; designed primarily for mobile operation during trips.', true),
 
   r('front-office','Front Office','operations','Visitor, enquiry & campus entry desk','Handle enquiries and day-to-day campus entry workflows from a structured front-office dashboard.',
-    ['Front Office Dashboard','Enquiries and follow-ups','Visitor Check-In','ID proof / extraction workflow','Host selection and response','Meeting start/end','Visitor Check-Out','QR visitor token','Gate Pass creation','QR verification and OUT/IN movement','My Visitors for staff hosts','Registrations and admission handoff'],
+    ['Front Office Dashboard','Enquiries and follow-ups','Visitor Check-In','ID proof / extraction workflow','Host selection and response','Meeting start/end','Visitor Check-Out','Printable visitor pass','Gate Pass creation','Gate Pass lookup and OUT/IN movement','My Visitors for staff hosts','Registrations and admission handoff'],
     ['Professionalize the reception desk','Improve campus entry auditability','Connect enquiries to the admission pipeline'],
     ['admission-crm','visitor-management','gate-pass','registrations'],
     'Front Office is an explicitly supported mobile role in addition to responsive web workflows.', true),
@@ -112,8 +112,8 @@ export const roles = [
     ['student-health','student-360','document-vault'],
     'Responsive health workspace with authorized learner-facing views.'),
 
-  r('security','Security / Gate Operations','operations','Controlled campus movement','Support verified visitor and gate movement using digital records, QR checks and clear entry/exit status.',
-    ['Visitor verification context','Gate Pass lookup','QR verification','Student/staff OUT and IN movement','Visitor check-out support','Cancelled pass handling','Printable / auditable records'],
+  r('security','Security / Gate Operations','operations','Controlled campus movement','Support verified visitor and gate movement using digital records, pass lookup and clear entry/exit status.',
+    ['Visitor verification context','Gate Pass lookup by number or name','Student/staff OUT and IN movement','Visitor check-out support','Cancelled pass handling','Printable / auditable records'],
     ['Reduce handwritten gate registers','Improve movement traceability','Keep front office and security synchronized'],
     ['visitor-management','gate-pass','student-information-system'],
     'Mobile-friendly verification screens suitable for gate operations.'),

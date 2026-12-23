@@ -115,7 +115,7 @@ const chapters = [
     text: 'Resident students stay connected to the same ERP record as day scholars. Hostel charges are set as fee headings in programme or student fee structures, so receipts, dues and reminders follow automatically.',
     points: [
       'Hostel charges in the fee ledger, with receipts, dues and reminders',
-      'Gate passes approved in the system and verified by QR at the gate',
+      'Gate passes approved in the system and checked at the gate',
       'Visitor entries approved by the host',
       'Hostel stores and assets: furniture, linen and supplies tracked by location',
       'Circulars and push notifications for resident students',
@@ -243,7 +243,7 @@ const faqs = [
   { q: 'Can EduBridge ERP manage multiple departments and programmes?',
     a: 'Yes. The college is set up as Department › Programme › Batch › Semester › Paper, each department has an HOD workspace, and faculty are mapped to papers, batches and sections. Groups with several colleges or campuses can be managed with central visibility.' },
   { q: 'Does EduBridge ERP support hostel management?',
-    a: 'EduBridge connects resident students to the same ERP record: hostel charges as fee headings with receipts, dues and reminders, QR-verified gate passes, visitor approvals, hostel stores and assets, and notices for residents. Room and bed allocation and mess management vary by campus and are reviewed for your institution during the demo.' },
+    a: 'EduBridge connects resident students to the same ERP record: hostel charges as fee headings with receipts, dues and reminders, approved gate passes, visitor approvals, hostel stores and assets, and notices for residents. Room and bed allocation and mess management vary by campus and are reviewed for your institution during the demo.' },
   { q: 'Can nursing colleges use EduBridge ERP?',
     a: 'Yes. Nursing colleges are one of the institution types the brochure is designed for, and its sample screens use an illustrative nursing college with programmes such as B.Sc. Nursing, GNM, Post Basic B.Sc. and M.Sc. Nursing, clinical training fee heads and lecture-wise attendance.' },
   { q: 'Is EduBridge ERP suitable for engineering colleges?',
