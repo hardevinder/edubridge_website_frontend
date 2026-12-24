@@ -51,6 +51,7 @@ const groups = [
       ['College & University Exams', '/college-examination-management-software'],
       ['Inventory Management', '/school-college-inventory-management-software'],
       ['Visitor Management', '/visitor-management'],
+      ['EduBridge Smart Campus', '/smart-campus'],
     ],
   },
   {

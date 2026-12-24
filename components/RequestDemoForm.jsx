@@ -179,7 +179,7 @@ export default function RequestDemoForm({ onSuccess, defaultProduct = "", defaul
         <label htmlFor={`${idPrefix}-product`} className="mb-1 font-medium">Product Interest (Optional)</label>
         <select id={`${idPrefix}-product`} name="product" value={formData.product} onChange={handleChange} className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-slate-50">
           <option value="">Select product</option>
-          {["School ERP", "College ERP", "Admissions CRM", "WhatsApp Admission Marketing", "AI Website Chatbot", "EduBridge FieldPro", "Transport Management", "Examination Management", "LMS", "Other / Not sure"].map(product => <option key={product}>{product}</option>)}
+          {["School ERP", "College ERP", "Admissions CRM", "WhatsApp Admission Marketing", "AI Website Chatbot", "EduBridge FieldPro", "EduBridge Smart Campus", "Transport Management", "Examination Management", "LMS", "Other / Not sure"].map(product => <option key={product}>{product}</option>)}
         </select>
       </div>
       {/* Message (full width) */}

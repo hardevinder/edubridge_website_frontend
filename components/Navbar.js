@@ -33,6 +33,7 @@ const higherEd = [
 ];
 
 const popularModules = [
+  ['EduBridge Smart Campus', '/smart-campus'],
   ['Student 360° View', '/student-360-view'],
   ['Teacher 360° View', '/teacher-360-view'],
   ['School Timetable', '/school-timetable-software'],

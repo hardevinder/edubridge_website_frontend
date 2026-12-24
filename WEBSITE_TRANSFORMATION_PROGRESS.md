@@ -183,3 +183,9 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `/college-examination-management-software` rebuilt as the main page for college and university examinations. Copy and feature status in `data/collegeExam.js`, demos and result arithmetic in `components/collegeexam/`, styles in `styles/CollegeExam.module.css`.
 - Checked against the ERP code. Faculty marks entry (with locks and audit) and college semester results (components, credits, SGPA, backlogs, grade cards) are two separate tracks. Marks do not pass from one to the other, and faculty have no access to the second. Do not write copy that joins them.
 - The page has a "Not in EduBridge today" list. Update it when the ERP changes.
+
+## EduBridge Smart Campus page (2026-12-24)
+
+- `/smart-campus` added. Copy and feature status in `data/smartCampus.js`, demos in `components/smartcampus/`.
+- Checked against the ERP code. Student 360°, role-based access, teacher observations and the apps are live. No canteen code and no QR on student cards was found, so both carry "Scoped implementation" and stay out of the structured data (including their FAQs).
+- No "Coming Soon", countdowns, client names or pricing on this page.
