@@ -38,6 +38,7 @@ const groups = [
       ['College Timetable Software', '/college-timetable-software'],
       ['Teacher Performance & Appraisal', '/teacher-performance-appraisal-software'],
       ['AI Principal Command Center', '/roles/principal'],
+      ['Parent App for Schools', '/parent-app-for-schools'],
       ['Secure School Chat', '/secure-school-chat-app'],
       ['Task & Department Management', '/school-task-management-software'],
       ['Student Health & PE Records', '/health-physical-education-software'],

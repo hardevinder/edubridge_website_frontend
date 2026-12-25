@@ -50,6 +50,10 @@ export const moduleSeo = {
     canonicalPath: '/student-360-view',
     mainPage: { href: '/student-360-view', label: 'See the full Student 360° View overview' },
   },
+  'student-parent-app': {
+    canonicalPath: '/parent-app-for-schools',
+    mainPage: { href: '/parent-app-for-schools', label: 'Try the interactive Parent App demo' },
+  },
   'secure-chat': {
     canonicalPath: '/secure-school-chat-app',
     mainPage: { href: '/secure-school-chat-app', label: 'See the full Secure School Chat overview' },
