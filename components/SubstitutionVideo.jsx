@@ -28,7 +28,7 @@ export default function SubstitutionVideo() {
             <ul className="mt-5 space-y-4">
               {chapters.map(([seconds, time, label]) => <li key={seconds}><a href={`https://www.youtube.com/watch?v=jG-uM6xrF3s&t=${seconds}s`} className="text-sm font-semibold leading-6 text-orange-700 underline underline-offset-4">{time} — {label}</a></li>)}
             </ul>
-            <Link href="/school-substitution-management-software" className="mt-6 block border-t border-slate-200 pt-5 font-bold text-orange-700 underline underline-offset-4">Explore school substitution management software</Link>
+            <Link href="/teacher-substitution-management-software" className="mt-6 block border-t border-slate-200 pt-5 font-bold text-orange-700 underline underline-offset-4">Explore teacher substitution management software</Link>
           </div>
         </div>
       </div>

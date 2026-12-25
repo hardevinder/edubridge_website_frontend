@@ -1,0 +1,45 @@
+/* /branded-mobile-apps-for-schools-colleges. The page wears the visitor's own colours: --p and --s come from the brand they choose. */
+.page { --ink:#12161c; --main:var(--link); --mark:var(--s); }
+.brand { background:var(--p); color:var(--on); transition:background .5s ease; }
+.hero { position:relative; overflow:hidden; }
+.hero::before { content:""; position:absolute; right:-14%; bottom:-46%; width:min(1050px, 96vw); aspect-ratio:1; border-radius:50%; background:var(--s); transition:background .5s ease; }
+.swap { transition:background .35s ease, color .35s ease; }
+
+/* A phone, 292 px wide. Smaller copies use zoom, so text and spacing shrink together. */
+.phone { position:relative; zoom:var(--z, 1); width:312px; padding:10px; background:#0b0d10; border-radius:52px; box-shadow:inset 0 0 0 2px #4a4f57, inset 0 0 0 4px #000, 0 50px 70px -40px #000c, 0 18px 30px -14px #0006; }
+@media (max-width:359px) { .phone { zoom:calc(var(--z, 1) * .88); } }
+.android { border-radius:34px; box-shadow:inset 0 0 0 2px #6b6f76, 0 50px 70px -40px #000c, 0 18px 30px -14px #0006; }
+.phone::before, .phone::after { content:""; position:absolute; width:3px; border-radius:3px; background:#3a3e45; }
+.phone::before { left:-3px; top:128px; height:64px; }
+.phone::after { right:-3px; top:148px; height:88px; }
+.android::before { left:auto; right:-3px; top:112px; height:44px; }
+.screen { position:relative; display:flex; flex-direction:column; height:612px; overflow:hidden; border-radius:42px; background:var(--bg); color:var(--text); font-size:14px; line-height:1.4; isolation:isolate; }
+.android .screen { border-radius:25px; }
+.scroll { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+.scroll::-webkit-scrollbar { display:none; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px; }
+.android .card { border-radius:14px; }
+.fill { background:var(--p); color:var(--on); }
+.btn { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:6px; border-radius:12px; padding:0 14px; font-weight:800; background:var(--p); color:var(--on); }
+.soft { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:6px; border-radius:12px; padding:0 12px; font-weight:700; border:1px solid var(--line2); color:var(--text); }
+.icon { display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:23%; font-weight:900; letter-spacing:-.04em; transition:background .35s ease; }
+.android .icon.round { border-radius:50%; }
+.wall { background:radial-gradient(120% 70% at 20% 0%, var(--s) 0, transparent 55%), radial-gradient(110% 80% at 90% 100%, #ffffff55 0, transparent 50%), var(--p); }
+
+.in { animation:in .4s cubic-bezier(.2,.9,.3,1); }
+@keyframes in { from { opacity:0; transform:translateY(12px); } }
+.drop { animation:drop .55s cubic-bezier(.2,1.1,.35,1); }
+@keyframes drop { from { transform:translateY(-130%); } }
+.grow { animation:grow .7s cubic-bezier(.2,.9,.3,1.1); }
+@keyframes grow { from { transform:scale(.6); opacity:0; } }
+.float { animation:float 7s ease-in-out infinite; }
+.float.two { animation-delay:-3.5s; }
+@keyframes float { 50% { translate:0 -12px; } }
+.bus { offset-path:path("M18 118 C70 118 60 40 118 44 S190 96 262 30"); offset-rotate:0deg; animation:bus 14s linear infinite alternate; }
+@keyframes bus { from { offset-distance:4%; } to { offset-distance:92%; } }
+.dash { stroke-dasharray:6 7; animation:dash 1.6s linear infinite; }
+@keyframes dash { to { stroke-dashoffset:-26; } }
+.scan { animation:scan 1.5s ease-in-out infinite alternate; }
+@keyframes scan { from { top:12%; } to { top:86%; } }
+.viewer { width:100vw; max-width:none; height:100dvh; max-height:none; padding:0; border:0; }
+@media (prefers-reduced-motion: reduce) { .in, .drop, .grow, .float, .dash, .scan { animation:none; } .bus { animation:none; offset-distance:55%; } .brand, .hero::before, .swap, .icon { transition:none; } }

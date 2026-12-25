@@ -25,7 +25,7 @@ const sources = [
   { source: 'Campus events', spend: 24000, enquiries: 120, admissions: 12 },
 ];
 const money = amount => `₹${Math.round(amount).toLocaleString('en-IN')}`;
-const faqs = [...newCrmFaqs, ...crmFAQs.filter(([q]) => ['What is an admission CRM?', 'Does the admission CRM connect with the school or college ERP?', 'How does QR registration create admission leads?'].includes(q))];
+const faqs = [...newCrmFaqs, ...crmFAQs.filter(([q]) => ['What is an admission CRM?', 'Does the admission CRM connect with the school or college ERP?', 'How does QR registration create admission leads?', 'Is EduBridge Admission CRM for schools or colleges?', 'What is the difference between an admission CRM and admission management software?', 'Can management compare marketing source performance?', 'Do AI and email features need configuration?'].includes(q))];
 function Points({ items, dark = false }) {
   return <ul className="space-y-3">{items.map(item => <li key={item} className={`flex gap-2.5 text-sm leading-6 ${dark ? 'text-slate-300' : 'text-slate-600'}`}><Check size={17} className={`mt-1 shrink-0 ${dark ? 'text-teal-300' : 'text-violet-700'}`} />{item}</li>)}</ul>;
 }

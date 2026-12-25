@@ -1,0 +1,25 @@
+/* Two chairs and a table: cool classroom light, ink-teal evenings, terracotta for the person who is speaking. */
+@font-face { font-family: "PTM Hand"; src: url("/fonts/kalam.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.root { --main: #a83a1a; --ink: #14323b; --mark: #ffc46b; --ok: #1b6e52; --soft: #e4eef0; }
+.day { background: var(--soft); }
+.night { color: #fff; background: var(--ink); }
+.hand { font-family: "PTM Hand", "Segoe Print", "Bradley Hand", cursive; }
+.table { position: relative; isolation: isolate; }
+.table::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 46%; border-radius: 1.75rem 1.75rem .5rem .5rem; background: #c98b5c linear-gradient(180deg, #d79c6c, #b9764a); box-shadow: inset 0 3px 0 #ffffff55, 0 26px 40px -30px #14323b; }
+.paper { background: #fff; box-shadow: 0 22px 44px -24px #14323bb0, 0 1px 0 #14323b1f; }
+.lay { animation: lay .55s cubic-bezier(.2,.85,.25,1) both; }
+@keyframes lay { from { opacity: 0; transform: translateY(26px) rotate(-1.6deg); } }
+.say { position: relative; animation: say .4s ease-out both; }
+.say::after { content: ''; position: absolute; bottom: -9px; left: 26px; width: 18px; height: 18px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
+.right::after { left: auto; right: 26px; }
+@keyframes say { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+.grow { transition: width .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1); }
+.ruled { background-image: repeating-linear-gradient(transparent 0 27px, #14323b2e 27px 28px); line-height: 28px; }
+.beam { position: absolute; inset: 0 0 auto; height: 22%; background: linear-gradient(#ffc46b00, #ffc46b99); border-bottom: 3px solid #a83a1a; animation: beam 1.5s ease-in-out both; pointer-events: none; }
+@keyframes beam { from { transform: translateY(-100%); } to { transform: translateY(460%); } }
+.walk { stroke-dasharray: 6 10; animation: walk 1.8s linear infinite; }
+@keyframes walk { to { stroke-dashoffset: -32; } }
+.in { animation: in .35s ease-out both; }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } }
+.bar { scrollbar-width: thin; }
+@media (prefers-reduced-motion: reduce) { .lay, .say, .in, .walk { animation: none; } .beam { display: none; } .grow { transition: none; } }

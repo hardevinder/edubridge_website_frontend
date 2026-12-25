@@ -54,14 +54,6 @@ export const solutions = {
       'Convert to Admission creates ERP student record',
     ],
     seo: 'Admission CRM for schools and colleges: capture enquiries, assign counsellors, track follow-ups and convert every lead to admission. Book a free demo.',},
-  'mobile-app': {
-    title:'Institution-Branded iOS & Android Apps', kicker:'Your Institution in Every Pocket',
-    description:'Extend EduBridge through role-based mobile experiences carrying your institution name, logo and visual identity for students, parents, teachers and operational teams.',
-    image:'/images/screenshots/mobile-app.png', imageAlt:'Institution branded EduBridge mobile apps',
-    modules:['branded-mobile-apps','student-parent-app','teacher-app','operations-mobile-apps','live-bus-tracking','circulars-notifications'],
-    bullets:['Institution branding and identity','iOS and Android','Role-specific experiences','Push notifications and ERP-connected workflows'],
-    seo:'Institution-branded iOS and Android school and college apps for students, parents, teachers, drivers, staff and management workflows.'
-  },
   'cbt': {
     title:'Online Tests & Smart Assessments', kicker:'AI-Powered Assessment',
     description:'Create online or offline assessments, generate questions with AI, collect answers or scanned work and accelerate evaluation with teacher-controlled AI assistance.',

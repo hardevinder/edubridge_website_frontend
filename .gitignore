@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Runtime CMS content and uploads (edited on the server through /admin/fieldpro)
 /cms-content/
+
+# Site search index, rebuilt by every `npm run build`
+/public/search-index.json

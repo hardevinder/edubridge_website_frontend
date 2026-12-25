@@ -183,3 +183,136 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `/college-examination-management-software` rebuilt as the main page for college and university examinations. Copy and feature status in `data/collegeExam.js`, demos and result arithmetic in `components/collegeexam/`, styles in `styles/CollegeExam.module.css`.
 - Checked against the ERP code. Faculty marks entry (with locks and audit) and college semester results (components, credits, SGPA, backlogs, grade cards) are two separate tracks. Marks do not pass from one to the other, and faculty have no access to the second. Do not write copy that joins them.
 - The page has a "Not in EduBridge today" list. Update it when the ERP changes.
+
+## EduBridge Smart Campus page (2026-12-24)
+
+- `/smart-campus` added. Copy and feature status in `data/smartCampus.js`, demos in `components/smartcampus/`.
+- Checked against the ERP code. Student 360°, role-based access, teacher observations and the apps are live. No canteen code and no QR on student cards was found, so both carry "Scoped implementation" and stay out of the structured data (including their FAQs).
+- No "Coming Soon", countdowns, client names or pricing on this page.
+
+## Parent app page (2026-12-25)
+
+- `/parent-app-for-schools` rebuilt as a working demonstration. Copy, demo data and feature status in `data/parentApp.js`, demos in `components/parentapp/`, styles in `styles/ParentApp.module.css`.
+- One shared state (selected child, simulated payment, school brand and typed name) drives every phone on the page. It makes no network calls.
+- Checked against the app and ERP code. The top of `data/parentApp.js` lists what the app does not do; do not add those claims.
+- Canteen and QR card carry "Scoped implementation" and stay out of the structured data.
+- Run `npm run sitemap` after committing so lastmod is right.
+
+## Chatbot, WhatsApp and contact bar (2026-12-25)
+
+- Desktop chatbot is unchanged. Desktop gets a WhatsApp button at the bottom left.
+- Below 1024 px: `components/ChatWidget.jsx` adds small-screen styles to the chat widget, and `components/StickyMobileCTA.jsx` shows Call | WhatsApp | Book Demo at all times.
+- `--cta-h` in `globals.css` is the bar height. Anything fixed to the bottom should use it.
+
+## Library page (2026-12-25)
+
+- `/library` rebuilt around a working library desk. Copy, demo data and the list of features the ERP does not have are in `data/library.js`; the demo's rules are in `components/library/store.js`.
+- The main menu now links to `/library`, and `/modules/library` names it as canonical.
+- Run `npm run sitemap` after committing.
+
+## Report card designer page (2026-12-25)
+
+- `/custom-report-card-designer-school` rebuilt as a live studio. Copy, fictional students and the list of things the ERP does not do are in `data/reportCards.js`; sums and grades are in `components/reportcard/model.js`.
+- Cards are HTML and SVG at A4 size and shrink slightly when text is long. `public/downloads/report-cards/` holds PDFs printed from the page; remake them if a design changes.
+- `studio-in-view` (set on `<html>`) hides the desktop WhatsApp button and result-analyzer pill while the studio is on screen.
+- Fredoka and Source Serif 4 (open licence, OFL) are in `public/fonts/`.
+
+## Website search (December 2026)
+
+- Search button in the header on every public page, plus Ctrl+K / Cmd+K. Code: `components/search/`.
+- `scripts/build-search-index.mjs` runs after every `npm run build` (postbuild) and writes `public/search-index.json` from the finished pages, so new pages are included automatically. The file is git-ignored. Restart the site after the build, as usual.
+- Left out: login, dashboard, admin, API routes, noindex pages, pages whose canonical is another page, and `/privacy/*` (notices for one school's app).
+- Other names for pages, including Hindi and Punjabi, are in `data/searchTerms.js`. Only add words for things the product does.
+- Ranking is in `components/search/engine.js` and runs in a web worker with MiniSearch.
+- Analytics events: `search`, `search_no_results`, `search_result_click`. `demo_form_open` and `generate_lead` also carry `search_term` and `search_result_url` when a search result was opened earlier in the visit. Emails and long numbers are never sent.
+
+## Task and department management page (`/school-task-management-software`)
+
+- Page: `pages/school-task-management-software.jsx`. Sections: `components/tasks/`. Fictional records and wording: `data/departmentTasks.js`. Styles: `styles/Tasks.module.css`.
+- One reducer (`components/tasks/store.js`) feeds every section, so an assigned task shows on the board, dashboard, inbox, phones, charts and annual report. Nothing is saved or sent.
+- Demo only, and labelled so on the page: board view, submit/approve/return for ordinary tasks, side-by-side department table, on-time and monthly charts, "Done here", members and completed tasks in the annual report.
+- The entry in `seoLandingPages` stays, because other landing pages read it for their links.
+- Sample PDF: `public/downloads/department-annual-report-sample.pdf`, printed from the page's own print view. Print it again if the report layout or Science records change.
+- The desktop WhatsApp button steps aside over the demo controls below 1440px (`studio-in-view` class).
+
+## Health and physical education page (`/health-physical-education-software`)
+
+- Rebuilt as one shared demo (`components/healthpe/store.js`): dashboard, profile, five-step workflow, health card, sports register, calendar, roles, parent phone and reports all read the same fictional records in `data/healthPe.js`.
+- Notes on the page say what the ERP does today and what is only a demo. Do not remove them without checking the ERP.
+- Nothing entered on the page is stored or sent. Analytics events carry step, role and sport names only, never health values.
+- Sample PDF: `public/downloads/student-health-card-sample.pdf`. Share image: `public/images/og-health-pe.jpg`.
+- Photos in `public/images/health-pe/` are all CC0: track (rawpixel 5803558), shuttle (rawpixel 5914299); from Wikimedia Commons: chess (Gold-Silver Chess Set), field (Peak to Peak Charter School soccer field), football (Soccer ball on ground), basketball (Basketball hitting a basketball goal), hoop (Freestanding basketball net, Unsplash). No people are identifiable; student portraits are drawings.
+
+## Teacher performance and appraisal page (`/teacher-performance-appraisal-software`)
+
+- Rebuilt as an interactive demo: `data/appraisal.js` (14 fictional teachers), `components/appraisal/*`, `styles/Appraisal.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- `components/appraisal/store.js` uses the ERP's own scoring rules (weighted average over factors with evidence, provisional below 60% coverage, same-student growth). Every number on the page comes from the same monthly counts.
+- Sample PDF and share image are captured from the page: `public/downloads/teacher-appraisal-report-sample.pdf`, `public/images/og-teacher-appraisal.jpg`. Capture them again after changing the report or the hero.
+- Photos (Wikimedia Commons, no people): UNM Astrophysics blackboards (public domain), Osmania University classroom (CC0), Rows of Desks in Lecture Theatre (CC0), Writing-1209121 (CC0). Teacher portraits are drawn, because made-up scores must not be attached to real people.
+- Homepage section `components/appraisal/HomeAppraisalSection.jsx` gets its figures at build time.
+- Role pages now link modules to their main page (`canonicalPath` in `data/moduleSeo.js`).
+
+## Branded mobile apps page (December 2026)
+
+- New page `/branded-mobile-apps-for-schools-colleges`: `data/brandedApp.js`, `components/brandapp/`, `styles/BrandedApp.module.css`. One brand state (name, logo, two colours, icon, theme) dresses every phone and the page itself. The logo is read in the browser and never uploaded.
+- `/modules/branded-mobile-apps` and `/mobile-app` return HTTP 301 to it (`next.config.mjs`). The old `/mobile-app` page and its component were removed because they had the same subject. `data/moduleLinks.js` gives module cards the direct address.
+- Feature labels: "With app version 1.1" marks what is not in the published Android app. Update `data/brandedApp.js` when 1.1 is released.
+- Published apps were checked on both stores on 25 December 2026. No ratings or download counts are shown.
+- Homepage section `components/home/HomeBrandedApp.jsx`, menus, footer, search, brochures and related links point to the new page.
+
+## Report card pages merged (December 2026)
+
+- `/school-report-card-software` returns HTTP 301 to `/custom-report-card-designer-school`, which now covers both subjects. `/school-result-report-card-software` goes straight there too, so there is no chain.
+- Carried over after a check against the ERP: dynamic report cards, class and term formats, cloning, CBSE structure, promotion, signatures, the walkthrough video, the case study and four FAQs. Not carried over: "whole school in one PDF" (the limit is 250 cards) and automatic publishing to parents.
+
+## Certificate and document studio (`/school-certificate-generation-software`)
+
+- Rebuilt December 2026: `data/certificates.js`, `components/certificates/`, `styles/Certificates.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- "In the ERP", "Your own letter type" and "College web portal" labels follow a check of the ERP code. Do not claim bulk certificates or letters that fill in salary figures.
+- Sample PDFs in `public/downloads/certificates/` and `public/images/og-certificates.jpg` are captured from the page. Capture them again after changing a template.
+
+## College lecture attendance page (`/college-lecture-attendance-software`)
+
+- Rebuilt December 2026: `data/lectureAttendance.js` (verified facts at the top), `components/lectures/`, `styles/Lectures.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- Notes on the page separate the ERP from the demo. Do not remove them without checking the ERP.
+
+## Teacher substitution page (`/teacher-substitution-management-software`)
+
+- New December 2026: `data/substitution.js`, `components/cover/`, `styles/Cover.module.css`. `components/cover/engine.js` repeats the ERP's scoring rules and limits. It is a written rule, so never call it AI.
+- HTTP 301 from `/modules/teacher-substitution` and from the older `/school-substitution-management-software`, which had the same subject and was removed.
+
+## Online classes page (`/online-class-management-software`)
+
+- New December 2026: `data/onlineClasses.js`, `components/online/`, `styles/Online.module.css`. HTTP 301 from `/modules/online-classes`.
+- No real meeting is created and nothing is sent. Do not claim a Zoom partnership, an included Zoom plan, a timetable link, recurring classes or recordings inside the ERP.
+
+## Group of colleges page (`/group-of-colleges-management-software`)
+
+- Rebuilt December 2026: `data/collegeGroup.js` (verified facts at the top), `components/group/`, `styles/Group.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- `components/group/model.js` adds every figure up from 15 course records, so all levels agree. Change the course rows, never a total.
+- The dashboards, college comparison and group reports are labelled as demonstrations because the ERP has only a campus switcher with All Branches.
+- The enquiry step puts its optional answers in the message of the usual demo form.
+- Share images `og-teacher-substitution.jpg`, `og-online-classes.jpg` and `og-group-of-colleges.jpg` are captured from the pages.
+
+## Report builder page (`/school-college-report-builder-software`)
+
+- New December 2026: `data/reportBuilder.js` (verified facts and the report library), `components/reports/`, `styles/Reports.module.css`. HTTP 301 from `/modules/report-builder`; the module card links straight to the page.
+- The ERP screen named Report Builder is an unfinished layout editor and is not in its menu. The page sells the ready reports. The studio is labelled as a demonstration. Do not remove those labels.
+- `components/reports/data.js` makes the same fictional records every time. `engine.js` turns them into one table that the screen, PDF, Excel and CSV all use, so change the engine, never a figure.
+- `files.js` writes the PDF, Excel and CSV files itself, with no extra package. The PDF prints English letters only.
+- The share image `og-report-builder.jpg` is captured from the page.
+
+## Parent-teacher meeting page (`/parent-teacher-meeting-management-software`)
+
+- New December 2026: `data/ptm.js` (verified facts at the top), `components/ptm/`, `styles/Ptm.module.css`. HTTP 301 from `/modules/ptm`.
+- `components/ptm/model.js` makes the sample school. The command centre, register, reports and role views all count the same rows, so change a row rule, never a total.
+- AI reading of scanned forms is real in the ERP, but this page only plays back prepared results. Slot booking, parent screens, alerts on saving, online PTMs and changing a saved date are not in the ERP. Keep the notes on the page.
+- Share image `og-ptm.jpg` is captured from the page. `public/fonts/kalam.woff2` (Kalam, SIL Open Font License) is the handwriting. The people are drawn, because no freely licensed photograph of a real meeting was found.
+
+## One address per module (December 2026)
+
+- `data/moduleLinks.mjs` is the only list of modules that have their own product page (40 of 108). It makes the 301 redirects, removes the generic page from the build and the sitemap, and gives `moduleHref()` its answers. Never write `/modules/${slug}` by hand.
+- To move another module: add one line there, then `npm run build`, `npm run sitemap`, `npm run check:links`. Compare the two pages first, and move anything useful the old page alone had.
+- `npm run check:links` reads the finished build and fails on links that redirect or do not exist, redirect chains, wrong canonicals and wrong sitemap entries.
+- 68 modules keep their generic page. Parts of a bigger page (online fee payments, fee reports, leave, staff attendance, live bus tracking, transfer certificate, assignments, digital diary) stay separate because they answer their own search.
+- `components/AdmissionsCRMFeatures.jsx` is no longer shown anywhere. Four of its questions moved to `/admission-crm`.

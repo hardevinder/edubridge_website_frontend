@@ -28,7 +28,7 @@ const explore = [
   ['Features', '/features', 'Every capability in one place'],
   ['Pricing', '/pricing', 'Simple per-student pricing'],
   ['Case Studies', '/case-studies', 'Real workflows, end to end'],
-  ['Mobile Apps', '/mobile-app', 'Your school’s own app'],
+  ['Mobile Apps', '/branded-mobile-apps-for-schools-colleges', 'Your school’s own app'],
 ];
 
 function NextSteps() {

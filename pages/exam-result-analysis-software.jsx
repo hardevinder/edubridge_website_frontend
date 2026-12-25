@@ -80,8 +80,9 @@ const faqs = [
 ];
 
 const related = [
+  ['/school-college-report-builder-software', 'Report builder and management reports'],
   ['/school-exam-marks-entry-software', 'Marks entry'],
-  ['/school-report-card-software', 'Report card software'],
+  ['/custom-report-card-designer-school', 'Report card software'],
   ['/teacher-performance-appraisal-software', 'Teacher performance & appraisal'],
   ['/student-360-view', 'Student 360° view'],
   ['/school-examination-management-software', 'School exam management'],

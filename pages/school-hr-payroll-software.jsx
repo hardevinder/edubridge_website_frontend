@@ -100,12 +100,12 @@ const faqs = [
 ];
 
 const related = [
-  ['/school-substitution-management-software', 'Substitution management'],
+  ['/teacher-substitution-management-software', 'Substitution management'],
   ['/teacher-performance-appraisal-software', 'Teacher performance & appraisal'],
   ['/school-timetable-software', 'Timetable software'],
-  ['/school-certificate-generation-software', 'Relieving letters & pay certificates'],
+  ['/school-certificate-generation-software', 'Staff letters & payslip formats'],
   ['/modules/document-vault', 'Document vault'],
-  ['/mobile-app', 'Staff mobile app'],
+  ['/branded-mobile-apps-for-schools-colleges', 'Staff mobile app'],
 ];
 
 export default function HRPayrollPage() {
@@ -263,7 +263,7 @@ export default function HRPayrollPage() {
                     <p className="mt-1 text-slate-300">Absent teachers flow into substitution planning, and the same staff records power teacher performance, certificates and the document vault.</p>
                   </div>
                 </div>
-                <Link href="/school-substitution-management-software" className="hx-btn-light shrink-0">See substitution <ArrowRight size={18} /></Link>
+                <Link href="/teacher-substitution-management-software" className="hx-btn-light shrink-0">See substitution <ArrowRight size={18} /></Link>
               </Reveal>
             </div>
           </section>

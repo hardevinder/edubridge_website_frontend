@@ -14,7 +14,7 @@ const products = [
   ['/admission-crm', 'Admission CRM', 'Capture and follow up every school and college enquiry.'],
   ['/school-college-transport-management-software', 'Transport management', 'Live bus tracking, driver app and arrival alerts.'],
   ['/school-examination-management-software', 'Examination management', 'Date sheets, seating plans, invigilation and marks.'],
-  ['/school-report-card-software', 'Report card software', 'Dynamic, CBSE and custom report cards as PDFs.'],
+  ['/custom-report-card-designer-school', 'Report card software', 'Dynamic, CBSE and custom report cards as PDFs.'],
   ['/exam-result-analysis-software', 'Exam result analysis', 'Class, student, subject and teacher-wise analysis.'],
   ['/ai-school-management-software', 'AI-powered tools', 'Lesson plans, question papers and AI insights.'],
 ];

@@ -19,7 +19,7 @@ const areas = [
   {
     icon: ClipboardCheck, name: 'Examinations', who: 'Exam cell · Teachers · Parents',
     points: ['Date sheets, seating plans and invigilation duties', 'Marks entry with locking and answer-script tracking', 'Report cards in CBSE, state board or your own format', 'Subject, class and teacher-wise result analysis'],
-    links: [['/school-examination-management-software', 'Exam management'], ['/school-report-card-software', 'Report cards']],
+    links: [['/school-examination-management-software', 'Exam management'], ['/custom-report-card-designer-school', 'Report cards']],
   },
   {
     icon: Landmark, name: 'Fees', who: 'Accounts · Parents · Management',

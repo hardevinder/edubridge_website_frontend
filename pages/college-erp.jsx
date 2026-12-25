@@ -17,6 +17,7 @@ import { qualitySteps } from '../data/accreditation';
 import { aiGroups, approvals, basics, campus, collegeWorkspaces, commandViews, department, examSteps, finance, flows, guide, heroFacts, liveFeed, lms, newFaqs, research, sections, structure, videos, welfare, workspaces } from '../data/collegeSystem';
 import s from '../styles/SchoolSystem.module.css';
 import h from '../styles/HigherEd.module.css';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 // Separate chunks, server-rendered. Do not wrap these in <Suspense> (see pages/school-management-system.jsx).
 const AccreditationWorkspace = dynamic(() => import('../components/higher-ed/AccreditationWorkspace'));
@@ -54,7 +55,7 @@ const faqs = [
   { q: 'Is EduBridge AI-powered?', a: 'Yes. AI helps with question generation, lesson plans, assessments and evaluation of scanned answers, and management can ask questions over live college data. Faculty review academic output before it is published.' },
   { q: 'Can colleges collect fees online?', a: 'Yes. Students pay online through HDFC SmartGateway or PayU, receipts are generated automatically and dues are tracked.' },
   { q: 'Does it work for a group of colleges?', a: 'Yes. Several colleges or campuses can run on EduBridge with central management visibility and campus-level control.' },
-  { q: 'Do students and faculty get a mobile app?', a: 'Yes. Your college gets its own branded iOS and Android apps for students, faculty and staff.' },
+  { q: 'Do students and faculty get a mobile app?', a: 'Yes. Your college can have its own branded iOS and Android apps for shared features such as timetable, attendance, notices, fees and library. Hostel, placement and SGPA pages open in the web ERP.' },
   { q: 'How much does the college ERP cost?', a: 'Pricing depends on student strength and the number of campuses. Book a demo and we’ll send a quote for your college.' },
   ...newFaqs,
 ];
@@ -97,8 +98,7 @@ export async function getStaticProps() {
   // Imported here so the full catalog stays out of the browser bundle.
   const { collegeModuleGroups } = await import('../data/collegeErpModules');
   const { moduleMap } = await import('../data/moduleCatalog');
-  const { moduleSeo } = await import('../data/moduleSeo');
-  const href = (link) => (link.startsWith('/') ? link : moduleSeo[link]?.canonicalPath || `/modules/${link}`);
+  const href = (link) => (link.startsWith('/') ? link : moduleHref(link));
   const listed = collegeModuleGroups.map((g) => ({
     id: g.id, name: g.label, blurb: g.description, pages: [],
     // A module that lives on this very page gets no link.

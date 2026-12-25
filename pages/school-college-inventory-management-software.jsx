@@ -106,7 +106,7 @@ const faqs = [
 ];
 
 const related = [
-  ['/modules/library', 'Library management'],
+  ['/library', 'Library management'],
   ['/school-task-management-software', 'Task & department management'],
   ['/school-management-software', 'School management software'],
   ['/college-erp', 'College ERP'],

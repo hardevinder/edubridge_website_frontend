@@ -1,0 +1,27 @@
+/* /library: cloth-binding colours. --ink dark plum, --cloth burgundy, --tint its lightest tone, --brass for marks on dark. */
+.page { --ink:#260c17; --cloth:#7d1d3f; --tint:#f8f0f3; --brass:#e0ad4f; }
+.dark { background:var(--ink); color:#fff; }
+.tint { background:var(--tint); }
+.hero { background:radial-gradient(60% 80% at 85% 10%, #5a1a35 0, transparent 70%), var(--ink); color:#fff; }
+
+/* Shelf: every copy is a spine, a loan leaves a gap. */
+.shelf { display:flex; align-items:flex-end; gap:3px; border-bottom:10px solid #6e4a2c; padding:0 10px; height:var(--shelf-h,150px); overflow:hidden; box-shadow:0 10px 18px -12px rgba(38,12,23,.6); }
+.slot { position:relative; flex:1 1 0; min-width:0; max-width:44px; height:100%; padding:0; }
+.spine { position:absolute; inset:auto 0 0; border-radius:3px 3px 0 0; color:#fff; box-shadow:inset 3px 0 0 rgba(255,255,255,.16), inset -3px 0 0 rgba(0,0,0,.22); transition:transform .5s cubic-bezier(.3,.9,.3,1), opacity .3s ease; }
+.spine::before, .spine::after { content:''; position:absolute; left:0; right:0; height:2px; background:rgba(255,255,255,.5); }
+.spine::before { top:10px; }
+.spine::after { bottom:14px; }
+.spine span { position:absolute; inset:16px 0 20px; writing-mode:vertical-rl; transform:rotate(180deg); display:flex; align-items:center; justify-content:flex-start; overflow:hidden; white-space:nowrap; font-size:10px; font-weight:700; line-height:1; }
+.out .spine { transform:translateY(-115%); opacity:0; }
+.gap { position:absolute; inset:auto 0 0; height:55%; border:1.5px dashed rgba(38,12,23,.35); border-bottom:0; border-radius:3px 3px 0 0; opacity:0; transition:opacity .3s ease .2s; }
+.out .gap { opacity:1; }
+.onDark .gap { border-color:rgba(255,255,255,.4); }
+.slot:focus-visible { outline:3px solid var(--cloth); outline-offset:2px; }
+
+/* Catalogue card and date slip: the two paper objects the software replaces. */
+.card { background:#fffdf8; background-image:linear-gradient(90deg, transparent 3.4rem, #e9b7bd 3.4rem, #e9b7bd calc(3.4rem + 1px), transparent calc(3.4rem + 1px)), repeating-linear-gradient(#fffdf8 0 35px, #cfe0ea 35px 36px); line-height:36px; }
+.stamp { font-family:ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; letter-spacing:.02em; }
+.flash { animation:flash 1.8s ease-out; }
+@keyframes flash { 0% { background:#fbe7b9; } 100% { background:transparent; } }
+.bar { transition:width .5s ease; }
+@media (prefers-reduced-motion: reduce) { .spine, .gap, .bar { transition:none; } .flash { animation:none; background:#fdf3d9; } }

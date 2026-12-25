@@ -1,0 +1,14 @@
+/* A lecture hall: slate-teal board, chalk white, one highlighter. */
+.root { --main: #0b5563; --ink: #072f38; --mark: #d6f24a; --ok: #1b7f4b; --near: #a85a00; --short: #c2321f; }
+.hall { color: #fff; background: #072f38; background-image: radial-gradient(120% 90% at 85% 0%, #0f6474 0%, transparent 60%); }
+.desk { background: #e8f0ef; }
+.hl { background: linear-gradient(transparent 58%, var(--mark) 58% 92%, transparent 92%); color: inherit; }
+.hall .hl { background: none; color: var(--mark); }
+.grow { transition: width .5s cubic-bezier(.2,.8,.2,1), left .5s cubic-bezier(.2,.8,.2,1), height .5s; }
+.in { animation: in .4s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.range { width: 100%; height: 44px; accent-color: var(--mark); cursor: pointer; }
+.phone { width: min(320px, 100%); border: 9px solid #0d1b1f; border-radius: 38px; background: #fff; overflow: hidden; color: #0f1c20; }
+.print { position: absolute; left: -99999px; top: 0; width: 760px; background: #fff; color: #111; }
+@media print { .print { position: static; width: auto; } .print tr { break-inside: avoid; } }
+@media (prefers-reduced-motion: reduce) { .grow { transition: none; } .in { animation: none; } }

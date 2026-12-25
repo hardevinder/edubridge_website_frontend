@@ -65,7 +65,7 @@ const related = [
   ['/fieldpro', 'EduBridge FieldPro field apps'],
   ['/school-admission-management-software', 'School admission management software'],
   ['/ai-school-management-software', 'AI-powered school management software'],
-  ['/mobile-app', 'EduBridge mobile apps'],
+  ['/branded-mobile-apps-for-schools-colleges', 'EduBridge mobile apps'],
   ['/school-website', 'School website design'],
 ];
 

@@ -79,7 +79,9 @@ const related = [
   ['/school-fee-management-software', 'Fee management'],
   ['/school-examination-management-software', 'Exam management'],
   ['/school-timetable-software', 'School timetable software'],
+  ['/teacher-performance-appraisal-software', 'Teacher performance and appraisal'],
   ['/parent-app-for-schools', 'Parent app'],
+  ['/parent-teacher-meeting-management-software', 'Parent-teacher meetings'],
   ['/college-erp', 'College ERP'],
   ['/pricing', 'Pricing'],
   ['/how-to-choose-school-erp', 'How to choose a school ERP'],
@@ -190,7 +192,7 @@ export default function SchoolManagementSoftware() {
               </div>
               <div className="mt-6 grid gap-5 lg:grid-cols-3">
                 {[
-                  [Smartphone, 'Your school’s own app', 'Parents download an app with your school’s name and logo, not ours. Included in every plan.', '/mobile-app'],
+                  [Smartphone, 'Your school’s own app', 'Parents download an app with your school’s name and logo, not ours. Included in every plan.', '/branded-mobile-apps-for-schools-colleges'],
                   [BrainCircuit, 'AI that saves teachers time', 'Lesson plans, question papers, worksheets and assessments drafted from your syllabus. Teachers review before publishing.', '/ai-school-management-software'],
                   [Layers3, 'Student & Teacher 360°', 'Everything about a student or teacher on one screen, for the people allowed to see it.', '/student-360-view'],
                 ].map(([Icon, h, t, href]) => (

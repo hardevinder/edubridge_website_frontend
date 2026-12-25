@@ -19,6 +19,7 @@ import BrochureDownloadButton from '../components/brochure/BrochureDownloadButto
 import ModuleDirectory from '../components/brochure/ModuleDirectory';
 import { trackBrochure, trackBrochureOnce, openBrochureDemo } from '../components/brochure/brochureAnalytics';
 import { collegeErpBrochure as b, SITE_URL } from '../data/brochures';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 const path = b.landingPath;
 const url = `${SITE_URL}${path}`;
@@ -85,7 +86,7 @@ const chapters = [
       'Student fee ledger and history',
       'Daily and date-range collection reports, PDF and Excel exports',
     ],
-    links: [['Fee management module', '/modules/fee-management'], ['Fee reports & analytics', '/modules/fee-reports']],
+    links: [['Fee management module', '/school-fee-management-software'], ['Fee reports & analytics', '/modules/fee-reports']],
   },
   {
     id: 'attendance-exams', page: 8, page2: 10, icon: ClipboardCheck,
@@ -139,7 +140,7 @@ const chapters = [
       'HOD and department responsibilities, duties and tasks',
       'Faculty KPI and appraisal',
     ],
-    links: [['HR & payroll', '/school-hr-payroll-software'], ['Department & HOD management', '/modules/department-hod']],
+    links: [['HR & payroll', '/school-hr-payroll-software'], ['Department & HOD management', '/school-task-management-software']],
   },
   {
     id: 'mobile', page: 16, page2: 12, icon: MonitorSmartphone,
@@ -156,7 +157,7 @@ const chapters = [
       'Internal messaging between staff; department notices and public pages',
       'WhatsApp Business integration; email and SMS reminders',
     ],
-    links: [['Mobile apps', '/mobile-app'], ['Secure chat', '/secure-school-chat-app']],
+    links: [['Mobile apps', '/branded-mobile-apps-for-schools-colleges'], ['Secure chat', '/secure-school-chat-app']],
   },
   {
     id: 'ai', page: 17, icon: Sparkles,
@@ -283,11 +284,10 @@ const related = [
 export async function getStaticProps() {
   const { collegeModuleGroups } = await import('../data/collegeErpModules');
   const { moduleMap } = await import('../data/moduleCatalog');
-  const { moduleSeo } = await import('../data/moduleSeo');
   const href = (link) => {
     if (link.startsWith('/')) return link;
     if (!moduleMap[link]) throw new Error(`College brochure: unknown module slug "${link}"`);
-    return moduleSeo[link]?.canonicalPath || `/modules/${link}`;
+    return moduleHref(link);
   };
   const moduleGroups = collegeModuleGroups.map((g) => ({
     ...g,

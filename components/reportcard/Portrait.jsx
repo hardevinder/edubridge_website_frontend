@@ -1,0 +1,42 @@
+// Drawn sample portraits. No real child appears on this page.
+const faces = [{ hw: 25, hh: 27, cy: 66, body: 34, eye: 3.3 }, { hw: 24, hh: 28, cy: 65, body: 38, eye: 3 }, { hw: 23, hh: 29, cy: 67, body: 43, eye: 2.8 }, { hw: 22, hh: 30, cy: 67, body: 47, eye: 2.6 }, { hw: 21.5, hh: 30.5, cy: 67, body: 50, eye: 2.5 }];
+
+export default function Portrait({ look, name, className = '', style }) {
+  const { skin, hair, color, wrap, shirt, tie, blazer, bg, glasses, age, beard } = look;
+  const f = faces[age]; const { hw, hh, cy } = f; const top = cy - hh; const L = 60 - hw; const R = 60 + hw;
+  const covered = ['turban', 'patka', 'scarf'].includes(hair);
+  const cap = (drop) => `M${L - 2} ${cy + drop} C${L - 6} ${top - 3} ${48} ${top - 9} 61 ${top - 8} C${R - 4} ${top - 8} ${R + 6} ${top + 2} ${R + 2} ${cy + drop}`;
+  return (
+    <svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" className={className} style={style} role="img" aria-label={`Illustrated sample portrait of ${name}`}>
+      <rect width="120" height="150" fill={bg} /><ellipse cx="60" cy="62" rx="56" ry="60" fill="#fff" opacity=".35" />
+      {hair === 'long' && <path d={`${cap(0)} C${R + 8} ${cy + 26} ${R + 6} 116 ${R} 122 L${L} 122 C${L - 6} 116 ${L - 8} ${cy + 26} ${L - 2} ${cy} Z`} fill={color} />}
+      {hair === 'bob' && <path d={`${cap(0)} C${R + 9} ${cy + 18} ${R + 5} ${cy + hh} ${R - 3} ${cy + hh} L${L + 3} ${cy + hh} C${L - 5} ${cy + hh} ${L - 9} ${cy + 18} ${L - 2} ${cy} Z`} fill={color} />}
+      {hair === 'pigtails' && [L - 7, R + 7].map((x, i) => <g key={x}><ellipse cx={x} cy={cy + 10} rx="9" ry="17" fill={color} transform={`rotate(${i ? -12 : 12} ${x} ${cy})`} /><circle cx={i ? x - 3 : x + 3} cy={cy - 6} r="4" fill="#ef5b5b" /></g>)}
+      {hair === 'plait' && <g fill={color}><path d={`M${R - 2} ${cy} q10 14 4 24 q8 10 0 20 q6 9 -2 17 l-9 -2 q-2 -30 -2 -56z`} /><path d={`M${R + 1} ${cy + 57} l-8 -1 l2 -5 l7 1z`} fill={tie} /></g>}
+      {hair === 'curly' && [[L - 3, cy - 4, 11], [L - 6, cy + 11, 11], [L - 2, cy + 25, 9], [R + 3, cy - 4, 11], [R + 6, cy + 11, 11], [R + 2, cy + 25, 9], [46, top, 13], [60, top - 5, 14], [75, top, 13], [L + 1, top + 13, 12], [R - 1, top + 13, 12]].map(([x, y, r]) => <circle key={`${x}${y}`} cx={x} cy={y} r={r} fill={color} />)}
+      {hair === 'scarf' && <path d={`M60 ${top - 10} C${L - 16} ${top - 8} ${L - 12} ${cy + 20} ${L - 14} 122 L${R + 14} 122 C${R + 12} ${cy + 20} ${R + 16} ${top - 8} 60 ${top - 10}Z`} fill={wrap} />}
+      <path d={`M${60 - f.body} 152 C${60 - f.body} 122 ${50 - f.body / 4} 115 50 110 L70 110 C${70 + f.body / 4} 115 ${60 + f.body} 122 ${60 + f.body} 152Z`} fill={blazer || shirt} stroke="#0000001a" />
+      <path d={`M51 ${cy + hh - 8} L51 112 Q60 121 69 112 L69 ${cy + hh - 8}Z`} fill={skin} /><path d={`M51 ${cy + hh - 5} Q60 ${cy + hh + 6} 69 ${cy + hh - 5} L69 ${cy + hh - 1} Q60 ${cy + hh + 10} 51 ${cy + hh - 1}Z`} fill="#00000022" />
+      {blazer ? <><path d="M50 110 L60 124 L70 110 L76 116 L64 152 L56 152 L44 116Z" fill={shirt} /><path d="M50 109 L60 123 L52 128 L45 114Z M70 109 L60 123 L68 128 L75 114Z" fill={shirt} stroke="#0000001f" /></> : <path d="M50 109 L60 121 L51 128 L43 114Z M70 109 L60 121 L69 128 L77 114Z" fill={shirt} stroke="#00000026" />}
+      {tie && hair !== 'scarf' && <path d="M56 121 L64 121 L62.5 127 L66 146 L60 152 L54 146 L57.500 127Z" fill={tie} />}
+      {hair === 'scarf' && <path d={`M${L - 5} ${cy + hh - 8} Q60 ${cy + hh + 26} ${R + 5} ${cy + hh - 8} L${R + 13} 126 Q60 146 ${L - 13} 126Z`} fill={wrap} stroke="#00000014" />}
+      {!covered && [L, R].map((x) => <ellipse key={x} cx={x} cy={cy + 3} rx="4" ry="6" fill={skin} stroke="#00000014" />)}
+      <path d={`M${L} ${cy - 6} C${L} ${top} ${R} ${top} ${R} ${cy - 6} C${R + 1} ${cy + 12} ${R - 7} ${cy + hh} 60 ${cy + hh} C${L + 7} ${cy + hh} ${L - 1} ${cy + 12} ${L} ${cy - 6}Z`} fill={skin} />
+      {[60 - hw * 0.56, 60 + hw * 0.56].map((x) => <ellipse key={x} cx={x} cy={cy + 10} rx="5" ry="3.400" fill="#d9583f" opacity={age < 2 ? 0.26 : 0.13} />)}
+      {[60 - hw * 0.42, 60 + hw * 0.42].map((x, i) => <g key={x}><ellipse cx={x} cy={cy + 1} rx={f.eye + 1.300} ry={f.eye + 0.5} fill="#fff" /><circle cx={x} cy={cy + 1.200} r={f.eye - 0.2} fill="#2a1913" /><circle cx={x + 0.9} cy={cy + 0.1} r="0.9" fill="#fff" /><path d={`M${x - 5.500} ${cy - 6 + (i ? 0.7 : 1.300)} Q${x} ${cy - 9.500} ${x + 5.500} ${cy - 6 + (i ? 1.300 : 0.7)}`} stroke={color} strokeWidth="1.700" fill="none" strokeLinecap="round" /><path d={`M${x - f.eye - 1.500} ${cy + 0.4} Q${x} ${cy - f.eye - 0.8} ${x + f.eye + 1.500} ${cy + 0.4}`} stroke="#2a1913" strokeWidth="1" fill="none" /></g>)}
+      {beard && <path d={`M${L + 0.6} ${cy + 3} C${L + 2} ${cy + 14} ${L + 6} ${cy + 12} ${60 - hw * 0.4} ${cy + 11.5} Q60 ${cy + 8.5} ${60 + hw * 0.4} ${cy + 11.5} C${R - 6} ${cy + 12} ${R - 2} ${cy + 14} ${R - 0.6} ${cy + 3} C${R - 1} ${cy + 22} ${R - 8} ${cy + hh + 3} 60 ${cy + hh + 3} C${L + 8} ${cy + hh + 3} ${L + 1} ${cy + 22} ${L + 0.6} ${cy + 3}Z`} fill={color} opacity=".93" />}
+      <path d={`M59 ${cy + 5} q-1.800 5 1.600 5.300`} stroke="#00000040" strokeWidth="1.200" fill="none" strokeLinecap="round" />
+      <path d={`M${60 - hw * 0.33} ${cy + 15} Q60 ${cy + 23} ${60 + hw * 0.33} ${cy + 15} Q60 ${cy + 17.500} ${60 - hw * 0.33} ${cy + 15}Z`} fill={age < 2 ? '#fff' : '#a5483c'} stroke="#8f3a30" strokeWidth="1.100" strokeLinejoin="round" />
+      {glasses && <g fill="none" stroke="#1f2937" strokeWidth="1.500"><rect x={60 - hw * 0.42 - 7.500} y={cy - 5} width="15" height="12.500" rx="5" /><rect x={60 + hw * 0.42 - 7.500} y={cy - 5} width="15" height="12.500" rx="5" /><path d={`M${60 - hw * 0.42 + 7.500} ${cy} h${hw * 0.84 - 15} M${L} ${cy - 1} h2 M${R} ${cy - 1} h-2`} /></g>}
+      {['long', 'bob', 'plait', 'pigtails'].includes(hair) && <path d={`${cap(-4)} C${R - 3} ${top + 13} 72 ${top + 9} ${hair === 'bob' ? 60 : 58} ${top + 8} C48 ${top + 12} ${L + 4} ${top + 15} ${L - 2} ${cy - 4}Z`} fill={color} />}
+      {hair === 'bob' && <path d={`M${L + 1} ${cy - 9} Q60 ${top + 21} ${R - 1} ${cy - 9} L${R - 2} ${top + 8} L${L + 2} ${top + 8}Z`} fill={color} />}
+      {hair === 'curly' && <path d={`M${L} ${cy - 8} Q${L + 10} ${top + 13} 60 ${top + 11} Q${R - 10} ${top + 13} ${R} ${cy - 8} Q${R} ${top} 60 ${top - 4} Q${L} ${top} ${L} ${cy - 8}Z`} fill={color} />}
+      {hair === 'short' && <path d={`${cap(-6)} L${R - 1} ${cy - 9} Q${R - 5} ${top + 13} 60 ${top + 12} Q${L + 5} ${top + 13} ${L + 1} ${cy - 9}Z`} fill={color} />}
+      {hair === 'side' && <path d={`${cap(-6)} L${R - 1} ${cy - 9} Q${R - 2} ${top + 14} ${R - 9} ${top + 10} Q58 ${top + 17} ${L + 6} ${top + 10} Q${L + 2} ${top + 16} ${L + 1} ${cy - 9}Z`} fill={color} />}
+      {hair === 'quiff' && <path d={`M${L - 1} ${cy - 6} C${L - 5} ${top + 2} ${L + 3} ${top - 6} ${L + 12} ${top - 7} C52 ${top - 15} ${R - 2} ${top - 13} ${R + 1} ${top + 1} C${R + 4} ${top + 8} ${R + 2} ${cy - 8} ${R + 1} ${cy - 6} L${R - 1} ${cy - 10} Q${R - 4} ${top + 11} ${R - 12} ${top + 8} Q56 ${top + 13} ${L + 5} ${top + 10} Q${L + 2} ${top + 16} ${L + 1} ${cy - 10}Z`} fill={color} />}
+      {hair === 'turban' && <g><path d={`M${L - 5} ${cy - 5} C${L - 14} ${top - 6} ${L + 3} ${top - 21} 60 ${top - 22} C${R - 3} ${top - 21} ${R + 14} ${top - 6} ${R + 5} ${cy - 5} C${R - 2} ${top + 9} 70 ${top + 5} 60 ${top - 1} C50 ${top + 5} ${L + 2} ${top + 9} ${L - 5} ${cy - 5}Z`} fill={wrap} /><g stroke="#ffffff40" strokeWidth="1.300" fill="none"><path d={`M60 ${top - 1} C46 ${top - 5} ${L - 1} ${top + 3} ${L - 5} ${cy - 10}`} /><path d={`M62 ${top - 6} C46 ${top - 12} ${L} ${top - 6} ${L - 7} ${top + 9}`} /><path d={`M66 ${top - 11} C52 ${top - 19} ${L + 8} ${top - 13} ${L - 3} ${top}`} /><path d={`M60 ${top - 1} C74 ${top - 5} ${R + 1} ${top + 3} ${R + 5} ${cy - 10}`} /></g></g>}
+      {hair === 'patka' && <g><circle cx="60" cy={top - 9} r="9" fill={wrap} /><path d={`M${L - 2} ${cy - 7} C${L - 5} ${top - 4} 48 ${top - 9} 60 ${top - 9} C72 ${top - 9} ${R + 5} ${top - 4} ${R + 2} ${cy - 7} Q60 ${top + 3} ${L - 2} ${cy - 7}Z`} fill={wrap} /><path d={`M52 ${top - 4} Q60 ${top + 1} 68 ${top - 4}`} stroke="#ffffff66" strokeWidth="1.500" fill="none" /></g>}
+      {hair === 'scarf' && <path d={`M60 ${top - 10} C${L - 13} ${top - 7} ${L - 9} ${cy + 14} ${L + 2} ${cy + hh - 4} C${L - 4} ${cy + 6} ${L - 2} ${top + 9} 60 ${top + 6} C${R + 2} ${top + 9} ${R + 4} ${cy + 6} ${R - 2} ${cy + hh - 4} C${R + 9} ${cy + 14} ${R + 13} ${top - 7} 60 ${top - 10}Z`} fill={wrap} />}
+    </svg>
+  );
+}

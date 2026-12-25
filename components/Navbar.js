@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned, MessageCircle, FileText } from 'lucide-react';
 import DemoModal from './DemoModal';
+import SiteSearch from './search/SiteSearch';
 import { OPEN_DEMO_EVENT } from '../utils/track';
 import { trackBrochure } from './brochure/brochureAnalytics';
 import { brochureList } from '../data/brochures';
@@ -11,7 +12,7 @@ const solutions = [
   { title: 'College Management Software', href: '/college-erp', desc: 'Academic, administrative and campus workflows', icon: GraduationCap },
   { title: 'AI-Powered School Management Software', href: '/ai-school-management-software', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
   { title: 'Accounts & Fee Management', href: '/school-fee-management-software', desc: 'Collections, dues, reports and transport fees', icon: Wallet },
-  { title: 'Branded Mobile Apps', href: '/modules/branded-mobile-apps', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
+  { title: 'Branded Mobile Apps', href: '/branded-mobile-apps-for-schools-colleges', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
 ];
 
 // Admissions products, shown together as a strip under the two columns.
@@ -30,29 +31,36 @@ const higherEd = [
   ['Placements', '/college-placement-management-software'],
   ['Hostel', '/college-hostel-management-software'],
   ['Alumni & Convocation', '/college-alumni-management-software'],
+  ['Group of Colleges', '/group-of-colleges-management-software'],
 ];
 
 const popularModules = [
+  ['EduBridge Smart Campus', '/smart-campus'],
   ['Student 360° View', '/student-360-view'],
   ['Teacher 360° View', '/teacher-360-view'],
+  ['Teacher Performance & Appraisal', '/teacher-performance-appraisal-software'],
   ['School Timetable', '/school-timetable-software'],
   ['College Timetable', '/college-timetable-software'],
+  ['Report Builder & Analytics', '/school-college-report-builder-software'],
+  ['Teacher Substitution', '/teacher-substitution-management-software'],
+  ['Parent-Teacher Meetings', '/parent-teacher-meeting-management-software'],
   ['AI-Powered LMS', '/lms'],
+  ['Online Classes with Zoom', '/online-class-management-software'],
   ['Smart Assessments', '/ai-assessment-evaluation-school'],
   ['QuestionForge AI', '/questionforge'],
   ['Examination Management', '/roles/examination'],
   ['HOD & Department Management', '/roles/hod'],
   ['Exam Management', '/school-examination-management-software'],
   ['Exam Result Analysis', '/exam-result-analysis-software'],
-  ['Report Card Software', '/school-report-card-software'],
+  ['Report Card Software', '/custom-report-card-designer-school'],
   ['HR & Payroll', '/school-hr-payroll-software'],
   ['Transport Management', '/school-college-transport-management-software'],
   ['Live Bus Tracking', '/modules/live-bus-tracking'],
   ['Inventory Management', '/school-college-inventory-management-software'],
-  ['Library', '/modules/library'],
+  ['Library', '/library'],
+  ['Parent App', '/parent-app-for-schools'],
   ['Secure Chat', '/secure-school-chat-app'],
   ['Task & Department Management', '/school-task-management-software'],
-  ['Teacher Performance & Appraisal', '/teacher-performance-appraisal-software'],
   ['Health & Physical Education', '/health-physical-education-software'],
 ];
 
@@ -81,7 +89,7 @@ export default function Navbar() {
             <img src="/logo.png?v=3" alt="EduBridge ERP" className="h-11 w-auto" />
           </Link>
 
-          <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex">
             <div className="relative" onMouseEnter={() => setProductsOpen(true)} onMouseLeave={() => setProductsOpen(false)}>
               <button type="button" aria-expanded={productsOpen} aria-controls="platform-menu" onClick={() => setProductsOpen(!productsOpen)} onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className="nav-link flex items-center gap-1.5">Platform <ChevronDown size={16} /></button>
               <div id="platform-menu" onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className={`absolute -left-28 top-full w-[min(940px,calc(100vw-2rem))] whitespace-normal pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
@@ -145,19 +153,19 @@ export default function Navbar() {
             <Link href="/roles" className="nav-link">Solutions by Role</Link>
             <Link href="/features" className="nav-link">Features</Link>
             <Link href="/case-studies" className="nav-link">Case Studies</Link>
-            <Link href="/mobile-app" className="nav-link">Mobile Apps</Link>
+            <Link href="/branded-mobile-apps-for-schools-colleges" className="nav-link">Mobile Apps</Link>
             <Link href="/custom-report-card-designer-school" className="nav-link">Report Cards</Link>
             <Link href="/pricing" className="nav-link">Pricing</Link>
             <Link href="/contact" className="nav-link">Contact</Link>
           </nav>
 
-          <div className="hidden items-center gap-3 xl:flex">
-            <button onClick={() => setDemoOpen(true)} className="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600">Request Demo</button>
-          </div>
-
+          <div className="flex items-center gap-2">
+            <SiteSearch onOpen={() => { setMobileOpen(false); setProductsOpen(false); }} />
+            <button onClick={() => setDemoOpen(true)} className="hidden xl:block rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600">Request Demo</button>
           <button onClick={() => setMobileOpen(!mobileOpen)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-800 xl:hidden" aria-label="Open menu">
             {mobileOpen ? <X /> : <Menu />}
           </button>
+          </div>
         </div>
 
         {mobileOpen && (
@@ -194,10 +202,10 @@ export default function Navbar() {
                 ...higherEd.slice(1),
                 ['AI-Powered School Management Software', '/ai-school-management-software'],
                 ['QuestionForge AI', '/questionforge'],
-                ['Branded iOS & Android Apps', '/modules/branded-mobile-apps'],
+                ['Parent App', '/parent-app-for-schools'],
+                ['Branded iOS & Android Apps', '/branded-mobile-apps-for-schools-colleges'],
                 ['Health & Physical Education', '/health-physical-education-software'],
-                ['Mobile Apps', '/mobile-app'],
-                ['Custom Report Cards', '/custom-report-card-designer-school'],
+                ['Report Card Software & Designer', '/custom-report-card-designer-school'],
                 ['Features', '/features'],
                 ['Case Studies', '/case-studies'],
                 ['Pricing', '/pricing'],

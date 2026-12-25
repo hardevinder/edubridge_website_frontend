@@ -296,7 +296,6 @@ export const related = [
   ['/school-management-software', 'School ERP software and pricing', 'Modules, plans and what is included.'],
   ['/lms', 'Learning management system', 'Classes, assignments, tests and study material.'],
   ['/ai-syllabus-breakup-school', 'AI syllabus breakup', 'Turn a syllabus into units, periods and months.'],
-  ['/modules/syllabus-monitoring', 'Syllabus monitoring', 'Assign, approve and track the syllabus.'],
   ['/questionforge', 'QuestionForge AI', 'Build question papers from a blueprint.'],
   ['/modules/ai-assistant', 'AI assistant for school leaders', 'Ask questions and get answers from live data.'],
   ['/school-examination-management-software', 'Examination management', 'Date sheets, seating, marks and report cards.'],

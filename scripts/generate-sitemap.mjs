@@ -31,6 +31,8 @@ const VIDEOS = {
   '/school-management-system': listVideos(systemVideos),
   '/college-erp': listVideos(collegeVideos),
   '/ai-lesson-plan-generator-school': listVideos(systemVideos.filter((v) => v.id === '7OnB0fdPtGc')),
+  '/custom-report-card-designer-school': listVideos(systemVideos.filter((v) => v.id === 'Mrq-GG5RZnQ')),
+  '/teacher-substitution-management-software': listVideos(systemVideos.filter((v) => v.id === 'jG-uM6xrF3s')),
   '/lms': listVideos(systemVideos.filter((v) => ['jX8am6fMDHk', '7OnB0fdPtGc', 'Mrq-GG5RZnQ'].includes(v.id))),
   '/college-examination-management-software': listVideos(systemVideos.filter((v) => ['ObbbYkWbT5U', 'JGlX1PpvmOI', 'jX8am6fMDHk'].includes(v.id))),
   '/ai-chatbot': [
@@ -72,7 +74,7 @@ function dataImports(file) {
   const src = readFileSync(file, 'utf8');
   return [...src.matchAll(/from\s+['"]([^'"]*\/data\/[^'"]+)['"]/g)].map((m) => {
     const p = resolve(dirname(file), m[1]);
-    return p.endsWith('.js') ? p : `${p}.js`;
+    return /\.m?js$/.test(p) ? p : `${p}.js`;
   });
 }
 
@@ -107,9 +109,9 @@ const dynamicRoutes = [
   { prefix: '/locations', page: 'locations/[slug].jsx', data: 'data/locations.js', key: 'locations' },
   { prefix: '/blog', page: 'blog/[slug].jsx', data: 'data/articles.js', key: 'articles' },
 ];
-// Module pages whose canonical points at another page are not listed (only canonical URLs belong here).
-const { moduleSeo } = await import(pathToFileURL(join(ROOT, 'data/moduleSeo.js')).href);
-const nonCanonical = new Set(Object.entries(moduleSeo).filter(([, v]) => v.canonicalPath).map(([slug]) => `/modules/${slug}`));
+// Modules with their own product page redirect there, so only the product page is listed.
+const { movedModules } = await import(pathToFileURL(join(ROOT, 'data/moduleLinks.mjs')).href);
+const moved = new Set(Object.keys(movedModules).map((slug) => `/modules/${slug}`));
 
 for (const { prefix, page, data, key } of dynamicRoutes) {
   const pageFile = join(PAGES_DIR, page);
@@ -117,7 +119,7 @@ for (const { prefix, page, data, key } of dynamicRoutes) {
   const lastmod = lastCommitDate([pageFile, ...dataImports(pageFile)]);
   for (const item of mod[key]) {
     const route = `${prefix}/${item.slug}`;
-    if (!nonCanonical.has(route) && !EXCLUDED_ROUTES.has(route)) entries.push({ route, lastmod });
+    if (!moved.has(route) && !EXCLUDED_ROUTES.has(route)) entries.push({ route, lastmod });
   }
 }
 

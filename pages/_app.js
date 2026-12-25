@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import RouteLoadingIndicator from '../components/RouteLoadingIndicator';
+import ChatWidget from '../components/ChatWidget';
 import StickyMobileCTA from '../components/StickyMobileCTA';
 import { track } from '../utils/track';
 
@@ -53,7 +54,7 @@ export default function App({ Component, pageProps }) {
       {!isAdminPage && (
       <Link
         href="/cbse-analyzer"
-        className="fixed bottom-5 left-4 z-40 hidden rounded-full border border-orange-200 bg-white/95 px-4 py-2 text-xs font-bold text-orange-700 shadow-lg backdrop-blur transition hover:bg-orange-50 sm:block"
+        className="analyzer-pill fixed bottom-5 left-4 z-40 hidden rounded-full border border-orange-200 bg-white/95 px-4 py-2 text-xs font-bold text-orange-700 shadow-lg backdrop-blur transition hover:bg-orange-50 lg:block"
       >
         CBSE Result Analyzer
       </Link>
@@ -76,16 +77,7 @@ export default function App({ Component, pageProps }) {
         </>
       )}
 
-      {/* EduBridge AI Website Chatbot (our own product), as already running in production.
-          The widget key is public by design: it only identifies this website to the chat service. */}
-      {isProduction && !isAdminPage && (
-        <Script
-          id="edubridge-live-chat"
-          src="https://widget.edubridgeerp.in/widget.js"
-          data-widget-key="eb_23dab0abd50ab8ba994b78fda0b8b4f97e7d3300428b17c3"
-          strategy="lazyOnload"
-        />
-      )}
+      {isProduction && !isAdminPage && <ChatWidget />}
     </>
   );
 }

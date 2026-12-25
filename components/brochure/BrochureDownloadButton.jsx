@@ -12,7 +12,7 @@ export function DownloadNotice({ brochure, location, onClose }) {
     return () => clearTimeout(t);
   }, []);
   return (
-    <div role="status" className="fixed bottom-4 left-4 right-4 z-[90] mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-2xl shadow-slate-900/20 sm:left-auto sm:right-6 sm:mx-0">
+    <div role="status" className="fixed bottom-[calc(var(--cta-h,0px)+1rem)] left-4 right-4 z-[90] mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-2xl shadow-slate-900/20 sm:left-auto sm:right-6 sm:mx-0">
       <button type="button" onClick={onClose} className="absolute right-2 top-2 rounded-full p-1.5 text-slate-500 hover:bg-slate-100" aria-label="Dismiss message">
         <X size={16} />
       </button>

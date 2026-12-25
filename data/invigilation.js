@@ -148,7 +148,7 @@ export const related = [
   ['/school-attendance-management-software', 'Student Attendance Management', 'Daily attendance alongside examination attendance.'],
   ['/teacher-360-view', 'Teacher 360° View', 'Staff profile, responsibilities and academic work.'],
   ['/school-timetable-software', 'Timetable Management', 'Teaching periods for schools, with substitution.'],
-  ['/mobile-app', 'School Mobile Application', 'The app where teachers and students see duties and seats.'],
+  ['/branded-mobile-apps-for-schools-colleges', 'School Mobile Application', 'The app where teachers and students see duties and seats.'],
   ['/school-management-software', 'School ERP Software', 'Admissions, fees, academics and exams in one system.'],
   ['/college-erp', 'College ERP Software', 'Departments, semesters, faculty and examinations.'],
 ];

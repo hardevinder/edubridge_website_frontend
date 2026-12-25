@@ -14,6 +14,7 @@ import { schoolErpBrochure as brochure } from '../data/brochures';
 import { aiGroups, alsoUseful, approvals, checks, commandViews, comparison, erpVsLms, examSteps, faqs, flows, guide, heroFacts, liveFeed, moduleGroups, rollout, sections, smartRules, videos, workspaces } from '../data/schoolSystem';
 import { openDemo, track } from '../utils/track';
 import s from '../styles/SchoolSystem.module.css';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 // Separate chunks, server-rendered. Do not wrap these in <Suspense>: React then moves their HTML out of <main> into
 // hidden blocks that need JavaScript, so crawlers and no-JS readers lose the content.
@@ -63,14 +64,13 @@ const pad = 'py-16 md:py-24';
 export async function getStaticProps() {
   // Imported here so the full catalog stays out of the browser bundle.
   const { modules } = await import('../data/moduleCatalog');
-  const { moduleSeo } = await import('../data/moduleSeo');
   const bySlug = Object.fromEntries(modules.map((m) => [m.slug, m]));
   const listed = moduleGroups.flatMap((g) => g.slugs);
   if (listed.length !== modules.length || listed.some((x) => !bySlug[x])) throw new Error('data/schoolSystem.js moduleGroups must list every module in data/moduleCatalog.js exactly once');
   return {
     props: {
       total: modules.length,
-      groups: moduleGroups.map(({ slugs, ...g }) => ({ ...g, modules: slugs.map((x) => ({ title: bySlug[x].title, summary: bySlug[x].summary, href: moduleSeo[x]?.canonicalPath || `/modules/${x}` })) })),
+      groups: moduleGroups.map(({ slugs, ...g }) => ({ ...g, modules: slugs.map((x) => ({ title: bySlug[x].title, summary: bySlug[x].summary, href: moduleHref(x) })) })),
     },
   };
 }

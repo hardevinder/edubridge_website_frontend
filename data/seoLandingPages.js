@@ -25,93 +25,6 @@ const commonFaq = [
 ];
 
 export const seoLandingPages = {
-  // Used only for cross-links; the page itself is pages/school-substitution-management-software.jsx.
-  "school-substitution-management-software": {
-  "path": "/school-substitution-management-software",
-  "eyebrow": "Smart Substitution Management",
-  "title": "Teacher Substitution Management Software | EduBridge",
-  "h1": "Smart Teacher Substitution Management for Schools",
-  "description": "Arrange teacher substitutions in minutes: EduBridge finds free teachers, ranks them by subject fit, workload and fairness, alerts them on the app and hands over the lesson plan.",
-  "intro": "When a teacher is absent, coordinators need to arrange classroom cover with confidence. EduBridge Smart Substitution Management brings subject matching, timetable availability, teaching load and recent substitution history together, helping staff review recommended teachers before confirming a replacement.",
-  "audience": "Academic coordinators arranging daily cover, principals checking teacher availability and teachers receiving substitution duties.",
-  "coverageHeading": "From teacher absence to confirmed classroom cover",
-  "substitutionVideo": true,
-  "highlights": [
-    "Subject matching to help find a suitable replacement teacher",
-    "Timetable availability checks for the affected period",
-    "Current teaching load and recent substitution history considered together",
-    "Smart Pick recommendations with reasons for the selection",
-    "Visibility into why other teachers were excluded",
-    "Coordinator confirmation before assigning a substitute",
-    "Mobile notifications with class and period details",
-    "AI-assisted teacher availability checks for principals and daily substitution reports"
-  ],
-  "keywords": [
-    "school substitution management software",
-    "teacher substitution management",
-    "substitute teacher scheduling",
-    "school period arrangement software",
-    "teacher absence management",
-    "Smart Pick teacher substitution"
-  ],
-  "detailHeading": "How smart substitution management works",
-  "detailSections": [
-    {
-      "title": "1. Start with the absent teacher and period",
-      "text": "Identify the teacher absence and the affected date and periods. Use the existing timetable to review the class, subject and available staff for each replacement.",
-      "href": "/school-timetable-software",
-      "label": "Explore school timetable planning"
-    },
-    {
-      "title": "2. Review the Smart Pick recommendation",
-      "text": "Compare subject fit, timetable availability, current teaching load and recent substitution history. Smart Pick explains recommended choices and lets coordinators see why other teachers were excluded. The coordinator reviews the options and confirms the assignment.",
-      "href": "/modules/teacher-substitution",
-      "label": "Explore the substitution module"
-    },
-    {
-      "title": "3. Notify the selected teacher",
-      "text": "After confirmation, the selected teacher receives a mobile notification with class and period details. Teachers can review their substitution duties alongside their schedule.",
-      "href": "/modules/teacher-app",
-      "label": "Explore the teacher mobile app"
-    },
-    {
-      "title": "4. Review availability and daily coverage",
-      "text": "Principals can use AI to check teacher availability. Coordinators can generate daily substitution reports to review classroom cover and communicate arrangements.",
-      "href": "/roles/principal",
-      "label": "Explore principal workflows"
-    }
-  ],
-  "faqs": [
-    {
-      "q": "What is school substitution management software?",
-      "a": "It helps schools arrange replacement teachers when scheduled teachers are unavailable. EduBridge connects the absence, affected periods, substitute selection, notification and daily reporting workflow."
-    },
-    {
-      "q": "How does EduBridge Smart Pick recommend substitute teachers?",
-      "a": "Smart Pick considers subject matching, timetable availability, current teaching load and recent substitution history. Coordinators can review the recommendation reasons and why other teachers were excluded."
-    },
-    {
-      "q": "Are substitutes assigned without coordinator review?",
-      "a": "The coordinator reviews the available options and confirms the substitute assignment. Smart Pick supports that decision with recommendations and explanations."
-    },
-    {
-      "q": "How does a teacher know about a substitution assignment?",
-      "a": "Once the assignment is confirmed, the selected teacher receives a mobile notification with the class and period details."
-    },
-    {
-      "q": "Can principals check availability and coordinators generate reports?",
-      "a": "Yes. Principals can use AI to check teacher availability, while coordinators can generate daily substitution reports."
-    }
-  ],
-  "videos": []
-},
-  // Used only for cross-links; the page itself is pages/school-management-system.jsx.
-  'school-management-system': {
-    path: '/school-management-system',
-    eyebrow: 'School Management System',
-    title: 'AI-Powered School Management System in India | EduBridge',
-    h1: 'AI-Powered School Management System for Modern Schools',
-  },
   'school-college-transport-management-software': {
     path: '/school-college-transport-management-software',
     eyebrow: 'School Bus Tracking · Driver App · Parent App',
@@ -417,39 +330,6 @@ export const seoLandingPages = {
     ],
   },
 
-  'group-of-colleges-management-software': {
-    path:'/group-of-colleges-management-software', eyebrow:'Group of Colleges ERP',
-    title:'Group of Colleges ERP & LMS | Multi-Campus Software | EduBridge',
-    h1:'ERP + LMS Software for Groups of Colleges and Multi-Campus Institutions',
-    description:'Manage multiple colleges, branches and departments with connected ERP + LMS, role-based controls, admissions, fees, attendance, exams and college dashboards.',
-    intro:'A group of colleges needs consistent operations without losing the flexibility of individual campuses. EduBridge supports configurable institution and branch structures, departments, roles and academic workflows so authorized teams can work within their campus while management can obtain appropriate visibility across the organization.',
-    audience:'Education groups, societies and trusts operating multiple colleges, colleges with several branches and growing higher-education institutions.',
-    highlights:['Multiple college and branch structures with permission-based access','Separate academic departments, courses, subjects and faculty assignments','HOD, principal, institution administrator and group management roles','Campus-specific admissions, student and staff records','Lecture attendance, courses, LMS assignments and online classes','College-wise fees, payment records and pending dues','Semester examinations, results and academic reporting','Transport, hostels, library, placement and alumni workflows','Branded college student and staff mobile experiences','AI-assisted academic planning and assessments with human review'],
-    collegeSections:[{title:'Campus autonomy and central oversight',text:'Configure roles, branch assignments and departmental responsibility while keeping management access controlled.',bullets:['Branch-specific roles','Department assignments','Institution dashboards','Academic process consistency']},{title:'Teaching and administration together',text:'Serve each college with ERP operations and faculty/student learning tools.',bullets:['LMS and assignments','Lecture-wise attendance','Fee tracking','Examination workflows']}],
-    relatedSlugs:['college-erp-lms-software','college-lecture-attendance-software'],
-    keywords:['group of colleges ERP software','multi campus college ERP','multi college management software','institution management system','college group management software','multi branch college ERP LMS','education group ERP'],
-    faqs:[{q:'Can EduBridge manage more than one college?',a:'EduBridge supports multiple branches and configurable institutional structures. A demonstration can establish the campus-level permissions and reporting needed for your group.'},{q:'Can each college have its own departments and users?',a:'Yes. Institution, department and role setups can be configured for authorized staff and faculty.'},{q:'Can college groups use a shared LMS?',a:'The college ERP and LMS work in the same ecosystem while course, branch and user permissions are configurable.'},{q:'Can management view data for the whole group?',a:'Management visibility depends on the roles and institution structure configured during implementation; specific consolidated reports can be reviewed in a demo.'}], videos:[],
-  },
-  'college-lecture-attendance-software': {
-    contextLinks:[
-      { href:'/college-timetable-software', label:'College timetable software', text:'Faculty mark attendance against the lecture slots in their timetable for the day.' },
-      { href:'/college-erp', label:'EduBridge College ERP', text:'Programs, semesters, papers and faculty shared across attendance, timetable and exams.' },
-      { href:'/lms', label:'LMS for colleges', text:'Study material, assignments, tests and online classes for the same subjects.' },
-      { href:'/iqac-management-software', label:'IQAC management', text:'Meetings, audits, follow-ups and department evidence kept through the year.' },
-      { href:'/college-examination-management-software', label:'College examination management', text:'Semester exams, SGPA/CGPA and results for the same students and papers.' },
-    ],
-    path:'/college-lecture-attendance-software', eyebrow:'Lecture-Wise College Attendance',
-    title:'College Lecture Attendance Software & Student Progress | EduBridge',
-    h1:'Lecture-Wise Attendance Management Software for Colleges and Institutions',
-    description:'College lecture attendance software for faculty, subjects, courses and students. Track lecture-wise presence alongside assignments, examinations and progress reports.',
-    intro:'College attendance needs a lecture-level academic context, not just daily present or absent status. EduBridge supports faculty-led lecture-wise attendance with subject and student visibility, helping institutions follow class participation alongside other academic records, assignments and results.',
-    audience:'Colleges and institutes managing faculty-led lectures, subject-wise attendance and student academic follow-up.',
-    highlights:['Lecture-wise student attendance marking','Subject, class and faculty academic context','Attendance visibility for relevant users','Student attendance monitoring and reporting','Connected timetable and course structures','Attendance alongside LMS assignments and assessments','Academic dashboards and student progress visibility','Role-based faculty, HOD and administrator access'],
-    collegeSections:[{title:'Attendance as part of academic management',text:'Track lecture-level attendance in context of the taught subject, faculty and student academic journey.',bullets:['Lecture attendance','Student profiles','Subject-linked tracking','Progress visibility']}],
-    relatedSlugs:['college-erp-lms-software','group-of-colleges-management-software'],
-    keywords:['college lecture attendance software','lecture wise attendance management system','college attendance management system','subject wise attendance college','college student progress report software','faculty lecture attendance software'],
-    faqs:[{q:'What is lecture-wise attendance in college ERP?',a:'Lecture-wise attendance records student presence for individual teaching sessions rather than recording only a single daily status.'},{q:'Can lecturers mark subject-wise student attendance?',a:'EduBridge supports lecture and subject-context attendance workflows for the authorized faculty.'},{q:'Can attendance be connected to student performance?',a:'Attendance can be viewed with other academic information using role-based reporting and progress views.'}], videos:[],
-  },
   'ai-school-management-software': {
     detailHeading: 'What makes EduBridge an AI-powered school ERP in practice?',
     detailSections: [
@@ -462,7 +342,7 @@ export const seoLandingPages = {
       {
             "title": "Lesson Plan Assistance",
             "text": "Help teachers create and improve lesson-plan drafts using academic context while keeping the final plan editable and teacher-controlled.",
-            "href": "/modules/lesson-plans",
+            "href": "/ai-lesson-plan-generator-school",
             "label": "Explore lesson plans"
       },
       {
@@ -480,7 +360,7 @@ export const seoLandingPages = {
       {
             "title": "Academic Planning",
             "text": "Connect lesson plans, syllabus progress, assignments and academic records so AI assistance works around the school’s real teaching context.",
-            "href": "/modules/syllabus-monitoring",
+            "href": "/ai-syllabus-breakup-school",
             "label": "Explore syllabus monitoring"
       },
       {
@@ -653,63 +533,6 @@ export const seoLandingPages = {
     ],
     videos: [],
   },
-  'school-report-card-software': {
-    path: '/school-report-card-software',
-    eyebrow: 'Report Card Software',
-    title: 'Report Card Software: Dynamic, CBSE & Custom Report Cards | EduBridge',
-    h1: 'Dynamic Report Card Software for Schools and Colleges',
-    description:
-      'Generate dynamic report cards from marks, grades, attendance, co-scholastic areas and remarks. CBSE and custom formats, bulk PDFs, shared with parents. Book a demo.',
-    intro:
-      'Report cards should never be typed by hand. In EduBridge, report cards fill themselves from the marks, grades, attendance, co-scholastic grades and remarks already in the system. Each class and term can have its own format, CBSE or your own design, with your logo and signatures. Generate one student’s report card or the whole school’s in bulk as PDFs, and publish them to students and parents.',
-    audience: 'Principals, exam controllers, coordinators and class teachers in schools, colleges and groups of institutions.',
-    coverageHeading: 'Report cards that build themselves from your exam data.',
-    highlights: [
-      'Dynamic report cards filled automatically from marks and grades',
-      'A different format for each class, term or exam',
-      'CBSE-ready formats, and your own custom designs',
-      'Scholastic and co-scholastic sections on the same report card',
-      'Grades calculated from your grade schemes',
-      'Pen-paper, internal, oral, practical and graded subjects as separate components',
-      'Attendance, teacher remarks and promotion decisions included',
-      'School or college logo, session details and signatures',
-      'Visual report card designer to change layouts without coding',
-      'Individual and bulk report card PDFs',
-      'Report cards published to students and parents',
-      'Pre-primary, primary, senior classes and college marksheets with SGPA/CGPA',
-    ],
-    examKicker: 'How report cards work',
-    examHeading: 'From marks entry to published report card, with no retyping.',
-    examLabel: 'FEATURE',
-    examSections: [
-      { title: 'Dynamic report cards', text: 'Report cards pull marks, totals, grades, attendance and remarks straight from the exam records. When a mark is corrected, the report card is correct too.', bullets: ['Filled from exam data', 'Totals and grades calculated', 'Attendance and remarks', 'No manual typing'] },
-      { title: 'A format for every class and term', text: 'Pre-primary, primary and senior classes can each have their own layout, components and grading, and formats can be cloned and adjusted for the next term.', bullets: ['Class-wise formats', 'Term-wise layouts', 'Clone and adjust', 'Subject ordering'] },
-      { title: 'CBSE and board formats', text: 'Use CBSE-ready scholastic and co-scholastic report card formats, or set up the structure your board or institution follows.', bullets: ['CBSE-ready formats', 'Scholastic areas', 'Co-scholastic grades', 'Board-specific structures'] },
-      { title: 'Design it visually', text: 'Use the report card designer to change branding, fields, sections, grading scales and signatures without rebuilding the exam setup.', bullets: ['Logo and branding', 'Student profile fields', 'Grading scales', 'Signatures'] },
-      { title: 'Bulk PDFs and publishing', text: 'Generate report cards for one student, a section or the whole school in one go, print them, and publish them to students and parents.', bullets: ['Individual PDFs', 'Bulk PDFs', 'Print-ready output', 'Shared with parents'] },
-      { title: 'Results and analysis', text: 'The same marks give you result summaries, exports and class, subject, student and teacher-wise analysis.', bullets: ['Result summaries', 'Exports', 'Exam comparisons', 'Result analysis'] },
-    ],
-    examRelated: [
-      ['/custom-report-card-designer-school', 'Report card designer'],
-      ['/school-exam-marks-entry-software', 'Marks entry'],
-      ['/exam-result-analysis-software', 'Result analysis'],
-      ['/case-studies/custom-report-card-school', 'Report card case study'],
-      ['/school-examination-management-software', 'School exam management'],
-      ['/college-examination-management-software', 'College & university exams'],
-    ],
-    keywords: ['report card software', 'dynamic report card software', 'school report card software', 'CBSE report card software', 'report card generator', 'online report card system', 'result management software', 'college marksheet software'],
-    faqs: [
-      { q: 'What is a dynamic report card?', a: 'A report card that fills itself from the marks, grades, attendance and remarks already in the system, instead of being typed by hand. When data changes, the report card updates.' },
-      { q: 'Do you support CBSE report card formats?', a: 'Yes. CBSE-ready scholastic and co-scholastic formats are available, and other board or institution formats can be set up.' },
-      { q: 'Can different classes have different report cards?', a: 'Yes. Each class, term or exam can have its own layout, components and grading.' },
-      { q: 'Can report cards include co-scholastic grades, attendance and remarks?', a: 'Yes. Co-scholastic grades, attendance, teacher remarks and promotion decisions can all appear on the report card.' },
-      { q: 'Can we design our own report card?', a: 'Yes. The visual report card designer lets you change branding, fields, sections, grading scales and signatures.' },
-      { q: 'Can we print report cards for the whole school at once?', a: 'Yes. Report cards are generated as PDFs for one student, a section or the whole school in one go.' },
-      { q: 'Can parents see report cards online?', a: 'Yes. Report cards can be published to students and parents as well as printed.' },
-      { q: 'Does it work for colleges?', a: 'Yes. Colleges use the same system for result cards and marksheets in their own format.' },
-    ],
-    videos: ['Mrq-GG5RZnQ'],
-  },
   'school-admission-management-software': {
     path: '/school-admission-management-software',
     eyebrow: 'School Admission Management Software & AI Entrance Tests',
@@ -813,35 +636,6 @@ export const seoLandingPages = {
       { q: 'What does school timetable software manage?', a: 'It helps organize classes, sections, subjects, teachers and periods while making schedules easier to maintain and communicate across the institution.' },
       { q: 'Can EduBridge help when a teacher is unavailable?', a: 'Yes. EduBridge includes teacher-unavailability and period-arrangement workflows so authorized staff can manage day-to-day substitutions around the existing timetable.' },
       { q: 'Is timetable data connected with other academic modules?', a: 'Yes. Timetable information can work with shared class, subject and teacher data used across attendance, academic planning and related ERP workflows.' },
-      ...commonFaq,
-    ],
-    videos: [],
-  },
-  'parent-app-for-schools': {
-    path: '/parent-app-for-schools',
-    eyebrow: 'Parent App for Schools',
-    title: 'Parent App for Schools with Fees, Attendance & Updates | EduBridge ERP',
-    h1: 'A Parent App that Keeps Families Connected with Everyday School Information',
-    description:
-      'Give parents connected access to attendance, fees, academic updates, notices, transport information and school communication through EduBridge school parent-app workflows.',
-    intro:
-      'Parents should not need different apps or repeated phone calls to understand routine school information. EduBridge can bring relevant student, fee, attendance, academic, communication and transport information into a role-based parent experience connected directly with the institution’s ERP data.',
-    audience: 'Schools that want to improve parent communication and provide a connected digital experience around everyday student information.',
-    highlights: [
-      'Student attendance visibility for authorized parent accounts',
-      'Fee dues, payment information and related account visibility',
-      'Academic updates, homework, diary, notices and institutional communication',
-      'Exam, result and report-related information from connected ERP workflows',
-      'Transport information and journey-related notifications where configured',
-      'Quick institutional notifications without depending only on manual phone calls',
-      'Role-based access keeps each family connected with the appropriate student information',
-      'Branded mobile experience can align with the institution identity',
-    ],
-    keywords: ['parent app for schools', 'school parent app', 'school app for parents', 'parent communication app school', 'school fee attendance parent app', 'school ERP mobile app parents'],
-    faqs: [
-      { q: 'What information can a school parent app show?', a: 'Depending on configuration, a parent app can show attendance, fees, academic updates, notices, exam information, transport updates and other student-related information from the connected school system.' },
-      { q: 'Can parents receive transport or delay notifications?', a: 'Where transport workflows are configured, EduBridge can support journey-related notifications such as bus-arrival or delay updates for relevant students.' },
-      { q: 'Does the parent app use the same ERP data?', a: 'Yes. The goal is to surface authorized information from the connected EduBridge platform rather than maintain a separate disconnected parent database.' },
       ...commonFaq,
     ],
     videos: [],
@@ -1389,8 +1183,7 @@ export const seoLandingPages = {
     ["/exam-invigilation-management-software", "Invigilator allocation"],
     ["/school-answer-script-management-software", "Answer-script tracking"],
     ["/school-exam-marks-entry-software", "Marks entry"],
-    ["/school-report-card-software", "Report card software"],
-    ["/custom-report-card-designer-school", "Report card designer"],
+    ["/custom-report-card-designer-school", "Report card software"],
     ["/exam-result-analysis-software", "Result analysis"],
     ["/college-examination-management-software", "College & university exams"]
   ]
@@ -1466,10 +1259,10 @@ export const seoLandingPages = {
       ['/modules/employee-attendance', 'Staff attendance'],
       ['/modules/leave-management', 'Leave management'],
       ['/modules/holiday-teaching-days', 'Holidays and teaching days'],
-      ['/school-substitution-management-software', 'Substitution management'],
+      ['/teacher-substitution-management-software', 'Substitution management'],
       ['/teacher-performance-appraisal-software', 'Teacher performance & appraisal'],
       ['/modules/document-vault', 'Document vault'],
-      ['/school-certificate-generation-software', 'Relieving letters and pay certificates'],
+      ['/school-certificate-generation-software', 'Staff letters and payslips'],
     ],
     keywords: ['school HR software', 'school payroll software', 'HR and payroll software for schools', 'college HR payroll software', 'staff attendance management system for schools', 'leave management system for schools', 'payslip email software', 'teacher payroll software India', 'school payroll software with PF and TDS', 'staff attendance app for schools'],
     faqs: [
@@ -1482,178 +1275,6 @@ export const seoLandingPages = {
       { q: 'Does it work for both teaching and non-teaching staff?', a: 'Yes. Teachers, administrative staff and all other employees are managed in the same HR system.' },
       { q: 'Does it work for colleges?', a: 'Yes. Colleges use the same employee records, attendance, leave, holidays and payroll, organised by department.' },
       { q: 'Is HR and payroll included in the price?', a: 'Yes. EduBridge costs ₹10,000 per month for up to 1,000 students with all modules, including HR and payroll. Larger schools and groups get a custom quote.' },
-    ],
-    videos: [],
-  },
-  'school-certificate-generation-software': {
-    path: '/school-certificate-generation-software',
-    eyebrow: 'Certificates & Documents',
-    title: 'Certificate & TC Generation Software for Schools & Colleges | EduBridge',
-    h1: 'Generate Transfer Certificates, Bonafide, Fee and Staff Certificates in Your Own Branded Format',
-    description:
-      'Generate TCs, bonafide, fee and disciplinary certificates for students, and relieving letters and pay certificates for staff, in your branded format. Book a demo.',
-    intro:
-      'Typing certificates in Word wastes the office’s time and leads to mistakes. EduBridge generates every document from the records already in the system: transfer certificates, bonafide certificates, fee certificates and disciplinary documents for students, and relieving letters, pay certificates and responsibility certificates for staff. Each one uses your school or college’s branded format with logo and signatures, is generated as a PDF in seconds, and is recorded with its issue history.',
-    audience: 'Front office, accounts, HR, principals and administrators of schools, colleges and school groups.',
-    coverageHeading: 'Every certificate your office issues, generated from your records.',
-    highlights: [
-      'Transfer certificates (TC) filled from the student record',
-      'Bonafide certificates in seconds',
-      'Fee certificates from the student’s fee ledger',
-      'Disciplinary action notices and case documents',
-      'Relieving letters for employees',
-      'Pay certificates from payroll records',
-      'Staff appointment and responsibility certificates',
-      'Student ID cards from templates',
-      'Your branded format: logo, letterhead, signatures',
-      'Individual and bulk PDF generation',
-      'Issue history, cancellation and status for every document',
-      'Secure delivery to students and staff with acknowledgement',
-    ],
-    roleCardsKicker: 'Documents',
-    roleCardsHeading: 'Student and staff documents, all from one place.',
-    roleCards: [
-      ['Student documents', 'Issued by the front office and accounts.', [
-        'Transfer certificate (TC)',
-        'Bonafide certificate',
-        'Fee certificate',
-        'Disciplinary action notice and case PDF',
-        'Student ID card',
-      ]],
-      ['Employee documents', 'Issued by HR.', [
-        'Relieving letter',
-        'Pay certificate',
-        'Appointment and responsibility certificates',
-        'Payslips (from payroll)',
-        'Official letters issued to staff',
-      ]],
-      ['Control and delivery', 'Every document accounted for.', [
-        'Branded formats with logo and signatures',
-        'Issue history for every document',
-        'Cancellation with status kept',
-        'Secure download with acknowledgement',
-        'Documents stored in the document vault',
-      ]],
-    ],
-    examKicker: 'How it works',
-    examHeading: 'From record to signed, branded PDF in seconds.',
-    examLabel: 'FEATURE',
-    examSections: [
-      { title: 'Filled from your records', text: 'Student details, class, dates and fee figures come straight from the ERP, so there is no retyping and no mismatch with your records.', bullets: ['Student records', 'Fee ledger', 'Payroll records', 'No manual typing'] },
-      { title: 'Your branded format', text: 'Every certificate uses your school or college’s format with logo, letterhead and signatures, so documents look the same whoever issues them.', bullets: ['Logo and letterhead', 'Signatures', 'Consistent formats', 'Schools and colleges'] },
-      { title: 'One or many at once', text: 'Generate a single certificate at the counter, or bulk PDFs for a whole class, such as ID cards at the start of the session.', bullets: ['Individual PDFs', 'Bulk PDFs', 'Print-ready', 'ID card templates'] },
-      { title: 'Issue history and cancellation', text: 'Every document issued is recorded. A wrong certificate can be cancelled, and its status is kept for audits.', bullets: ['Issue records', 'Cancellation control', 'Status history', 'Audit trail'] },
-      { title: 'Secure delivery', text: 'Issue official documents directly to a student or staff member, who downloads them securely and acknowledges receipt. Documents can be revoked if needed.', bullets: ['Recipient-based issue', 'Secure download', 'Acknowledgement', 'Revocation'] },
-      { title: 'Stored and verified', text: 'Keep student and employee documents in the document vault, with verification status and access history.', bullets: ['Document vault', 'Verification', 'Access history', 'Student and staff files'] },
-    ],
-    examRelatedHeading: 'Related features',
-    examRelated: [
-      ['/modules/fee-certificate', 'Fee certificates'],
-      ['/modules/official-documents', 'Official document issuance'],
-      ['/modules/disciplinary-actions', 'Disciplinary actions'],
-      ['/modules/document-vault', 'Document vault'],
-      ['/school-hr-payroll-software', 'HR & payroll'],
-      ['/school-fee-management-software', 'Fee management'],
-    ],
-    keywords: ['transfer certificate software', 'TC generation software for schools', 'school certificate generation software', 'bonafide certificate generator', 'fee certificate for school', 'relieving letter generator', 'pay certificate format', 'college certificate management system'],
-    faqs: [
-      { q: 'Which certificates can EduBridge generate?', a: 'For students: transfer certificates, bonafide certificates, fee certificates, disciplinary notices and ID cards. For staff: relieving letters, pay certificates, appointment and responsibility certificates, and payslips.' },
-      { q: 'Can certificates use our school or college format?', a: 'Yes. Every certificate uses your branded format with logo, letterhead and signatures.' },
-      { q: 'How is a transfer certificate generated?', a: 'Select the student and the TC is filled from their record, then generated as a branded PDF and recorded in the issue history.' },
-      { q: 'Are fee certificates linked to fee records?', a: 'Yes. Fee certificates take their figures directly from the student’s fee ledger, so they always match what was paid.' },
-      { q: 'Can we generate relieving letters and pay certificates?', a: 'Yes. HR generates relieving letters and pay certificates from employee and payroll records in your format.' },
-      { q: 'Can we generate certificates in bulk?', a: 'Yes. Generate one document at the counter or bulk PDFs for a class, such as ID cards.' },
-      { q: 'What if a certificate is issued by mistake?', a: 'It can be cancelled by authorised staff. The cancellation and the document’s status stay in the history.' },
-      { q: 'Is it included in the price?', a: 'Yes. Certificates and documents are part of all modules in the ₹10,000 per month plan for up to 1,000 students.' },
-    ],
-    videos: [],
-  },
-  'teacher-performance-appraisal-software': {
-    contextLinks: [
-      { href: '/school-timetable-software', label: 'School timetable software', text: 'Classes taken as per the timetable and substitutions covered feed the performance score.' },
-      { href: '/college-timetable-software', label: 'College timetable software', text: 'Weekly faculty workload from lecture, lab and tutorial periods.' },
-      { href: '/school-substitution-management-software', label: 'Substitution management', text: 'Fair, recorded teacher covers.' },
-    ],
-    path: '/teacher-performance-appraisal-software',
-    eyebrow: 'Teacher Performance & Appraisal',
-    title: 'Teacher Performance Appraisal Software for Schools & Colleges | EduBridge',
-    h1: 'Teacher Performance Appraisal Software: Automatic Scores from Everyday Work',
-    description:
-      'Every teacher gets an automatic performance score from attendance, lesson plans, timetable, substitutions, exam duties, paper checking and activities. Fair appraisals. Book a demo.',
-    intro:
-      'Appraisals are hard when they rely on memory and impressions. EduBridge builds each employee’s performance record automatically, day after day, from the work they actually do in the system: attendance, lesson plans, classes taken as per the timetable, substitutions, co-curricular activities, examination duties and the quality of paper checking. Principals set the weightage for each factor, see monthly scores with the evidence behind them, and use AI insights and PDF reports to make appraisal decisions that are fair and easy to explain.',
-    audience: 'Principals, directors, management and HODs of schools, colleges and school groups who decide teacher and staff appraisals.',
-    coverageHeading: 'A performance score built from real work, not impressions.',
-    highlights: [
-      'Automatic performance scores for every teacher and employee',
-      'Built from day-to-day records, not one-off observations',
-      'Attendance and punctuality',
-      'Lesson plans and syllabus progress',
-      'Classes taken as per the timetable',
-      'Substitutions taken for absent colleagues',
-      'Co-curricular activities and duties',
-      'Examination and invigilation duties',
-      'Paper-checking quality',
-      'Weightage for each factor set by the institution',
-      'Monthly scores, team overview and evidence behind every score',
-      'AI insights and PDF reports for appraisal meetings',
-    ],
-    roleCardsKicker: 'What goes into the score',
-    roleCardsHeading: 'Every part of a teacher’s work counts, automatically.',
-    roleCardsIntro: 'Each factor comes from records staff already keep in EduBridge. You decide how much each one weighs.',
-    roleCards: [
-      ['Teaching', 'The core of the job.', [
-        'Classes taken as per the timetable',
-        'Lesson plans prepared and reviewed',
-        'Syllabus progress against plan',
-        'Diary and assignment activity',
-        'Class results in exams',
-      ]],
-      ['Reliability and duties', 'Showing up and stepping up.', [
-        'Attendance and punctuality',
-        'Substitutions taken',
-        'Examination and invigilation duties',
-        'Paper-checking quality',
-        'Responsibilities and appointments',
-      ]],
-      ['Beyond the classroom', 'The full contribution.', [
-        'Co-curricular activities',
-        'House, assembly and event duties',
-        'Achievements recorded during the year',
-        'Principal’s and HOD’s observations',
-        'Manual scores and special-day overrides where needed',
-      ]],
-    ],
-    examKicker: 'How it works',
-    examHeading: 'From daily records to a fair appraisal.',
-    examSections: [
-      { title: 'Set the factors and weightage', text: 'Choose which factors count and how much each one weighs, for example more weight for teaching and attendance, less for co-curricular work. Different institutions can set different weightage.', bullets: ['Configurable factors', 'Weightage per factor', 'Fits your appraisal policy', 'Change for next year'] },
-      { title: 'Scores build up automatically', text: 'As staff mark attendance, submit lesson plans, take classes and substitutions, do exam duties and check papers, the system records it. Nobody has to fill in a separate appraisal form.', bullets: ['Day-by-day records', 'No extra paperwork', 'Monthly scores', 'Evidence coverage'] },
-      { title: 'Add observations and exceptions', text: 'Principals and HODs add their own observations and manual scores, and override special days such as approved duty leave, so scores stay fair.', bullets: ['Principal and HOD observations', 'Manual scores', 'Special-day overrides', 'Achievements'] },
-      { title: 'Review with evidence', text: 'Open any score to see the records behind it: timetable, attendance, diaries, lesson plans and syllabus activity, duties and achievements.', bullets: ['Evidence behind scores', 'Team overview', 'Trends over months', 'Department views for HODs'] },
-      { title: 'AI insights', text: 'AI summarises each teacher’s strengths and areas to improve from their records, to prepare coaching conversations. The principal makes the decisions.', bullets: ['Strengths', 'Areas to improve', 'Coaching points', 'Principal decides'] },
-      { title: 'Appraisal reports', text: 'Download PDF performance reports for appraisal meetings, increments and promotions, with the year’s scores and evidence in one document.', bullets: ['PDF reports', 'Year-long record', 'Appraisal meetings', 'Increment decisions'] },
-    ],
-    examRelatedHeading: 'Related features',
-    examRelated: [
-      ['/teacher-360-view', 'Teacher 360° view'],
-      ['/roles/principal', 'AI Principal Command Center'],
-      ['/school-hr-payroll-software', 'HR & payroll'],
-      ['/school-substitution-management-software', 'Substitution management'],
-      ['/exam-result-analysis-software', 'Teacher-wise result analysis'],
-      ['/school-answer-script-management-software', 'Answer-script checking'],
-      ['/ai-lesson-plan-generator-school', 'Lesson plans'],
-    ],
-    keywords: ['teacher performance appraisal software', 'teacher appraisal system for schools', 'staff performance management system school', 'teacher evaluation software', 'teacher KPI software', 'college faculty appraisal software', 'employee performance score school'],
-    faqs: [
-      { q: 'How does EduBridge calculate a teacher’s performance score?', a: 'From records staff already keep in the system: attendance, lesson plans, classes taken as per the timetable, substitutions, co-curricular activities, exam duties and paper-checking quality. Each factor has a weightage set by the institution.' },
-      { q: 'Do teachers have to fill in appraisal forms?', a: 'No. Scores build up automatically from day-to-day work. Principals and HODs can add their own observations.' },
-      { q: 'Can we decide how much each factor counts?', a: 'Yes. The weightage for each factor is configurable, so the score follows your appraisal policy.' },
-      { q: 'Is it fair to teachers?', a: 'Scores are based on a whole year of records rather than one observation, every score shows the evidence behind it, and special days such as approved duty leave can be overridden.' },
-      { q: 'Can it be used for increments and promotions?', a: 'Yes. Monthly scores, evidence and PDF reports give management a clear, documented basis for appraisal, increment and promotion decisions.' },
-      { q: 'Does it work for non-teaching staff and colleges?', a: 'Yes. Schools and colleges use it for teaching staff and faculty, and the same records support other employees’ reviews.' },
-      { q: 'What does AI do in teacher appraisal?', a: 'AI summarises strengths and areas to improve from each teacher’s records, to help prepare coaching and appraisal conversations. The principal makes the decisions.' },
-      { q: 'Is it included in the price?', a: 'Yes. Teacher performance is part of all modules in the ₹10,000 per month plan for up to 1,000 students.' },
     ],
     videos: [],
   },
@@ -1839,7 +1460,7 @@ export const seoLandingPages = {
     ],
     examRelated: [
       ['/school-exam-marks-entry-software', 'Marks entry'],
-      ['/school-report-card-software', 'Report card software'],
+      ['/custom-report-card-designer-school', 'Report card software'],
       ['/teacher-performance-appraisal-software', 'Teacher performance & appraisal'],
       ['/cbse-analyzer', 'Free CBSE Result Analyzer'],
       ['/school-examination-management-software', 'School exam management'],

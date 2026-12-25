@@ -1,8 +1,5 @@
-import AdmissionsCRMFeatures from '../../components/AdmissionsCRMFeatures';
 import LiteYouTube from '../../components/LiteYouTube';
 import Link from 'next/link';
-import TransportVideo from '../../components/TransportVideo';
-import SubstitutionVideo from '../../components/SubstitutionVideo';
 import { ArrowRight, BarChart3, CheckCircle2, ChevronRight, FileText, Layers3, MonitorSmartphone, ShieldCheck, Sparkles, UsersRound } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -11,6 +8,7 @@ import BrochureCTA, { BrochurePairCTA } from '../../components/brochure/Brochure
 import SEOHead from '../../components/SEOHead';
 import { getCategory, moduleMap, modules } from '../../data/moduleCatalog';
 import { categoryExperience, deepDive } from '../../data/moduleDetailContent';
+import { moduleHref, movedModules } from '../../data/moduleLinks.mjs';
 import { moduleSeo } from '../../data/moduleSeo';
 
 const roleLinks = {
@@ -26,12 +24,12 @@ export default function ModuleDetail({ module, related, inCollegeBrochure = fals
   const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
   const schema = {
     '@context':'https://schema.org','@type':'SoftwareApplication',name:`EduBridge ${module.title}`,
-    applicationCategory:'EducationalApplication',operatingSystem:module.slug === 'admission-crm' ? 'Web, Android' : 'Web, iOS, Android',
+    applicationCategory:'EducationalApplication',operatingSystem:'Web, iOS, Android',
     description:module.summary,url:`https://www.edubridgeerp.in/modules/${module.slug}`,
     brand:{'@type':'Brand',name:'EduBridge ERP'}
   };
   return <div className="bg-white text-slate-800">
-    <SEOHead title={extra.title || `${module.title} for Schools & Colleges`} description={extra.description || `${module.summary} Explore capabilities, role workflows, controls, reports and connected EduBridge modules.`} path={`/modules/${module.slug}`} canonicalPath={extra.canonicalPath} keywords={[module.title,'school ERP','college ERP','education ERP', ...((module.eyebrow && module.eyebrow.includes('AI')) ? ['AI powered ERP'] : [])]} />
+    <SEOHead title={extra.title || `${module.title} for Schools & Colleges`} description={extra.description || `${module.summary} Explore capabilities, role workflows, controls, reports and connected EduBridge modules.`} path={`/modules/${module.slug}`} keywords={[module.title,'school ERP','college ERP','education ERP', ...((module.eyebrow && module.eyebrow.includes('AI')) ? ['AI powered ERP'] : [])]} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}} />
     {faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(faqSchema)}} />}
     <Navbar />
@@ -57,10 +55,6 @@ export default function ModuleDetail({ module, related, inCollegeBrochure = fals
         [ShieldCheck,'Governed access','Institution-scoped data & controls'],
       ].map(([Icon,label,value])=><div key={label} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-600 shadow-sm"><Icon size={19}/></span><div><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{label}</p><p className="mt-1 text-sm font-bold text-slate-900">{value}</p></div></div>)}</div></section>
 
-      {module.slug === 'admission-crm' && <AdmissionsCRMFeatures path="/modules/admission-crm" />}
-      {module.slug === 'transport-management' && <TransportVideo />}
-      {['teacher-substitution', 'timetable'].includes(module.slug) && <SubstitutionVideo />}
-
       {deep && <section className="py-16 md:py-24"><div className="mx-auto max-w-7xl px-5 md:px-8"><div className="mx-auto max-w-4xl text-center"><span className="brand-kicker">Feature depth</span><h2 className="mt-4 text-3xl font-black text-slate-950 md:text-5xl">{deep.title}</h2><p className="mt-5 text-lg leading-8 text-slate-600">{deep.intro}</p></div><div className="mt-12 grid gap-5 md:grid-cols-2">{deep.groups.map((group)=><div key={group.title} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm md:p-8"><h3 className="text-xl font-black text-slate-950">{group.title}</h3><div className="mt-5 space-y-3">{group.items.map(item=><p key={item} className="flex gap-3 text-sm leading-6 text-slate-600"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-orange-500"/><span>{item}</span></p>)}</div></div>)}</div></div></section>}
 
       <section className={`${deep?'bg-slate-50':'bg-white'} py-16 md:py-24`}><div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-2">
@@ -75,14 +69,14 @@ export default function ModuleDetail({ module, related, inCollegeBrochure = fals
       {extra.extraHighlights && <section className="py-16 md:py-24"><div className="mx-auto max-w-7xl px-5 md:px-8"><span className="brand-kicker">At a glance</span><h2 className="mt-3 text-3xl font-black text-slate-950 md:text-4xl">{extra.extraHighlightsHeading}</h2><div className="mt-8 grid gap-3 md:grid-cols-2">{extra.extraHighlights.map((x,i)=><div key={x} className="feature-row"><span>{String(i+1).padStart(2,'0')}</span><p>{x}</p></div>)}</div></div></section>}
       {extra.videos?.length > 0 && <section className="bg-slate-50 py-16 md:py-24"><div className="mx-auto max-w-3xl px-5 md:px-8">{extra.videos.map(v=><article key={v.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"><div className="aspect-video bg-slate-950"><LiteYouTube id={v.id} title={v.title} className="h-full w-full" /></div><div className="p-6"><h2 className="text-xl font-black text-slate-950">{v.title}</h2><p className="mt-3 text-sm leading-6 text-slate-600">{v.description}</p></div></article>)}</div></section>}
       {faqs.length > 0 && <section className="py-16 md:py-24"><div className="mx-auto max-w-5xl px-5 md:px-8"><div className="text-center"><span className="brand-kicker">FAQ</span><h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Questions institutions commonly ask</h2></div><div className="mt-10 space-y-4">{faqs.map(item=><div key={item.q} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7"><h3 className="text-lg font-black text-slate-950">{item.q}</h3><p className="mt-3 leading-7 text-slate-600">{item.a}</p></div>)}</div></div></section>}
-      {related.length > 0 && <section className="py-16 md:py-24"><div className="mx-auto max-w-7xl px-5 md:px-8"><div className="mb-8 flex items-end justify-between gap-4"><div><span className="brand-kicker">Connected platform</span><h2 className="mt-3 text-3xl font-black text-slate-950">Related modules</h2></div><Link href="/modules" className="hidden items-center gap-2 font-bold text-orange-600 md:flex">All modules <ArrowRight size={17}/></Link></div><div className="grid gap-4 md:grid-cols-3">{related.map(r=><Link key={r.slug} href={`/modules/${r.slug}`} className="group rounded-3xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg"><span className="text-xs font-bold uppercase tracking-wider text-orange-600">{r.eyebrow}</span><h3 className="mt-3 text-xl font-bold text-slate-950 group-hover:text-orange-600">{r.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{r.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-orange-600">View module <ArrowRight size={15}/></span></Link>)}</div></div></section>}
+      {related.length > 0 && <section className="py-16 md:py-24"><div className="mx-auto max-w-7xl px-5 md:px-8"><div className="mb-8 flex items-end justify-between gap-4"><div><span className="brand-kicker">Connected platform</span><h2 className="mt-3 text-3xl font-black text-slate-950">Related modules</h2></div><Link href="/modules" className="hidden items-center gap-2 font-bold text-orange-600 md:flex">All modules <ArrowRight size={17}/></Link></div><div className="grid gap-4 md:grid-cols-3">{related.map(r=><Link key={r.slug} href={moduleHref(r.slug)} className="group rounded-3xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-lg"><span className="text-xs font-bold uppercase tracking-wider text-orange-600">{r.eyebrow}</span><h3 className="mt-3 text-xl font-bold text-slate-950 group-hover:text-orange-600">{r.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{r.summary}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-orange-600">View module <ArrowRight size={15}/></span></Link>)}</div></div></section>}
       {inCollegeBrochure ? <BrochurePairCTA location="module_page" className="pb-16" heading="Read about this module in our product brochures" /> : <BrochureCTA location="module_page" className="pb-16" />}
       <FinalCTA />
     </main><Footer />
   </div>
 }
 
-export async function getStaticPaths(){ return { paths: modules.map((item)=>({params:{slug:item.slug}})), fallback:false }; }
+export async function getStaticPaths(){ return { paths: modules.filter((x)=>!movedModules[x.slug]).map((item)=>({params:{slug:item.slug}})), fallback:false }; }
 export async function getStaticProps({params}){ const module = moduleMap[params.slug]; const related = modules.filter((x)=>x.category===module.category && x.slug!==module.slug).slice(0,3);
   // Modules listed in the College ERP brochure offer both brochures; school-only modules keep the School ERP brochure.
   const { collegeModuleGroups } = await import('../../data/collegeErpModules');

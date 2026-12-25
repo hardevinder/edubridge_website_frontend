@@ -1,4 +1,5 @@
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
+import { moduleRedirects } from './data/moduleLinks.mjs';
 
 // Old URLs merged into a stronger page (permanent 308 redirects).
 const mergedPages = [
@@ -13,7 +14,7 @@ const mergedPages = [
   ['/best-ai-powered-school-erp-india', '/ai-school-management-software'],
   ['/best-school-college-erp-india', '/'],
   ['/college-erp-lms-software', '/college-erp'],
-  ['/school-result-report-card-software', '/school-report-card-software'],
+  ['/school-result-report-card-software', '/custom-report-card-designer-school'],
   ['/ai-student-performance-analysis-school', '/exam-result-analysis-software'],
 ];
 
@@ -29,6 +30,14 @@ const nextConfig = {
         destination: 'https://www.edubridgeerp.in/:path',
         permanent: true,
       },
+      // Modules with their own product page. The list is data/moduleLinks.mjs. 301 is asked for by name (permanent: true would send 308).
+      ...moduleRedirects,
+      // Older pages merged into a newer one.
+      ...[
+        ['/mobile-app', '/branded-mobile-apps-for-schools-colleges'],
+        ['/school-report-card-software', '/custom-report-card-designer-school'],
+        ['/school-substitution-management-software', '/teacher-substitution-management-software'],
+      ].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
       ...mergedPages.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },

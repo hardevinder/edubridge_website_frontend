@@ -83,7 +83,7 @@ const related = [
   ['/modules/internal-messaging', 'Internal staff messaging'],
   ['/parent-app-for-schools', 'Parent app'],
   ['/student-360-view', 'Student 360° view'],
-  ['/mobile-app', 'Mobile apps'],
+  ['/branded-mobile-apps-for-schools-colleges', 'Mobile apps'],
 ];
 
 export default function SecureChatPage() {

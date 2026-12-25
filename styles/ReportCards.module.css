@@ -1,0 +1,49 @@
+@font-face { font-family: "RC Fredoka"; src: url("/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "RC Serif"; src: url("/fonts/source-serif-4.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+/* The page looks like a drafting table: a cutting mat with paper on it. */
+.mat { color: #fff; background-color: #0f3f3a; background-image: linear-gradient(#ffffff1f 1px, transparent 1px), linear-gradient(90deg, #ffffff1f 1px, transparent 1px), linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
+.desk { background: #f1eee6; }
+.paper { box-shadow: 0 1px 1px #0003, 0 10px 22px -8px #0006, 0 34px 60px -26px #000a; }
+
+.sheet { position: relative; width: 100%; overflow: hidden; background: #fff; container-type: inline-size; }
+.scaler { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(tan(atan2(100cqw, var(--w)))); }
+.page { position: relative; overflow: hidden; background: #fff; color: #1b1b1b; line-height: 1.35; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page *, .page *::before, .page *::after { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fit { width: 100%; height: 100%; transform-origin: 0 0; }
+.sans { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+.serif { font-family: "RC Serif", Georgia, "Times New Roman", serif; }
+.round { font-family: "RC Fredoka", "Trebuchet MS", sans-serif; }
+.line::after, .double::after { content: ""; position: absolute; inset: 9px; pointer-events: none; border: 2px solid var(--a); }
+.double::after { border: 6px double var(--a); }
+
+/* Point to a region of the card from the customisation list. */
+.sheet [data-part] { outline: 3px solid transparent; outline-offset: 3px; transition: outline-color .25s, opacity .25s; }
+.sheet[data-hl="header"] [data-part="header"], .sheet[data-hl="student"] [data-part="student"], .sheet[data-hl="marks"] [data-part="marks"], .sheet[data-hl="grades"] [data-part="grades"], .sheet[data-hl="cosch"] [data-part="cosch"], .sheet[data-hl="chart"] [data-part="chart"], .sheet[data-hl="attendance"] [data-part="attendance"], .sheet[data-hl="remarks"] [data-part="remarks"], .sheet[data-hl="signs"] [data-part="signs"] { outline-color: #e8590c; background-color: #fff0e2; }
+
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #17211f; }
+.viewer::backdrop { background: #000a; }
+.panel { width: 100vw; max-width: none; max-height: 78dvh; margin: auto 0 0; padding: 0; border: 0; border-radius: 22px 22px 0 0; background: #fff; }
+.panel::backdrop { background: #0006; }
+
+.hero1, .hero2, .hero3 { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.hero1 { transform: rotate(-7deg); } .hero2 { transform: rotate(1.5deg); } .hero3 { transform: rotate(7deg); }
+.hero1:hover, .hero2:hover, .hero3:hover, .hero1:focus-within, .hero2:focus-within, .hero3:focus-within { transform: rotate(0) scale(1.05); z-index: 5; }
+@keyframes drop { from { opacity: .001; transform: translateY(-46px) rotate(4deg) scale(1.07); } }
+.drop { animation: drop .8s cubic-bezier(.2, .9, .25, 1) backwards; }
+.scroll { scrollbar-width: thin; scrollbar-color: #9aa9a6 transparent; }
+.range { accent-color: #c2410c; }
+
+.print { position: absolute; left: -99999px; top: 0; }
+@media print {
+  .print { position: static; left: auto; }
+  .print .page { width: 100%; page-break-inside: avoid; break-inside: avoid; page-break-after: avoid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop { animation: none; }
+  .page *, .hero1, .hero2, .hero3 { transition: none !important; }
+}
+
+/* Paper to editable design */
+.scan { filter: grayscale(1) sepia(.28) contrast(.86) brightness(1.03); }
+.blocks [data-part] { position: relative; outline: 2px dashed #c2570c; outline-offset: 3px; background-color: #fff3e8; }

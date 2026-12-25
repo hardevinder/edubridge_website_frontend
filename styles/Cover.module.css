@@ -1,0 +1,15 @@
+/* The staffroom notice board: plum, paper white, a yellow marker. A gap is always hatched. */
+.root { --main: #8a1c55; --ink: #32091f; --mark: #ffd84a; --gap: #b3261e; --done: #17734a; }
+.wall { color: #fff; background: #32091f; background-image: linear-gradient(115deg, #5d1239 0%, transparent 55%), repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 44px); }
+.paper { background: #f8eef3; }
+.gap { background: repeating-linear-gradient(-45deg, #ffe3df 0 9px, #fff 9px 18px); box-shadow: inset 0 0 0 2px var(--gap); color: #7a140e; }
+.done { background: #d9f3e5; box-shadow: inset 0 0 0 2px var(--done); color: #0b3f28; }
+.draft { background: #fff3bf; box-shadow: inset 0 0 0 2px #8a6400; color: #493500; }
+.cell { transition: background-color .35s, box-shadow .35s; }
+.in { animation: in .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.grow { transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.phone { width: min(320px, 100%); border: 9px solid #1b0a13; border-radius: 38px; background: #fff; overflow: hidden; color: #1d1016; }
+.print { position: absolute; left: -99999px; top: 0; width: 760px; background: #fff; color: #111; }
+@media print { .print { position: static; width: auto; } .print tr { break-inside: avoid; } }
+@media (prefers-reduced-motion: reduce) { .grow, .cell { transition: none; } .in { animation: none; } }
