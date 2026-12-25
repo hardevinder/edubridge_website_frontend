@@ -31,6 +31,8 @@ const VIDEOS = {
   '/school-management-system': listVideos(systemVideos),
   '/college-erp': listVideos(collegeVideos),
   '/ai-lesson-plan-generator-school': listVideos(systemVideos.filter((v) => v.id === '7OnB0fdPtGc')),
+  '/custom-report-card-designer-school': listVideos(systemVideos.filter((v) => v.id === 'Mrq-GG5RZnQ')),
+  '/teacher-substitution-management-software': listVideos(systemVideos.filter((v) => v.id === 'jG-uM6xrF3s')),
   '/lms': listVideos(systemVideos.filter((v) => ['jX8am6fMDHk', '7OnB0fdPtGc', 'Mrq-GG5RZnQ'].includes(v.id))),
   '/college-examination-management-software': listVideos(systemVideos.filter((v) => ['ObbbYkWbT5U', 'JGlX1PpvmOI', 'jX8am6fMDHk'].includes(v.id))),
   '/ai-chatbot': [

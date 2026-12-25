@@ -214,7 +214,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/college-lecture-attendance-software</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-10-08</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/college-placement-management-software</loc>
@@ -231,6 +231,14 @@
   <url>
     <loc>https://www.edubridgeerp.in/custom-report-card-designer-school</loc>
     <lastmod>2026-12-25</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Mrq-GG5RZnQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Marks entry, report cards and performance analytics</video:title>
+      <video:description>Enter marks, generate PDF report cards and compare results across exams.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/Mrq-GG5RZnQ</video:player_loc>
+      <video:duration>124</video:duration>
+      <video:publication_date>2026-11-03T22:45:42-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/exam-invigilation-management-software</loc>
@@ -254,7 +262,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/group-of-colleges-management-software</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-10-08</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/health-physical-education-software</loc>
@@ -557,10 +565,6 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/online-classes</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/online-fee-payments</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
@@ -594,10 +598,6 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/modules/registration-management</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/report-builder</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
@@ -657,10 +657,6 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/teacher-substitution</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/term-grade-schemes</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
@@ -699,6 +695,9 @@
   <url>
     <loc>https://www.edubridgeerp.in/naac-record-keeping-software</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/online-class-management-software</loc>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/parent-app-for-schools</loc>
@@ -813,11 +812,14 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/school-certificate-generation-software</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/school-college-inventory-management-software</loc>
     <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/school-college-report-builder-software</loc>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/school-college-transport-management-software</loc>
@@ -952,14 +954,6 @@
     </video:video>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/school-report-card-software</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/school-substitution-management-software</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/school-task-management-software</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
@@ -1002,6 +996,17 @@
   <url>
     <loc>https://www.edubridgeerp.in/teacher-performance-appraisal-software</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/teacher-substitution-management-software</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/jG-uM6xrF3s/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Finding a substitute for an absent teacher</video:title>
+      <video:description>Smart Pick compares free teachers by subject and workload, and shows its reasons.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/jG-uM6xrF3s</video:player_loc>
+      <video:duration>97</video:duration>
+      <video:publication_date>2026-11-15T22:53:20-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/terms-and-conditions</loc>

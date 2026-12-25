@@ -5,29 +5,34 @@ import { ArrowRight, CalendarCheck, MessageCircle, PenTool } from 'lucide-react'
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEOHead from '../components/SEOHead';
+import LiteYouTube from '../components/LiteYouTube';
 import BrochureCTA from '../components/brochure/BrochureCTA';
 import { Head } from '../components/invigilation/ui';
 import { defaults } from '../components/reportcard/model';
 import { CardButton, usePrint, Viewer } from '../components/reportcard/Sheet';
 import Studio from '../components/reportcard/Studio';
 import { Collections, Contexts, Customise, Gallery, Import, Insights, MarksDemo, Reality, Remarks, Workflow } from '../components/reportcard/sections';
-import { faqs, links } from '../data/reportCards';
+import { faqs, links, software } from '../data/reportCards';
+import { videos } from '../data/schoolSystem';
 import { openDemo, track } from '../utils/track';
 import s from '../styles/ReportCards.module.css';
 
 const base = 'https://www.edubridgeerp.in';
 const path = '/custom-report-card-designer-school';
 const pageUrl = `${base}${path}`;
-const title = 'Custom Report Card Designer for Schools | EduBridge ERP';
-const description = 'Design personalized school report cards from Nursery to Class XII with custom branding, student photos, marks, grades, performance charts and printable PDFs.';
+const title = 'School Report Card Software & Custom Designer | EduBridge';
+const description = 'School report card software with a custom report card designer. Marks, grades, attendance and remarks fill your own format, from Nursery to Class XII, as PDFs.';
 const ogImage = '/images/og-report-card-designer.jpg';
 const whatsapp = `https://wa.me/919417873297?text=${encodeURIComponent('Hi, I would like to see EduBridge report cards designed for our school.')}`;
 
+const video = videos.find((v) => v.id === 'Mrq-GG5RZnQ');
+
 const schemas = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${pageUrl}#software` }, breadcrumb: { '@id': `${pageUrl}#breadcrumb` }, primaryImageOfPage: `${base}${ogImage}`, inLanguage: 'en-IN' },
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${pageUrl}#software`, name: 'EduBridge Report Card Designer', url: pageUrl, applicationCategory: 'EducationalApplication', applicationSubCategory: 'School report card software', operatingSystem: 'Web', description, image: `${base}${ogImage}`, audience: { '@type': 'EducationalAudience', educationalRole: 'administrator' },
-    featureList: ['Drag and resize visual designer for A4 report cards', 'School logo, headings and student photographs', 'Marks table with configurable assessment columns', 'School-defined grade bands', 'Co-scholastic grades, attendance, health details and remarks', 'Subject-wise bar charts from live marks', 'AI import of an existing PDF, Word or image format', 'Class-wise templates', 'Bulk PDF generation'], provider: { '@type': 'Organization', name: 'EduBridge ERP', url: base } },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`, itemListElement: [['Home', `${base}/`], ['Examination Management', `${base}/school-examination-management-software`], ['Report Card Designer', pageUrl]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${pageUrl}#software`, name: 'EduBridge Report Card Software and Designer', alternateName: 'Custom Report Card Designer for Schools', url: pageUrl, applicationCategory: 'EducationalApplication', applicationSubCategory: 'School report card software', operatingSystem: 'Web', description, image: `${base}${ogImage}`, audience: { '@type': 'EducationalAudience', educationalRole: 'administrator' },
+    featureList: ['Drag and resize visual designer for A4 report cards', 'School logo, headings and student photographs', 'Marks table with configurable assessment columns', 'School-defined grade bands', 'Co-scholastic grades, attendance, health details and remarks', 'Subject-wise bar charts from live marks', 'AI import of an existing PDF, Word or image format', 'Class-wise and term-wise templates that can be cloned', 'Marks, grades, attendance and remarks filled from exam records', 'Promotion status and signature lines', 'Bulk PDF generation'], provider: { '@type': 'Organization', name: 'EduBridge ERP', url: base } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`, itemListElement: [['Home', `${base}/`], ['Examination Management', `${base}/school-examination-management-software`], ['Report Card Software', pageUrl]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  { '@context': 'https://schema.org', '@type': 'VideoObject', '@id': `${pageUrl}#video`, name: video.title, description: video.text, thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`, uploadDate: video.date, duration: `PT${Math.floor(video.sec / 60)}M${video.sec % 60}S`, embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}` },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 
@@ -46,15 +51,16 @@ export default function ReportCardDesignerPage() {
   const doPrint = (x) => { track('report_card_print', { design: x.design }); print(x); };
   return (
     <div className="bg-white text-slate-800">
-      <SEOHead title={title} exactTitle description={description} path={path} image={ogImage} keywords={['custom report card designer for schools', 'school report card software', 'student report card generator', 'nursery report card software', 'kindergarten progress report software', 'CBSE report card software', 'customizable report card templates']} />
+      <SEOHead title={title} exactTitle description={description} path={path} image={ogImage} keywords={['custom report card designer for schools', 'school report card software', 'dynamic report card software', 'student report card generator', 'online report card system', 'nursery report card software', 'kindergarten progress report software', 'CBSE report card software', 'customizable report card templates']} />
       {schemas.map((x) => <script key={x['@type']} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(x) }} />)}
       <Navbar />
       <MotionConfig reducedMotion="user">
         <main>
           <section className={`${s.mat} overflow-hidden pb-16 pt-8 md:pb-24 md:pt-10`}>
             <div className={wrap}>
-              <nav aria-label="Breadcrumb" className="text-sm text-white/90"><Link href="/" className="hover:underline">Home</Link> / <Link href="/school-examination-management-software" className="hover:underline">Examination Management</Link> / <span aria-current="page" className="font-bold text-white">Report Card Designer</span></nav>
+              <nav aria-label="Breadcrumb" className="text-sm text-white/90"><Link href="/" className="hover:underline">Home</Link> / <Link href="/school-examination-management-software" className="hover:underline">Examination Management</Link> / <span aria-current="page" className="font-bold text-white">Report Card Software</span></nav>
               <div className="mx-auto mt-8 max-w-5xl text-center"><h1 className="text-balance text-[2.500rem] font-black leading-[1.020] tracking-tight md:text-[4.250rem]">Beautifully Designed Report Cards. Uniquely Yours.</h1>
+                <p className="mt-5 text-balance text-xl font-bold leading-8 text-white">School report card software with a custom report card designer</p>
                 <p className="mx-auto mt-5 max-w-3xl text-pretty text-lg leading-8 text-white/95">Create personalized, visually engaging, performance-rich report cards for every stage of education, from Nursery to Class XII, designed around your school’s identity and assessment requirements.</p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#studio" onClick={() => track('cta_click', { cta: 'report_card_design' })} className="btn-primary"><PenTool size={18} aria-hidden="true" /> Design Your Sample Report Card</a><button type="button" onClick={() => demo('hero')} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-6 font-bold text-slate-950 hover:bg-orange-50"><CalendarCheck size={18} aria-hidden="true" /> Book a Personalized Demo</button></div>
                 <label className="mx-auto mt-7 flex max-w-xl flex-col gap-2 text-base font-bold sm:flex-row sm:items-center sm:gap-4"><span className="shrink-0">See it with your name</span><input type="text" maxLength={44} value={o.school === 'Your School Name' ? '' : o.school} placeholder="Type your school’s name" onChange={(e) => setO({ ...o, school: e.target.value || 'Your School Name' })} className="h-[52px] w-full rounded-xl border-0 bg-white px-4 text-base font-semibold text-slate-950 placeholder:text-slate-600 focus:outline-none focus:ring-4 focus:ring-orange-500" /></label></div>
@@ -86,11 +92,15 @@ export default function ReportCardDesignerPage() {
 
           <section id="workflow" className={sec} aria-labelledby="flow-title"><div className={wrap}><Head id="flow-title" sub="Names, photos and marks are entered once and used at every step, so nobody retypes them into a report card.">How a class of report cards gets made</Head><div className="mt-14"><Workflow /></div></div></section>
 
-          <section id="output" className={`${s.desk} ${sec}`} aria-labelledby="out-title"><div className={wrap}><Head id="out-title">Sharp on paper and on a parent’s phone</Head><div className="mt-10"><Contexts o={o} onOpen={view} /></div></div></section>
+          <section id="software" className={`${s.desk} ${sec}`} aria-labelledby="soft-title"><div className={wrap}><Head id="soft-title" sub="The designer decides how the page looks. The software behind it makes sure nobody types a mark twice.">School report card software that fills itself in</Head>
+            <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.15fr_1fr]"><ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">{software.map(([n, t]) => <li key={n} className="border-t border-slate-400 py-4"><h3 className="text-lg font-black leading-snug text-slate-950">{n}</h3><p className="mt-1.5 leading-7 text-slate-800">{t}</p></li>)}</ul>
+              <div><LiteYouTube id={video.id} title={video.title} className="aspect-video w-full rounded-3xl" /><p className="mt-4 leading-7 text-slate-800">See marks entry, PDF report cards and exam comparisons in the ERP, in two minutes.</p><Link href="/case-studies/custom-report-card-school" className="mt-2 inline-flex min-h-[44px] items-center font-bold text-orange-800 underline underline-offset-4">Read how one school kept its own report card</Link></div></div></div></section>
 
-          <section id="faq" className={sec} aria-labelledby="faq-title"><div className="mx-auto max-w-4xl px-5 md:px-8"><Head id="faq-title" center>Questions about custom report cards</Head><div className="mt-10 space-y-3">{faqs.map(([q, a], i) => <details key={q} className="home-faq group" open={i === 0}><summary className="flex cursor-pointer items-center justify-between gap-4 text-left text-lg font-bold text-slate-950">{q}<span aria-hidden="true" className="text-2xl font-normal text-orange-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 leading-7 text-slate-700">{a}</p></details>)}</div></div></section>
+          <section id="output" className={sec} aria-labelledby="out-title"><div className={wrap}><Head id="out-title">Sharp on paper and on a parent’s phone</Head><div className="mt-10"><Contexts o={o} onOpen={view} /></div></div></section>
 
-          <section className="pb-16 md:pb-20" aria-labelledby="rel-title"><div className={wrap}><h2 id="rel-title" className="text-2xl font-black text-slate-950 md:text-3xl">Connected to the rest of EduBridge</h2><ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">{links.map(([href, n, t]) => <li key={href} className="border-t border-slate-300"><Link href={href} className="group flex items-center justify-between gap-4 py-4"><span><b className="block text-slate-950 group-hover:text-orange-800">{n}</b><span className="text-sm text-slate-600">{t}</span></span><ArrowRight size={18} className="shrink-0 text-slate-500 transition group-hover:translate-x-1" aria-hidden="true" /></Link></li>)}</ul></div></section>
+          <section id="faq" className={`${s.desk} ${sec}`} aria-labelledby="faq-title"><div className="mx-auto max-w-4xl px-5 md:px-8"><Head id="faq-title" center>Questions about report card software</Head><div className="mt-10 space-y-3">{faqs.map(([q, a], i) => <details key={q} className="home-faq group" open={i === 0}><summary className="flex cursor-pointer items-center justify-between gap-4 text-left text-lg font-bold text-slate-950">{q}<span aria-hidden="true" className="text-2xl font-normal text-orange-700 transition group-open:rotate-45">+</span></summary><p className="mt-3 leading-7 text-slate-700">{a}</p></details>)}</div></div></section>
+
+          <section className="py-16 md:py-20" aria-labelledby="rel-title"><div className={wrap}><h2 id="rel-title" className="text-2xl font-black text-slate-950 md:text-3xl">Connected to the rest of EduBridge</h2><ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">{links.map(([href, n, t]) => <li key={href} className="border-t border-slate-300"><Link href={href} className="group flex items-center justify-between gap-4 py-4"><span><b className="block text-slate-950 group-hover:text-orange-800">{n}</b><span className="text-sm text-slate-600">{t}</span></span><ArrowRight size={18} className="shrink-0 text-slate-500 transition group-hover:translate-x-1" aria-hidden="true" /></Link></li>)}</ul></div></section>
 
           <BrochureCTA location="report_card_designer" className="pb-16 md:pb-24" demo={false} />
 

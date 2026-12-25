@@ -137,7 +137,7 @@ const related = [
   ['School Timetable Software', '/school-timetable-software'],
   ['School Attendance Management', '/school-attendance-management-software'],
   ['School Examination Management', '/school-examination-management-software'],
-  ['Report Card Software', '/school-report-card-software'],
+  ['Report Card Software', '/custom-report-card-designer-school'],
   ['Transport Management', '/school-college-transport-management-software'],
   ['AI School Management Software', '/ai-school-management-software'],
   ['College ERP Brochure', '/college-erp-brochure'],

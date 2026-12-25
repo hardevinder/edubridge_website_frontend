@@ -139,7 +139,7 @@ export default function LmsPage() {
           <section className="py-14" aria-label="Performance analysis features"><div className={wrap}><FeatureList items={d.insightFeatures} className={twoCol.replace('mt-12 ', '')} /><p className="mt-6"><Link href="/exam-result-analysis-software" className={link}>See exam result analysis across classes and subjects</Link></p></div></section>
 
           <section id="online-classes" className={`${sec} border-t border-slate-200`} aria-labelledby="on-title"><div className={`${wrap} grid items-center gap-12 lg:grid-cols-2`}>
-            <div><Head id="on-title" sub="Teach in the classroom, on Zoom, or both. An online class belongs to the same class, section and subject.">Online classes and hybrid learning</Head><FeatureList items={d.onlineFeatures} className="mt-8" /><p className="mt-4 text-sm leading-6">Present means 75% of the class time by default. Zoom is the supported meeting service.</p><p className="mt-4"><Link href="/modules/online-classes" className={link}>Online classes module</Link></p></div>
+            <div><Head id="on-title" sub="Teach in the classroom, on Zoom, or both. An online class belongs to the same class, section and subject.">Online classes and hybrid learning</Head><FeatureList items={d.onlineFeatures} className="mt-8" /><p className="mt-4 text-sm leading-6">Present means 75% of the class time by default. Zoom is the supported meeting service.</p><p className="mt-4"><Link href="/online-class-management-software" className={link}>Online class management with Zoom</Link></p></div>
             <Reveal className="min-w-0"><OnlineClass /></Reveal>
           </div></section>
 

@@ -93,7 +93,7 @@ function Page() {
       <section id="exams" className={`${sec} border-t border-slate-200`} aria-labelledby="exam-title">
         <div className={wrap}>
           <Head id="exam-title" sub="A mark says how much. The feedback beside it says what to do next.">Results a family can act on</Head><div className="mt-12"><ExamPanels /></div>
-          <p className="mt-10 max-w-3xl leading-7 text-slate-700">In EduBridge, AI can help a teacher check answers and draft strengths, gaps and practice for each topic. The teacher reviews it, and nothing reaches a family until it is released. Read about <Link href="/ai-assessment-evaluation-school" className={link}>AI assessment</Link>, <Link href="/school-examination-management-software" className={link}>examination management</Link>, <Link href="/school-report-card-software" className={link}>report card software</Link> and <Link href="/exam-result-analysis-software" className={link}>result analytics</Link>.</p>
+          <p className="mt-10 max-w-3xl leading-7 text-slate-700">In EduBridge, AI can help a teacher check answers and draft strengths, gaps and practice for each topic. The teacher reviews it, and nothing reaches a family until it is released. Read about <Link href="/ai-assessment-evaluation-school" className={link}>AI assessment</Link>, <Link href="/school-examination-management-software" className={link}>examination management</Link>, <Link href="/custom-report-card-designer-school" className={link}>report card software</Link> and <Link href="/exam-result-analysis-software" className={link}>result analytics</Link>.</p>
         </div>
       </section>
 

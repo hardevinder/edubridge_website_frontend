@@ -1,0 +1,36 @@
+@font-face { font-family: "CT Serif"; src: url("/fonts/source-serif-4.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+/* The colours of an Indian school office: violet stamp-pad ink, red registry pencil, white bond paper. */
+.root { --main: #4a2f8f; --ink: #24134f; --mark: #ffc94a; --red: #c81f35; }
+.ink { color: #fff; background-color: #24134f; background-image: url("/images/guilloche.svg"); background-size: 1100px; background-position: 78% 40%; background-repeat: no-repeat; }
+.tray { background: #e9e7f1; }
+.serif { font-family: "CT Serif", Georgia, "Times New Roman", serif; }
+
+.sheet { position: relative; width: 100%; overflow: hidden; background: #fff; container-type: inline-size; box-shadow: 0 0 0 1px #24134f1f, 0 22px 44px -22px #1a0d3d73; }
+.scaler { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(tan(atan2(100cqw, var(--w)))); }
+.page { position: relative; overflow: hidden; background: #fff; color: #17171c; font-family: "CT Serif", Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.6; text-align: left; }
+.page, .page *, .page *::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fit { position: relative; display: flex; flex-direction: column; transform-origin: 0 0; }
+.classic::before { content: ""; position: absolute; inset: 20px; border: 3px solid var(--p); outline: 1px solid var(--p); outline-offset: -8px; pointer-events: none; }
+.plain::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; background: var(--p); }
+.void { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 150px/1 Inter, Arial, sans-serif; letter-spacing: .08em; color: #c81f35; opacity: .055; transform: rotate(-32deg); pointer-events: none; }
+.trace [data-by="erp"] { background: color-mix(in srgb, var(--p) 15%, white); box-shadow: 0 0 0 3px color-mix(in srgb, var(--p) 15%, white); border-radius: 1px; }
+.trace [data-by="staff"] { background: #ffe9ad; box-shadow: 0 0 0 3px #ffe9ad; border-radius: 1px; }
+
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1a0d3d; }
+.viewer::backdrop { background: #000a; }
+.print { position: absolute; left: -99999px; top: 0; }
+@media print { .print { position: static; left: auto; } .print .page { break-inside: avoid; } .print .sheet { box-shadow: none; } }
+
+/* Hero: a fan of papers, the chosen one on top. */
+.fan { position: relative; aspect-ratio: 1 / 1.2; }
+.fan > * { position: absolute; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.arrive { animation: arrive .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
+.wire { height: 2px; background: repeating-linear-gradient(90deg, var(--mark) 0 8px, transparent 8px 16px); background-size: 16px 2px; animation: run 1s linear infinite; }
+@keyframes run { to { background-position: 16px 0; } }
+.badword { text-decoration: underline wavy #c81f35 1.5px; text-underline-offset: 3px; }
+
+.card { position: relative; overflow: hidden; background: #fff; color: #17171c; border-radius: 16px; font-family: Inter, "Helvetica Neue", Arial, sans-serif; line-height: 1.3; }
+.phone { width: min(300px, 100%); border: 9px solid #17171c; border-radius: 38px; background: #fff; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .fan > * { transition: none; } .arrive, .wire { animation: none; } }

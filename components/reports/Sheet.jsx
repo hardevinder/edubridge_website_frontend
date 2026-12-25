@@ -1,0 +1,49 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Download, FileSpreadsheet, ImagePlus, Maximize2, Printer, X } from 'lucide-react';
+import { active, cards, groups, measure, rowsOf, setup, table, title, values } from './engine';
+import { words } from './data';
+import { csv, pages, pdf, plain, save, xlsx } from './files';
+import { chartLabel } from './Charts';
+import { field, line, solid } from '../tasks/ui';
+import s from '../../styles/Reports.module.css';
+
+const today = () => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date());
+const colours = [['#00588a', 'Blue'], ['#7a1f3d', 'Maroon'], ['#1c5c3a', 'Green'], ['#3f2f7d', 'Violet'], ['#33404a', 'Graphite']];
+export const chartOf = (c) => { const two = c.view === 'stacked' && c.by2; return { items: groups(c), t: measure(c).t, label: two ? chartLabel(c) : `${measure(c).label} by ${chartLabel({ ...c, view: 'bar' }).split(' by ')[1]}`, series: two ? values(c.kind, c.id, c.by2) : null }; };
+const block = (c, chart) => ({ cards: cards(c), chart: chart ? chartOf(c) : null, table: table(c) });
+export function managementPdf(kind) {
+  const parts = [['Students', setup(kind, 'strength', { view: 'stacked', by2: 'gender' })], ['Attendance', setup(kind, 'attendance')], ['Fees', setup(kind, 'fees', { view: 'bar', by: 'month' })], ['Examinations', setup(kind, 'exams')], ['Admissions', setup(kind, 'enquiries', { m: 'admitted' })]];
+  const d = pages({ name: words[kind].name, color: '#00588a', heading: 'Management report', lines: ['Session 2026-27, April to November', 'Students, attendance, fees, examinations and admissions from the same sample records'], landscape: false, date: today(), blocks: parts.map(([t, c]) => ({ title: t, ...block(c, true) })) });
+  save(pdf(d, 'Sample management report'), `sample-management-report-${kind}.pdf`, 'application/pdf');
+}
+const Page = ({ doc, i, className = '' }) => <svg viewBox={`0 0 ${doc.W} ${doc.H}`} role="img" aria-label={`Page ${i + 1} of the report. The same figures are in the table in the studio.`} className={`block h-auto w-full bg-white ${className}`} fontFamily="Helvetica, Arial, 'Liberation Sans', sans-serif">{doc.pages[i].map((x, n) => (x.k === 'r' ? <rect key={n} x={x.x} y={x.y} width={x.w} height={x.h} fill={x.f} /> : x.k === 'i' ? <image key={n} x={x.x} y={x.y} width={x.w} height={x.h} href={x.img.url} /> : <text key={n} x={x.x} y={x.y} fontSize={x.z} fontWeight={x.b ? 700 : 400} fill={x.f}>{x.s}</text>))}</svg>;
+
+export default function Sheet({ c, track }) {
+  const [b, setB] = useState({ name: '', title: '', color: colours[0][0], chart: true, land: false, logo: null }); const [i, setI] = useState(0); const [date, setDate] = useState(''); const [full, setFull] = useState(false); const [msg, setMsg] = useState(''); const dlg = useRef(null); const set = (k, v) => setB((x) => ({ ...x, [k]: v }));
+  useEffect(() => setDate(today()), []); useEffect(() => { if (full) dlg.current?.showModal(); }, [full]);
+  const name = plain(b.name) || words[c.kind].name; const heading = plain(b.title) || title(c); const on = active(c).map((x) => x[1]); const info = [name, heading, `Session ${c.session}`, `Filters: ${on.join(', ') || 'none'}`, 'Sample report with fictional data'];
+  const t = useMemo(() => table(c), [c]);
+  const doc = useMemo(() => pages({ name, color: b.color, logo: b.logo, heading, lines: [`Session ${c.session}`, `Filters: ${on.join(', ') || 'none'}. Built from ${rowsOf(c).length.toLocaleString('en-IN')} records.`], landscape: b.land, date: date || 'the day you download it', blocks: [block(c, b.chart)] }), [c, b, date]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setI(0), [c, b.land, b.chart]); const at = Math.min(i, doc.pages.length - 1);
+  const file = `sample-${c.id}-report`; const out = (kind) => { track(kind); if (kind === 'pdf') save(pdf(doc, `${name}: ${heading}`), `${file}.pdf`, 'application/pdf'); if (kind === 'excel') save(xlsx(t, info), `${file}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); if (kind === 'csv') save(csv(t, info), `${file}.csv`, 'text/csv;charset=utf-8'); };
+  const print = () => { track('print'); const url = URL.createObjectURL(new Blob([pdf(doc, heading)], { type: 'application/pdf' })); window.open(url, '_blank', 'noopener'); setMsg('The report opened in a new tab. Print it from there.'); setTimeout(() => URL.revokeObjectURL(url), 60000); };
+  const logo = async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { const im = await createImageBitmap(f); const k = Math.min(1, 360 / Math.max(im.width, im.height)); const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k)); const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); const url = cv.toDataURL('image/jpeg', 0.92); set('logo', { url, w: cv.width, h: cv.height, bin: atob(url.split(',')[1]) }); setMsg(''); } catch { setMsg('That file could not be read as a picture. Try a PNG or JPG.'); } };
+  const pager = <div className="flex items-center justify-center gap-3"><button type="button" aria-label="Earlier page" disabled={!at} onClick={() => setI(at - 1)} className={`${line} w-12 !px-0 disabled:opacity-40`}><ChevronLeft size={20} aria-hidden="true" /></button><span aria-live="polite" className="min-w-[6.5rem] text-center font-bold tabular-nums">Page {at + 1} of {doc.pages.length}</span><button type="button" aria-label="Next page" disabled={at === doc.pages.length - 1} onClick={() => setI(at + 1)} className={`${line} w-12 !px-0 disabled:opacity-40`}><ChevronRight size={20} aria-hidden="true" /></button></div>;
+  return (
+    <div data-sheet data-nosnippet className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <div className="min-w-0"><div className={`mx-auto ${b.land ? 'max-w-3xl' : 'max-w-xl'} p-6`}><div className={`${s.sheet} ${s.crop}`}><Page doc={doc} i={at} /></div></div>{pager}</div>
+      <div className="rounded-2xl bg-white p-6 text-slate-900">
+        <h3 className="text-xl font-black">Make it yours</h3>
+        <label className="mt-4 block text-sm font-bold">Institution name<input value={b.name} maxLength={60} onChange={(e) => set('name', e.target.value)} placeholder={words[c.kind].name} className={field} /></label>{b.name && plain(b.name) !== b.name.trim() && <p className="mt-1 text-sm">This sample prints English letters only.</p>}
+        <label className="mt-4 block text-sm font-bold">Report title<input value={b.title} maxLength={90} onChange={(e) => set('title', e.target.value)} placeholder={title(c)} className={field} /></label>
+        <fieldset className="mt-4"><legend className="text-sm font-bold">Colour</legend><div className="mt-2 flex gap-2">{colours.map(([v, n]) => <button key={v} type="button" aria-label={n} aria-pressed={b.color === v} onClick={() => set('color', v)} className={`h-11 w-11 rounded-full border-4 ${b.color === v ? 'border-[var(--mark)] ring-2 ring-slate-900' : 'border-white ring-1 ring-slate-300'}`} style={{ background: v }} />)}</div></fieldset>
+        <div className="mt-4 flex flex-wrap items-center gap-3"><label className={`${line} cursor-pointer focus-within:ring-2 focus-within:ring-[var(--main)]`}><ImagePlus size={17} aria-hidden="true" /> {b.logo ? 'Change logo' : 'Add logo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={logo} className="sr-only" /></label>{b.logo ? <button type="button" onClick={() => set('logo', null)} className="min-h-[44px] text-sm font-bold underline underline-offset-4">Remove</button> : <span className="text-sm text-slate-600">It stays in your browser.</span>}</div>
+        <label className="mt-3 flex min-h-[44px] items-center gap-3 font-semibold"><input type="checkbox" checked={b.chart} onChange={(e) => set('chart', e.target.checked)} className="h-5 w-5 accent-[var(--main)]" /> Include the chart</label>
+        <div role="group" aria-label="Page direction" className="mt-1 grid grid-cols-2 gap-2">{[[false, 'Portrait'], [true, 'Landscape']].map(([v, n]) => <button key={n} type="button" aria-pressed={b.land === v} onClick={() => set('land', v)} className={`min-h-[44px] rounded-xl text-sm font-bold ${b.land === v ? 'bg-[var(--main)] text-white' : 'bg-slate-100 hover:bg-slate-200'}`}>{n}</button>)}</div>
+        <div className="mt-6 grid grid-cols-2 gap-2 border-t border-slate-200 pt-5"><button type="button" onClick={() => out('pdf')} className={`${solid} col-span-2`}><Download size={18} aria-hidden="true" /> Download sample PDF</button><button type="button" onClick={() => out('excel')} className={line}><FileSpreadsheet size={17} aria-hidden="true" /> Excel</button><button type="button" onClick={() => out('csv')} className={line}>CSV</button><button type="button" onClick={print} className={line}><Printer size={17} aria-hidden="true" /> Print</button><button type="button" onClick={() => setFull(true)} className={line}><Maximize2 size={16} aria-hidden="true" /> Full screen</button></div>
+        <p role="status" className="mt-3 text-sm font-semibold">{msg}</p>
+      </div>
+      {full && <dialog ref={dlg} aria-label="Report preview" onClose={() => setFull(false)} className="m-0 h-dvh max-h-none w-screen max-w-none overflow-auto bg-[#dfe8ee] p-4 text-slate-900 backdrop:bg-black/60 md:p-8"><div className="sticky top-0 z-10 mb-5 flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-white p-2 shadow">{pager}<button type="button" onClick={() => dlg.current.close()} className={line}><X size={18} aria-hidden="true" /> Close</button></div><Page doc={doc} i={at} className={`mx-auto shadow-xl ${b.land ? 'max-w-[72rem]' : 'max-w-[54rem]'}`} /></dialog>}
+    </div>
+  );
+}

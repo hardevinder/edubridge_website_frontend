@@ -172,7 +172,7 @@ export const flow = [
   ['Configure assessment', 'Set terms, components, weightage and grade bands once.', '/school-examination-management-software', 'Examination management'],
   ['Enter marks', 'Teachers enter marks and co-scholastic grades for their own classes.', '/school-exam-marks-entry-software', 'Marks entry'],
   ['Review results', 'Check class and subject results before anything is printed.', '/exam-result-analysis-software', 'Result analysis'],
-  ['Select the design', 'The template assigned to that class is ready to choose.', '/school-report-card-software', 'Report card software'],
+  ['Select the design', 'The template assigned to that class is ready to choose.', '#studio', 'Design studio'],
   ['Generate report cards', 'Student details, photo, marks and remarks fill the template.', '/student-360-view', 'Student 360° view'],
   ['Print or share', 'Print the PDF, or add it to the child’s documents in the app.', '/parent-app-for-schools', 'Parent mobile app'],
 ];
@@ -185,7 +185,9 @@ export const contexts = [
 ];
 
 export const links = [
-  ['/school-report-card-software', 'Report card software', 'Processing, printing and managing results'],
+  ['/school-exam-marks-entry-software', 'Marks entry', 'Where every figure on the card begins'],
+  ['/case-studies/custom-report-card-school', 'Report card case study', 'How one school kept its own format'],
+  ['/college-examination-management-software', 'College grade cards', 'SGPA, CGPA and semester transcripts'],
   ['/school-examination-management-software', 'Examination management', 'Schemes, date sheets, seating and results'],
   ['/exam-result-analysis-software', 'Exam result analysis', 'Class, subject and student comparisons'],
   ['/student-360-view', 'Student 360° view', 'One record behind every report card'],
@@ -194,7 +196,20 @@ export const links = [
   ['/school-management-system', 'School management system', 'The platform all of this belongs to'],
 ];
 
+// Carried over from the old report card software page (merged December 2026), after a check against the ERP.
+// Left out: 'whole school in one PDF' (the limit is 250 cards) and automatic publishing to parents.
+export const software = [
+  ['Filled from exam records', 'A dynamic report card takes its marks, totals, grades, attendance and remarks from the ERP. If a mark is corrected, generate the card again and the new figure is there.'],
+  ['A format for each class and term', 'Give Nursery, Class V and Class X their own layouts. Clone last year’s template, rename it and adjust what has changed.'],
+  ['CBSE-style or your own structure', 'Set up theory, practical, oral, internal and graded components, with scholastic and co-scholastic areas on the same page.'],
+  ['Grades from your own scale', 'The percentage picks the grade from the bands your school has set, so nobody looks it up in a table.'],
+  ['Promotion and signatures', 'Print the class a student is promoted to, and leave signature lines for the class teacher, principal and parent.'],
+  ['One student or a whole section', 'Generate a single PDF or up to 250 report cards together, ready to print or add to each child’s documents.'],
+];
+
 export const faqs = [
+  ['What is school report card software?', 'It is software that turns the marks, grades, attendance and remarks already recorded in your school into finished report cards. In EduBridge it includes a custom report card designer, so the same system prepares the result and controls how the page looks.'],
+  ['What is a dynamic report card?', 'It is a report card that fills itself from exam records instead of being typed by hand. When a mark is corrected in the ERP, you generate the card again and it shows the new total and grade.'],
   ['Can schools customize their existing report card format?', 'Yes. The visual designer lets your examination team move, resize, recolour, add or remove every element on the page, including the marks table and its columns. Changes are made on the template, so every student’s card follows.'],
   ['Can our existing report card format be configured?', 'Yes, in three ways. You can upload the PDF or image as a page background and place live fields over it, upload a PDF, Word file or picture and let AI rebuild it as an editable design, or ask our team to set it up. An AI-built layout is a starting point that your team checks before use.'],
   ['Can different classes have different report card designs?', 'Yes. Each template is assigned to the classes it is for, and can be tied to a session or reused every year. Nursery, Class VII and Class XII can each have their own design.'],
@@ -203,10 +218,12 @@ export const faqs = [
   ['Can student photographs and school logos be included?', 'Yes. The logo comes from your school profile and the photograph comes from the student’s record, so nobody has to place images one by one.'],
   ['Can report cards include performance graphs?', 'Yes. The designer has a subject-wise bar chart that reads each student’s own marks. You can set it upright or sideways and choose its colours, title and range. Other chart types shown in this demo, such as growth lines and progress wheels, are custom design work.'],
   ['Are theory and practical marks supported?', 'Yes. Theory, practical, internal and periodic components each have their own column with their own maximum marks. If a subject has no practical, that cell can be shaded, marked N/A or shown as a dash.'],
+  ['Can report cards include co-scholastic grades, attendance and promotion?', 'Yes. Co-scholastic grades, attendance and the teacher’s remarks can appear beside the marks, and the final report card can show the class a student is promoted to.'],
   ['Can report cards be generated in bulk?', 'Yes. Choose the session, class and section, select the students and generate one PDF with up to 250 report cards.'],
   ['Can teachers add personalized remarks?', 'Yes. Teachers write a remark for each student in each term, and it prints on the report card. EduBridge’s AI can draft remarks for class tests, which teachers can edit. It does not write report card remarks by itself.'],
   ['Can parents view report cards on mobile devices?', 'Yes, once your school adds the finished PDF to the child’s documents. Families can then open it in the EduBridge mobile app. The app does not have a separate report card designer or report card screen for families.'],
   ['Can report cards be downloaded as PDFs?', 'Yes. The ERP creates print-ready A4 PDFs, upright or sideways, for one student or a whole section.'],
   ['Is this suitable for CBSE schools?', 'Yes. Report cards can follow a CBSE-style structure with theory, internal and co-scholastic areas. Your school decides the exact pattern, and other boards can be configured in the same way.'],
+  ['Does it work for colleges?', 'Colleges use a separate semester grade card with credits, SGPA and CGPA, produced in the college examination module. The report card designer on this page is made for school classes, from Nursery to Class XII.'],
   ['Are the designs on this page included with the ERP?', 'They are demonstrations, made to show what is possible. In the ERP you begin with a starter layout, a blank page or your own format. If you like one of these designs, tell us in the demo and we will explain what it takes to set it up.'],
 ];

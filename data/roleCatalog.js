@@ -13,13 +13,13 @@ export const roles = [
   r('management','Management / Director','leadership','Institution-wide visibility','A connected view across academics, examinations, finance, people, transport and campus operations — built for faster reviews and informed decisions.',
     ['Institution Command Center and cross-functional KPIs','Teacher Performance Intelligence with AI-assisted insight','Student 360° for complete learner context','Unified Actions & Approvals inbox','Department and HOD performance visibility','Fee, collection and outstanding reports','Examination progress, seating and answer-script visibility','Live transport and campus operational visibility','Leadership, house, health and student-development insights','Management reports, exports and audit-ready records'],
     ['See institution priorities without collecting manual updates','Drill from a signal into the responsible workflow','Keep leadership, departments and operations connected'],
-    ['institution-command-center','teacher-performance','student-360','action-inbox','department-hod','fee-reports','exam-management','live-bus-tracking'],
+    ['institution-command-center','teacher-performance','student-360','action-inbox','department-hod','fee-reports','exam-management','report-builder'],
     'Responsive web dashboards with role-aware mobile actions where applicable.', true),
 
   r('principal','Principal','leadership','School / campus command center','A principal workspace for academic quality, approvals, student development, examinations, transport, inventory and institutional follow-up.',
     ['School Command Center','Ask School AI','My Actions & Approvals','Parent Consent & Acknowledgement','Academic Calendar and Circulars','Students and Student 360°','Student Leadership Council','Staff Leadership & Responsibilities','House Duty, Assembly & Co-Curricular','Teacher Performance Intelligence','Department Management and HOD oversight','Document Vault','Anecdotal Records and Recognition','Student Health & Growth','Daily Readiness & Hygiene','Disciplinary Actions and Lost & Found','Assessments, Online Classes and PTM monitoring','Syllabus progress and approval','Examination dashboard, schedules, seating and answer scripts','Live Bus Tracking and Transport Dashboard','Inventory Dashboard, items and stock reports'],
     ['One leadership workspace instead of separate registers','Quicker approvals and academic follow-up','Direct visibility into both learning and operations'],
-    ['institution-command-center','ai-assistant','action-inbox','teacher-performance','department-hod','student-health','exam-seating','answer-scripts'],
+    ['institution-command-center','ai-assistant','action-inbox','teacher-performance','department-hod','student-health','exam-seating','report-builder'],
     'Leadership-first responsive web experience; connected approval and monitoring flows also surface through supported mobile roles.', true),
 
   r('admin','Super Admin / Admin','leadership','ERP governance & configuration','Control institution masters, users, sessions, permissions and operational settings while retaining visibility across the complete ERP.',

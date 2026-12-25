@@ -13,7 +13,7 @@ const mergedPages = [
   ['/best-ai-powered-school-erp-india', '/ai-school-management-software'],
   ['/best-school-college-erp-india', '/'],
   ['/college-erp-lms-software', '/college-erp'],
-  ['/school-result-report-card-software', '/school-report-card-software'],
+  ['/school-result-report-card-software', '/custom-report-card-designer-school'],
   ['/ai-student-performance-analysis-school', '/exam-result-analysis-software'],
 ];
 
@@ -31,6 +31,10 @@ const nextConfig = {
       },
       // The branded apps page replaced these two. 301 is asked for by name (permanent: true would send 308).
       ...['/modules/branded-mobile-apps', '/mobile-app'].map((source) => ({ source, destination: '/branded-mobile-apps-for-schools-colleges', statusCode: 301 })),
+      // Merged into the report card designer page.
+      { source: '/school-report-card-software', destination: '/custom-report-card-designer-school', statusCode: 301 },
+      // These modules have their own pages; the older substitution page was merged into the new one.
+      ...[['/modules/teacher-substitution', '/teacher-substitution-management-software'], ['/school-substitution-management-software', '/teacher-substitution-management-software'], ['/modules/report-builder', '/school-college-report-builder-software'], ['/modules/online-classes', '/online-class-management-software']].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
       ...mergedPages.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },

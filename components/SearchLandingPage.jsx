@@ -24,7 +24,7 @@ const videoMeta = {
     ],
     links: [
       { href: '/school-exam-marks-entry-software', label: 'Explore digital marks entry' },
-      { href: '/school-report-card-software', label: 'Explore report card software' },
+      { href: '/custom-report-card-designer-school', label: 'Explore report card software' },
       { href: '/exam-result-analysis-software', label: 'Explore exam result analysis' },
     ],
   },
@@ -40,7 +40,7 @@ const videoMeta = {
     ],
     links: [
       { href: '/exam-seating-plan-software', label: 'Explore exam seating plan software' },
-      { href: '/school-report-card-software', label: 'Explore report-card workflows' },
+      { href: '/custom-report-card-designer-school', label: 'Explore report-card workflows' },
     ],
   },
   jX8am6fMDHk: {

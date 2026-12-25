@@ -137,7 +137,7 @@ export const screens = [
   ['library', 'Library', 'Learning', 'live', 'Books on loan, due dates, returns and any fine.', '/library', 'Library software'],
   ['exams', 'Exam schedule', 'Exams', 'live', 'The published date sheet, with room and seat once seating is released.', '/school-examination-management-software', 'Examination management'],
   ['results', 'Test results', 'Exams', 'live', 'Marks for each question, strengths and what to practise, after the teacher releases them.', '/ai-assessment-evaluation-school', 'AI assessment'],
-  ['report', 'Report card', 'Exams', 'shared', 'The school designs the report card in the ERP and adds the finished PDF to the child’s documents.', '/school-report-card-software', 'Report card software'],
+  ['report', 'Report card', 'Exams', 'shared', 'The school designs the report card in the ERP and adds the finished PDF to the child’s documents.', '/custom-report-card-designer-school', 'Report card software'],
   ['performance', 'Academic progress', 'Exams', 'shared', 'Subject trends are part of the school’s result analysis. Teachers can share the PDF at a meeting.', '/exam-result-analysis-software', 'Result analytics'],
   ['fees', 'Fee dashboard', 'Fees and travel', 'live', 'Every fee head, its due date and what is still to pay. Try paying: it is only a simulation.', '/school-fee-management-software', 'Fee management'],
   ['payments', 'Payment history', 'Fees and travel', 'live', 'Every payment the school has recorded, online or at the counter.', '/school-fee-management-software', 'Fee management'],

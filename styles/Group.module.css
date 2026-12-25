@@ -1,0 +1,13 @@
+/* A group seen from the road at dusk: deep petrol sky, lit windows, brass. */
+.root { --main: #0d5c6b; --ink: #08303a; --mark: #f6bd4b; }
+.dusk { color: #fff; background: #08303a; background-image: linear-gradient(180deg, #06242c 0%, #0c4350 58%, #1c6470 100%); }
+.deep { color: #fff; background: #08303a; background-image: radial-gradient(70% 90% at 100% 0%, #13606d 0%, transparent 65%); }
+.mist { background: #eaf2f1; }
+.in { animation: in .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes in { from { opacity: 0; transform: translateY(12px); } }
+.lift { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+.grow { transition: width .5s, height .5s; }
+.win { animation: win 7s ease-in-out infinite; }
+@keyframes win { 48%, 56% { opacity: .35; } }
+.print { background: #fff; color: #10201f; }
+@media (prefers-reduced-motion: reduce) { .in, .win { animation: none; } .grow, .lift { transition: none; } }

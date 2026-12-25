@@ -96,8 +96,7 @@ export const caseStudies = {
     ],
     proofPoints: ['Visual customization', 'Dynamic components', 'Scholastic & co-scholastic', 'Custom grade scales', 'Attendance & remarks', 'Signature areas', 'Class-wise layouts', 'Bulk PDF output'],
     related: [
-      ['Explore Custom Report Card Designer', '/custom-report-card-designer-school'],
-      ['Explore Report Card Software', '/school-report-card-software'],
+      ['Explore Report Card Software & Designer', '/custom-report-card-designer-school'],
       ['Explore Exam Marks Entry Software', '/school-exam-marks-entry-software'],
       ['Explore Examination Management', '/roles/examination'],
     ],

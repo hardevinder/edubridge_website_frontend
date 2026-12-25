@@ -259,3 +259,45 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - Feature labels: "With app version 1.1" marks what is not in the published Android app. Update `data/brandedApp.js` when 1.1 is released.
 - Published apps were checked on both stores on 25 December 2026. No ratings or download counts are shown.
 - Homepage section `components/home/HomeBrandedApp.jsx`, menus, footer, search, brochures and related links point to the new page.
+
+## Report card pages merged (December 2026)
+
+- `/school-report-card-software` returns HTTP 301 to `/custom-report-card-designer-school`, which now covers both subjects. `/school-result-report-card-software` goes straight there too, so there is no chain.
+- Carried over after a check against the ERP: dynamic report cards, class and term formats, cloning, CBSE structure, promotion, signatures, the walkthrough video, the case study and four FAQs. Not carried over: "whole school in one PDF" (the limit is 250 cards) and automatic publishing to parents.
+
+## Certificate and document studio (`/school-certificate-generation-software`)
+
+- Rebuilt December 2026: `data/certificates.js`, `components/certificates/`, `styles/Certificates.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- "In the ERP", "Your own letter type" and "College web portal" labels follow a check of the ERP code. Do not claim bulk certificates or letters that fill in salary figures.
+- Sample PDFs in `public/downloads/certificates/` and `public/images/og-certificates.jpg` are captured from the page. Capture them again after changing a template.
+
+## College lecture attendance page (`/college-lecture-attendance-software`)
+
+- Rebuilt December 2026: `data/lectureAttendance.js` (verified facts at the top), `components/lectures/`, `styles/Lectures.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- Notes on the page separate the ERP from the demo. Do not remove them without checking the ERP.
+
+## Teacher substitution page (`/teacher-substitution-management-software`)
+
+- New December 2026: `data/substitution.js`, `components/cover/`, `styles/Cover.module.css`. `components/cover/engine.js` repeats the ERP's scoring rules and limits. It is a written rule, so never call it AI.
+- HTTP 301 from `/modules/teacher-substitution` and from the older `/school-substitution-management-software`, which had the same subject and was removed.
+
+## Online classes page (`/online-class-management-software`)
+
+- New December 2026: `data/onlineClasses.js`, `components/online/`, `styles/Online.module.css`. HTTP 301 from `/modules/online-classes`.
+- No real meeting is created and nothing is sent. Do not claim a Zoom partnership, an included Zoom plan, a timetable link, recurring classes or recordings inside the ERP.
+
+## Group of colleges page (`/group-of-colleges-management-software`)
+
+- Rebuilt December 2026: `data/collegeGroup.js` (verified facts at the top), `components/group/`, `styles/Group.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- `components/group/model.js` adds every figure up from 15 course records, so all levels agree. Change the course rows, never a total.
+- The dashboards, college comparison and group reports are labelled as demonstrations because the ERP has only a campus switcher with All Branches.
+- The enquiry step puts its optional answers in the message of the usual demo form.
+- Share images `og-teacher-substitution.jpg`, `og-online-classes.jpg` and `og-group-of-colleges.jpg` are captured from the pages.
+
+## Report builder page (`/school-college-report-builder-software`)
+
+- New December 2026: `data/reportBuilder.js` (verified facts and the report library), `components/reports/`, `styles/Reports.module.css`. HTTP 301 from `/modules/report-builder`; the module card links straight to the page.
+- The ERP screen named Report Builder is an unfinished layout editor and is not in its menu. The page sells the ready reports. The studio is labelled as a demonstration. Do not remove those labels.
+- `components/reports/data.js` makes the same fictional records every time. `engine.js` turns them into one table that the screen, PDF, Excel and CSV all use, so change the engine, never a figure.
+- `files.js` writes the PDF, Excel and CSV files itself, with no extra package. The PDF prints English letters only.
+- The share image `og-report-builder.jpg` is captured from the page.

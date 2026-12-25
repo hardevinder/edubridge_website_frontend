@@ -69,7 +69,7 @@ export const stages = [
 ];
 
 export const wheel = [
-  ['Academic development', 'Marks, lessons and report cards', '/school-report-card-software'], ['Physical education', 'Activities and class rosters', '#sports'], ['Sports participation', 'Competitions, positions and awards', '#calendar'], ['Creative activities', 'Clubs, art, music and events', '/modules/student-activities-achievements'],
+  ['Academic development', 'Marks, lessons and report cards', '/custom-report-card-designer-school'], ['Physical education', 'Activities and class rosters', '#sports'], ['Sports participation', 'Competitions, positions and awards', '#calendar'], ['Creative activities', 'Clubs, art, music and events', '/modules/student-activities-achievements'],
   ['Teamwork', 'House events and shared duties', '/modules/house-system'], ['Student wellbeing', 'Check-ups and follow-ups', '#profile'], ['Social development', 'Teachers’ dated observations', '/modules/anecdotal-records'],
 ];
 
@@ -93,7 +93,7 @@ export const beside = [
   ['/school-task-management-software', 'Department Management', 'Tasks, events and an annual report for the PE department'],
   ['/modules/academic-calendar', 'School Events and Calendar', 'Whole-school dates, such as sports day'],
   ['/modules/house-system', 'House Management', 'House competitions, scoring and points'],
-  ['/school-report-card-software', 'Report Card Software', 'Health details for a report card are entered separately'],
+  ['/custom-report-card-designer-school', 'Report Card Software', 'Health details for a report card are entered separately'],
 ];
 
 export const faqs = [

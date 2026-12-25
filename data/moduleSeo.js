@@ -24,9 +24,10 @@ export const moduleSeo = {
   'assignments': {
     mainPage: { href: '/lms', label: 'See the full AI-powered LMS' },
   },
-  'online-classes': {
-    mainPage: { href: '/lms', label: 'See the full AI-powered LMS' },
-  },
+  // Redirected in next.config, see data/moduleLinks.js.
+  'report-builder': { canonicalPath: '/school-college-report-builder-software' },
+  'online-classes': { canonicalPath: '/online-class-management-software' },
+  'teacher-substitution': { canonicalPath: '/teacher-substitution-management-software' },
   'digital-diary': {
     mainPage: { href: '/lms', label: 'See the full AI-powered LMS' },
   },
@@ -163,7 +164,7 @@ export const moduleSeo = {
     mainPage: { href: '/exam-seating-plan-software', label: 'See the full Exam Seating Plan Software overview' },
   },
   'results-report-cards': {
-    canonicalPath: '/school-report-card-software',
-    mainPage: { href: '/school-report-card-software', label: 'See the full Report Card Software overview' },
+    canonicalPath: '/custom-report-card-designer-school',
+    mainPage: { href: '/custom-report-card-designer-school', label: 'See the full Report Card Software overview' },
   },
 };

@@ -232,7 +232,7 @@ export default function CBSEAnalyzer() {
               <nav aria-label="Related pages" className="mt-8 rounded-3xl border border-slate-200 bg-white p-6">
                 <h2 className="font-black text-slate-950">Related</h2>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {[['/exam-result-analysis-software', 'Exam result analysis software'], ['/school-report-card-software', 'CBSE report card software'], ['/cbse-school-erp-lms', 'ERP for CBSE schools'], ['/school-exam-marks-entry-software', 'Marks entry'], ['/blog/how-to-analyse-exam-results', 'How to analyse exam results'], ['/school-management-software', 'School management software']].map(([href, label]) => (
+                  {[['/exam-result-analysis-software', 'Exam result analysis software'], ['/custom-report-card-designer-school', 'CBSE report card software'], ['/cbse-school-erp-lms', 'ERP for CBSE schools'], ['/school-exam-marks-entry-software', 'Marks entry'], ['/blog/how-to-analyse-exam-results', 'How to analyse exam results'], ['/school-management-software', 'School management software']].map(([href, label]) => (
                     <li key={href}><Link href={href} className="inline-flex items-center gap-1.5 font-bold text-orange-700 hover:underline"><ArrowRight size={14} /> {label}</Link></li>
                   ))}
                 </ul>
