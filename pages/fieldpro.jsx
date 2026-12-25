@@ -307,7 +307,7 @@ export default function FieldProPage({ content }) {
               <nav aria-label="Related pages" className="mt-12 rounded-3xl border border-slate-200 bg-white p-6">
                 <h2 className="font-black text-slate-950">Related</h2>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {[['/admission-crm', 'Admissions CRM for schools & colleges'], ['/ai-chatbot', 'AI chatbot for schools and colleges'], ['/school-admission-management-software', 'School admission management software'], ['/college-erp', 'College management software'], ['/mobile-app', 'EduBridge mobile apps'], ['/roles', 'Solutions by role']].map(([h, l]) => <li key={h}><Link href={h} className="inline-flex items-center gap-1.5 font-bold text-orange-700 hover:underline"><ArrowRight size={14} /> {l}</Link></li>)}
+                  {[['/admission-crm', 'Admissions CRM for schools & colleges'], ['/ai-chatbot', 'AI chatbot for schools and colleges'], ['/school-admission-management-software', 'School admission management software'], ['/college-erp', 'College management software'], ['/branded-mobile-apps-for-schools-colleges', 'EduBridge mobile apps'], ['/roles', 'Solutions by role']].map(([h, l]) => <li key={h}><Link href={h} className="inline-flex items-center gap-1.5 font-bold text-orange-700 hover:underline"><ArrowRight size={14} /> {l}</Link></li>)}
                 </ul>
               </nav>
             </div>

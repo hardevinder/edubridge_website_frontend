@@ -50,6 +50,10 @@ export const moduleSeo = {
     canonicalPath: '/student-360-view',
     mainPage: { href: '/student-360-view', label: 'See the full Student 360° View overview' },
   },
+  library: {
+    canonicalPath: '/library',
+    mainPage: { href: '/library', label: 'Try the interactive library demo' },
+  },
   'student-parent-app': {
     canonicalPath: '/parent-app-for-schools',
     mainPage: { href: '/parent-app-for-schools', label: 'Try the interactive Parent App demo' },
@@ -148,6 +152,8 @@ export const moduleSeo = {
     canonicalPath: '/admission-crm',
     mainPage: { href: '/admission-crm', label: 'See the full Admission CRM overview for colleges & schools' },
   },
+  // Redirected in next.config, see data/moduleLinks.js.
+  'branded-mobile-apps': { canonicalPath: '/branded-mobile-apps-for-schools-colleges' },
   'exam-management': {
     canonicalPath: '/school-examination-management-software',
     mainPage: { href: '/school-examination-management-software', label: 'See the full Exam Management Software overview' },

@@ -84,7 +84,7 @@ const erp = [
   ['/college-erp', 'College ERP academic structure', 'Departments, programs, semesters, papers and faculty mapping are shared with the timetable.'],
   ['/college-examination-management-software', 'Examinations', 'Semester exams, SGPA/CGPA and results use the same programs, semesters and papers.'],
   ['/school-hr-payroll-software', 'Faculty management & HR', 'Faculty records, leave and on-duty status feed availability and covers.'],
-  ['/teacher-performance-appraisal-software', 'Faculty performance', 'Classes taken as per the timetable and covers count in faculty performance.'],
+  ['/teacher-performance-appraisal-software', 'Faculty performance', 'The timetable sets the diary entries to expect, and covers taken count in the review.'],
   ['/lms', 'LMS & lesson plans', 'Syllabus progress, lesson plans and assignments sit beside each paper and faculty member.'],
 ];
 

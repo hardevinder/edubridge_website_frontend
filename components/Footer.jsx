@@ -18,7 +18,7 @@ const groups = [
       ['School ERP in Punjab', '/best-school-erp-punjab'],
       ['CBSE ERP + LMS', '/cbse-school-erp-lms'],
       ['QuestionForge AI', '/questionforge'],
-      ['Branded Mobile Apps', '/modules/branded-mobile-apps'],
+      ['Branded Mobile Apps', '/branded-mobile-apps-for-schools-colleges'],
     ],
   },
   {

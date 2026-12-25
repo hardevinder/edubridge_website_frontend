@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { moduleCategories, modules } from '../data/moduleCatalog';
+import { moduleHref } from '../data/moduleLinks';
 
 export default function ModuleCatalog({ compact = false }) {
   const [active, setActive] = useState('all');
@@ -29,7 +30,7 @@ export default function ModuleCatalog({ compact = false }) {
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {display.map((item) => (
-          <Link key={item.slug} href={`/modules/${item.slug}`} className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/60">
+          <Link key={item.slug} href={moduleHref(item.slug)} className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/60">
             <div className="mb-5 flex items-center justify-between gap-4">
               <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-700">{item.eyebrow || (moduleCategories.find(c => c.id === item.category) || {}).label}</span>
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition group-hover:bg-orange-500 group-hover:text-white"><ArrowRight size={17}/></span>

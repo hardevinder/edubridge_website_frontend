@@ -105,7 +105,7 @@ const related = [
   ['/school-timetable-software', 'Timetable software'],
   ['/school-certificate-generation-software', 'Relieving letters & pay certificates'],
   ['/modules/document-vault', 'Document vault'],
-  ['/mobile-app', 'Staff mobile app'],
+  ['/branded-mobile-apps-for-schools-colleges', 'Staff mobile app'],
 ];
 
 export default function HRPayrollPage() {

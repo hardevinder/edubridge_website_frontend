@@ -202,7 +202,7 @@ export const related = [
   ['/roles/security', 'Security and gate operations', 'How gate staff work with the ERP'],
   ['/school-management-system', 'School Management System', 'All the connected school modules'],
   ['/college-erp', 'College Management System', 'For colleges and universities'],
-  ['/modules/branded-mobile-apps', 'Branded mobile apps', 'Staff, student and parent apps in your name'],
+  ['/branded-mobile-apps-for-schools-colleges', 'Branded mobile apps', 'Staff, student and parent apps in your name'],
 ];
 export const faqs = [
   { q: 'What is a school visitor management system?', a: 'It is software that records every visitor to a school: who they are, why they came, whom they met, and when they arrived and left. It replaces the paper register, and staff can search it later. EduBridge Visitor Management is one module of EduBridge ERP and works for colleges and universities too.' },

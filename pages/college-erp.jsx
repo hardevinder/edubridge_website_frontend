@@ -54,7 +54,7 @@ const faqs = [
   { q: 'Is EduBridge AI-powered?', a: 'Yes. AI helps with question generation, lesson plans, assessments and evaluation of scanned answers, and management can ask questions over live college data. Faculty review academic output before it is published.' },
   { q: 'Can colleges collect fees online?', a: 'Yes. Students pay online through HDFC SmartGateway or PayU, receipts are generated automatically and dues are tracked.' },
   { q: 'Does it work for a group of colleges?', a: 'Yes. Several colleges or campuses can run on EduBridge with central management visibility and campus-level control.' },
-  { q: 'Do students and faculty get a mobile app?', a: 'Yes. Your college gets its own branded iOS and Android apps for students, faculty and staff.' },
+  { q: 'Do students and faculty get a mobile app?', a: 'Yes. Your college can have its own branded iOS and Android apps for shared features such as timetable, attendance, notices, fees and library. Hostel, placement and SGPA pages open in the web ERP.' },
   { q: 'How much does the college ERP cost?', a: 'Pricing depends on student strength and the number of campuses. Book a demo and we’ll send a quote for your college.' },
   ...newFaqs,
 ];

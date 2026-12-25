@@ -238,7 +238,7 @@ export const faqs = [
 export const related = [
   ['/school-management-software', 'School ERP software', 'Plans, modules and pricing'],
   ['/school-management-system', 'School management system', 'The complete guide'],
-  ['/modules/branded-mobile-apps', 'Branded mobile apps', 'Your school’s name and logo'],
+  ['/branded-mobile-apps-for-schools-colleges', 'Branded mobile apps', 'Your school’s name and logo'],
   ['/student-360-view', 'Student 360° view', 'The full record, for school leaders'],
   ['/modules/live-bus-tracking', 'Live bus tracking', 'GPS trips and alerts'],
   ['/school-college-transport-management-software', 'Transport management', 'Routes, buses and staff'],

@@ -117,7 +117,7 @@ const erpLinks = [
   ['/ai-syllabus-breakup-school', 'Syllabus breakup', 'Teachers plan units and periods for the same classes and subjects.'],
   ['/ai-lesson-plan-generator-school', 'Lesson plans & academics', 'Lesson plans, diary, daily tests and practicals link to timetable periods.'],
   ['/school-substitution-management-software', 'Substitution', 'Smart Pick ranks free teachers for every period left without a teacher.'],
-  ['/teacher-performance-appraisal-software', 'Teacher performance', 'Classes taken and substitutions covered count in each teacher’s performance score.'],
+  ['/teacher-performance-appraisal-software', 'Teacher performance', 'The timetable sets how many diary entries and plans to expect, and covers taken are counted.'],
   ['/school-hr-payroll-software', 'Teacher management & HR', 'Staff records, leave and on-duty status feed teacher availability.'],
   ['/school-examination-management-software', 'Examinations', 'Exam syllabus and results connect back to the lessons taught in each period.'],
 ];

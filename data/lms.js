@@ -222,7 +222,7 @@ export const videoIds = ['jX8am6fMDHk', '7OnB0fdPtGc', 'Mrq-GG5RZnQ'];
 export const hub = [
   ['Plan and teach', [['/ai-lesson-plan-generator-school', 'AI lesson plan generator'], ['/ai-syllabus-breakup-school', 'AI syllabus breakup'], ['/modules/syllabus-monitoring', 'Syllabus monitoring'], ['/modules/online-classes', 'Online classes with Zoom'], ['/modules/digital-diary', 'Digital diary'], ['/ai-teacher-assistant-school', 'AI teacher assistant']]],
   ['Practise and assess', [['/ai-worksheet-generator-school', 'AI worksheet generator'], ['/questionforge', 'QuestionForge AI'], ['/ai-assessment-evaluation-school', 'AI assessment and evaluation'], ['/cbt', 'Computer-based tests'], ['/school-examination-management-software', 'Examination management'], ['/exam-result-analysis-software', 'Exam result analysis']]],
-  ['Run the institution', [['/school-management-system', 'School management system'], ['/college-erp', 'College ERP'], ['/school-timetable-software', 'School timetable'], ['/college-timetable-software', 'College timetable'], ['/student-360-view', 'Student 360° view'], ['/teacher-360-view', 'Teacher 360° view'], ['/mobile-app', 'Mobile apps'], ['/case-studies/ai-academic-workflow', 'AI academic workflow case study']]],
+  ['Run the institution', [['/school-management-system', 'School management system'], ['/college-erp', 'College ERP'], ['/school-timetable-software', 'School timetable'], ['/college-timetable-software', 'College timetable'], ['/student-360-view', 'Student 360° view'], ['/teacher-360-view', 'Teacher 360° view'], ['/branded-mobile-apps-for-schools-colleges', 'Mobile apps'], ['/case-studies/ai-academic-workflow', 'AI academic workflow case study']]],
 ];
 
 export const faqs = [

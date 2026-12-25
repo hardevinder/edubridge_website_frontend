@@ -197,3 +197,65 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - Checked against the app and ERP code. The top of `data/parentApp.js` lists what the app does not do; do not add those claims.
 - Canteen and QR card carry "Scoped implementation" and stay out of the structured data.
 - Run `npm run sitemap` after committing so lastmod is right.
+
+## Chatbot, WhatsApp and contact bar (2026-12-25)
+
+- Desktop chatbot is unchanged. Desktop gets a WhatsApp button at the bottom left.
+- Below 1024 px: `components/ChatWidget.jsx` adds small-screen styles to the chat widget, and `components/StickyMobileCTA.jsx` shows Call | WhatsApp | Book Demo at all times.
+- `--cta-h` in `globals.css` is the bar height. Anything fixed to the bottom should use it.
+
+## Library page (2026-12-25)
+
+- `/library` rebuilt around a working library desk. Copy, demo data and the list of features the ERP does not have are in `data/library.js`; the demo's rules are in `components/library/store.js`.
+- The main menu now links to `/library`, and `/modules/library` names it as canonical.
+- Run `npm run sitemap` after committing.
+
+## Report card designer page (2026-12-25)
+
+- `/custom-report-card-designer-school` rebuilt as a live studio. Copy, fictional students and the list of things the ERP does not do are in `data/reportCards.js`; sums and grades are in `components/reportcard/model.js`.
+- Cards are HTML and SVG at A4 size and shrink slightly when text is long. `public/downloads/report-cards/` holds PDFs printed from the page; remake them if a design changes.
+- `studio-in-view` (set on `<html>`) hides the desktop WhatsApp button and result-analyzer pill while the studio is on screen.
+- Fredoka and Source Serif 4 (open licence, OFL) are in `public/fonts/`.
+
+## Website search (December 2026)
+
+- Search button in the header on every public page, plus Ctrl+K / Cmd+K. Code: `components/search/`.
+- `scripts/build-search-index.mjs` runs after every `npm run build` (postbuild) and writes `public/search-index.json` from the finished pages, so new pages are included automatically. The file is git-ignored. Restart the site after the build, as usual.
+- Left out: login, dashboard, admin, API routes, noindex pages, pages whose canonical is another page, and `/privacy/*` (notices for one school's app).
+- Other names for pages, including Hindi and Punjabi, are in `data/searchTerms.js`. Only add words for things the product does.
+- Ranking is in `components/search/engine.js` and runs in a web worker with MiniSearch.
+- Analytics events: `search`, `search_no_results`, `search_result_click`. `demo_form_open` and `generate_lead` also carry `search_term` and `search_result_url` when a search result was opened earlier in the visit. Emails and long numbers are never sent.
+
+## Task and department management page (`/school-task-management-software`)
+
+- Page: `pages/school-task-management-software.jsx`. Sections: `components/tasks/`. Fictional records and wording: `data/departmentTasks.js`. Styles: `styles/Tasks.module.css`.
+- One reducer (`components/tasks/store.js`) feeds every section, so an assigned task shows on the board, dashboard, inbox, phones, charts and annual report. Nothing is saved or sent.
+- Demo only, and labelled so on the page: board view, submit/approve/return for ordinary tasks, side-by-side department table, on-time and monthly charts, "Done here", members and completed tasks in the annual report.
+- The entry in `seoLandingPages` stays, because other landing pages read it for their links.
+- Sample PDF: `public/downloads/department-annual-report-sample.pdf`, printed from the page's own print view. Print it again if the report layout or Science records change.
+- The desktop WhatsApp button steps aside over the demo controls below 1440px (`studio-in-view` class).
+
+## Health and physical education page (`/health-physical-education-software`)
+
+- Rebuilt as one shared demo (`components/healthpe/store.js`): dashboard, profile, five-step workflow, health card, sports register, calendar, roles, parent phone and reports all read the same fictional records in `data/healthPe.js`.
+- Notes on the page say what the ERP does today and what is only a demo. Do not remove them without checking the ERP.
+- Nothing entered on the page is stored or sent. Analytics events carry step, role and sport names only, never health values.
+- Sample PDF: `public/downloads/student-health-card-sample.pdf`. Share image: `public/images/og-health-pe.jpg`.
+- Photos in `public/images/health-pe/` are all CC0: track (rawpixel 5803558), shuttle (rawpixel 5914299); from Wikimedia Commons: chess (Gold-Silver Chess Set), field (Peak to Peak Charter School soccer field), football (Soccer ball on ground), basketball (Basketball hitting a basketball goal), hoop (Freestanding basketball net, Unsplash). No people are identifiable; student portraits are drawings.
+
+## Teacher performance and appraisal page (`/teacher-performance-appraisal-software`)
+
+- Rebuilt as an interactive demo: `data/appraisal.js` (14 fictional teachers), `components/appraisal/*`, `styles/Appraisal.module.css`. The old entry in `data/seoLandingPages.js` was removed.
+- `components/appraisal/store.js` uses the ERP's own scoring rules (weighted average over factors with evidence, provisional below 60% coverage, same-student growth). Every number on the page comes from the same monthly counts.
+- Sample PDF and share image are captured from the page: `public/downloads/teacher-appraisal-report-sample.pdf`, `public/images/og-teacher-appraisal.jpg`. Capture them again after changing the report or the hero.
+- Photos (Wikimedia Commons, no people): UNM Astrophysics blackboards (public domain), Osmania University classroom (CC0), Rows of Desks in Lecture Theatre (CC0), Writing-1209121 (CC0). Teacher portraits are drawn, because made-up scores must not be attached to real people.
+- Homepage section `components/appraisal/HomeAppraisalSection.jsx` gets its figures at build time.
+- Role pages now link modules to their main page (`canonicalPath` in `data/moduleSeo.js`).
+
+## Branded mobile apps page (December 2026)
+
+- New page `/branded-mobile-apps-for-schools-colleges`: `data/brandedApp.js`, `components/brandapp/`, `styles/BrandedApp.module.css`. One brand state (name, logo, two colours, icon, theme) dresses every phone and the page itself. The logo is read in the browser and never uploaded.
+- `/modules/branded-mobile-apps` and `/mobile-app` return HTTP 301 to it (`next.config.mjs`). The old `/mobile-app` page and its component were removed because they had the same subject. `data/moduleLinks.js` gives module cards the direct address.
+- Feature labels: "With app version 1.1" marks what is not in the published Android app. Update `data/brandedApp.js` when 1.1 is released.
+- Published apps were checked on both stores on 25 December 2026. No ratings or download counts are shown.
+- Homepage section `components/home/HomeBrandedApp.jsx`, menus, footer, search, brochures and related links point to the new page.

@@ -1,0 +1,30 @@
+/* /school-task-management-software: a wall planner. --ink planner blue-black, --main cobalt, --tint its lightest tone, --mark for marks on dark. */
+.page { --ink:#0f1a45; --main:#2b46c8; --tint:#eef1fc; --mark:#ffd166; }
+.dark { background:var(--ink); color:#fff; }
+.tint { background:var(--tint); }
+.hero { background:linear-gradient(#ffffff0d 1px, transparent 1px) 0 0/100% 64px, linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0/64px 100%, var(--ink); color:#fff; }
+
+/* Planner: a lane for each department, a column for each day. */
+.days { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); }
+.lane { position:relative; background:linear-gradient(90deg, #e2e8f0 1px, transparent 1px) 0 0/20% 100%; }
+.today { position:absolute; top:0; bottom:0; left:0; width:20%; background:#2b46c814; }
+.strip { position:relative; margin:4px 3px; border-radius:6px; border-left:5px solid var(--c); background:color-mix(in srgb, var(--c) 13%, #fff); color:#0f172a; transition:background-color .5s ease; }
+.strip.done { background:var(--c); color:#fff; }
+.enter { animation:enter .55s cubic-bezier(.2,.9,.3,1); }
+@keyframes enter { from { transform:translateY(-26px); opacity:0; } }
+
+.fresh { animation:fresh 2.2s ease-out; }
+@keyframes fresh { 0%, 30% { background-color:#fff0c2; } }
+.bar { transition:width .5s ease, height .5s ease; }
+.over { outline:2px dashed var(--main); outline-offset:-2px; }
+
+/* Before and after: loose scraps settle into one list. */
+.scrap { transition:transform .6s cubic-bezier(.2,.9,.3,1), border-radius .4s ease, background-color .4s ease; }
+@media (min-width:768px) { .loose .scrap:nth-child(1) { transform:rotate(-3deg) translate(6px,4px); } .loose .scrap:nth-child(2) { transform:rotate(2.5deg) translate(70px,-4px); } .loose .scrap:nth-child(3) { transform:rotate(-1.5deg) translate(110px,2px); } .loose .scrap:nth-child(4) { transform:rotate(3deg) translate(10px,6px); } .loose .scrap:nth-child(5) { transform:rotate(-2.5deg) translate(30px,2px); } .loose .scrap:nth-child(6) { transform:rotate(1.5deg) translate(120px,-6px); } }
+
+/* Paper: the duty slip and the annual report. */
+.paper { background:#fffefa; color:#0f172a; box-shadow:0 1px 0 #d9d4c4, 0 22px 44px -22px rgba(15,26,69,.45); }
+.slip { background-image:radial-gradient(circle at 0 50%, var(--tint) 7px, transparent 7.5px), radial-gradient(circle at 100% 50%, var(--tint) 7px, transparent 7.5px); background-size:100% 26px; }
+.print { position:absolute; left:-99999px; top:0; }
+@media print { .print { position:static; } .print .paper { box-shadow:none; background:#fff; padding:0; } .print h4 { break-after:avoid; } .print li, .print dl { break-inside:avoid; } }
+@media (prefers-reduced-motion: reduce) { .enter, .fresh { animation:none; } .strip, .bar, .scrap { transition:none; } }

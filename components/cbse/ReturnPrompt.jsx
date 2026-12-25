@@ -53,7 +53,7 @@ export default function ReturnPrompt() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 30 }}
-          className="fixed inset-x-3 bottom-24 z-[60] mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_30px_80px_rgba(15,23,42,.35)] md:bottom-6 md:left-auto md:right-6 md:mx-0"
+          className="fixed inset-x-3 bottom-[calc(var(--cta-h,0px)+12px)] z-[80] mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_30px_80px_rgba(15,23,42,.35)] lg:bottom-6 lg:left-auto lg:right-6 lg:z-[60] lg:mx-0"
         >
           <button ref={closeRef} type="button" onClick={() => setShow(false)} className="absolute right-3 top-3 rounded-full p-1.5 text-slate-500 hover:bg-slate-100" aria-label="Close"><X size={18} /></button>
           <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-[.14em] text-orange-700"><Sparkles size={14} /> Got your board result analysis?</p>

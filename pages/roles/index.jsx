@@ -13,6 +13,7 @@ import SEOHead from '../../components/SEOHead';
 import RoleCatalog from '../../components/RoleCatalog';
 import { roleCategories, roles } from '../../data/roleCatalog';
 import { moduleMap } from '../../data/moduleCatalog';
+import { moduleHref } from '../../data/moduleLinks';
 
 const roleIcons = {
   management: Building2, principal: School, admin: ShieldCheck, coordinator: CalendarRange, hod: Network, examination: ClipboardList,
@@ -191,7 +192,7 @@ function RoleExplorer() {
                       <div>
                         <p className="text-xs font-black uppercase tracking-[.16em] text-slate-400">Connected modules</p>
                         <div className="mt-3 flex flex-wrap gap-2">
-                          {mods.map(([m, t]) => <Link key={m} href={`/modules/${m}`} className={`rounded-full px-3 py-1.5 text-xs font-bold transition hover:opacity-80 ${st.soft}`}>{t}</Link>)}
+                          {mods.map(([m, t]) => <Link key={m} href={moduleHref(m)} className={`rounded-full px-3 py-1.5 text-xs font-bold transition hover:opacity-80 ${st.soft}`}>{t}</Link>)}
                         </div>
                       </div>
                     )}

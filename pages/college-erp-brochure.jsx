@@ -156,7 +156,7 @@ const chapters = [
       'Internal messaging between staff; department notices and public pages',
       'WhatsApp Business integration; email and SMS reminders',
     ],
-    links: [['Mobile apps', '/mobile-app'], ['Secure chat', '/secure-school-chat-app']],
+    links: [['Mobile apps', '/branded-mobile-apps-for-schools-colleges'], ['Secure chat', '/secure-school-chat-app']],
   },
   {
     id: 'ai', page: 17, icon: Sparkles,

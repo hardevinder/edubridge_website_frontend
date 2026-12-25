@@ -402,17 +402,26 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .hd-ai b { color:#0f172a; font-size:.68rem; font-weight:900; }
 .hd-ai em { color:#64748b; font-size:.6rem; font-style:normal; }
 
-/* ---------- Sticky mobile demo bar (components/StickyMobileCTA.jsx) ---------- */
-.sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; gap:.6rem; border-top:1px solid #e2e8f0; background:rgba(255,255,255,.96); padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); box-shadow:0 -10px 30px rgba(15,23,42,.08); backdrop-filter:blur(12px); transform:translateY(110%); transition:transform .3s ease; }
-.sticky-cta.is-on { transform:none; }
-.sticky-cta a, .sticky-cta button { display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:.45rem; border-radius:.9rem; font-size:.95rem; font-weight:800; }
-.sticky-cta-call { flex:0 0 auto; border:1px solid #cbd5e1; padding:0 1.1rem; color:#0f172a; }
-.sticky-cta-demo { flex:1; background:#cc4a10; color:#fff; box-shadow:0 8px 20px rgba(249,115,22,.3); }
-@media (max-width:767px) {
-  .sticky-cta { display:flex; }
-  body.has-sticky-cta { padding-bottom:70px; }
+/* ---------- Contact bar and WhatsApp button (components/StickyMobileCTA.jsx) ---------- */
+/* --cta-h is the bar height. The chatbot and other bottom messages use it to stay clear of the bar. */
+.sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; gap:.5rem; border-top:1px solid #e2e8f0; background:#fff; padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom, 0px)); box-shadow:0 -10px 30px rgba(15,23,42,.08); }
+.sticky-cta a, .sticky-cta button { display:inline-flex; flex:1 1 auto; align-items:center; justify-content:center; gap:.4rem; border-radius:.9rem; padding:0 .6rem; font-size:.9rem; font-weight:800; white-space:nowrap; }
+.sticky-cta .sticky-cta-call { border:1px solid #cbd5e1; color:#0f172a; }
+.sticky-cta .sticky-cta-wa { border:1px solid #86cfa5; color:#0b6b3a; }
+.sticky-cta .sticky-cta-demo { flex-grow:3; background:#cc4a10; color:#fff; }
+.sticky-cta :focus-visible, .whatsapp-float:focus-visible { outline:3px solid #0f172a; outline-offset:2px; }
+.whatsapp-float { position:fixed; left:1rem; bottom:4.25rem; z-index:40; display:none; height:56px; width:56px; align-items:center; justify-content:center; border-radius:9999px; background:#178a48; color:#fff; box-shadow:0 8px 24px rgba(15,23,42,.22); transition:background .2s ease; }
+.whatsapp-float:hover { background:#11703a; }
+@media (max-width:1023px) {
+  .has-contact-bar { --cta-h:calc(66px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom:var(--cta-h); }
+  .has-contact-bar body { padding-bottom:var(--cta-h); }
+  .sticky-cta { display:flex; height:calc(66px + env(safe-area-inset-bottom, 0px)); }
 }
-@media (prefers-reduced-motion: reduce) { .sticky-cta { transition:none; } }
+@media (max-width:359px) { .sticky-cta { gap:.35rem; padding-inline:.5rem; } .sticky-cta a, .sticky-cta button { padding:0 .45rem; font-size:.82rem; } .sticky-cta .sticky-cta-demo svg { display:none; } }
+@media (min-width:1024px) { .whatsapp-float { display:flex; } }
+/* A tool that fills the screen (the report card studio) moves these buttons out of its way. */
+.studio-in-view .whatsapp-float, .studio-in-view .analyzer-pill { visibility:hidden; opacity:0; }
+@media print { .sticky-cta, .whatsapp-float { display:none; } }
 
 /* Chat typing indicator (AI chatbot page and homepage preview) */
 .eb-typing { display: inline-flex; align-items: center; gap: 4px; }

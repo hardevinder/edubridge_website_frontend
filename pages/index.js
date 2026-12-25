@@ -4,7 +4,6 @@ import { crmBrochure } from '../data/admissionsCRM';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Bell,
   BookOpen,
   Boxes,
   BrainCircuit,
@@ -20,12 +19,10 @@ import {
   Wallet,
   Building2,
   BusFront,
-  CalendarCheck,
   CheckCircle2,
   ClipboardCheck,
   GraduationCap,
   Landmark,
-  Receipt,
   Layers3,
   Smartphone,
   Sparkles,
@@ -45,10 +42,12 @@ import HomeFieldProSection from '../components/fieldpro/HomeFieldProSection';
 import HomeWhatsAppSection from '../components/whatsapp/HomeWhatsAppSection';
 import HomeBrochureSection from '../components/brochure/HomeBrochureSection';
 import BrochureChooser from '../components/brochure/BrochureChooser';
+import HomeAppraisalSection from '../components/appraisal/HomeAppraisalSection';
 import HomeHigherEd, { HeroAudience } from '../components/higher-ed/HomeHigherEd';
 import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
 import TransportAppsShowcase from '../components/home/TransportAppsShowcase';
+import HomeBrandedApp from '../components/home/HomeBrandedApp';
 import CampusWalkthrough from '../components/home/CampusWalkthrough';
 
 const keyModules = [
@@ -182,12 +181,14 @@ function trackSpotlight(e) {
 export async function getStaticProps() {
   const { modules, moduleCategories, moduleMap } = await import('../data/moduleCatalog');
   const { roles, roleCategories } = await import('../data/roleCatalog');
+  const { homePeople } = await import('../components/appraisal/store');
   return {
     props: {
       roleGroups: roleCategories.map((c) => ({
         ...c,
         roles: roles.filter((x) => x.category === c.id).map(({ slug, title, eyebrow }) => ({ slug, title, eyebrow })),
       })),
+      people: homePeople(),
       stats: { modules: modules.length, categories: moduleCategories.length, roles: roles.length },
       marqueeRows: marqueeSlugs.map((row) =>
         row.filter((slug) => moduleMap[slug]).map((slug) => ({ slug, title: moduleMap[slug].title })),
@@ -196,7 +197,7 @@ export async function getStaticProps() {
   };
 }
 
-export default function Home({ stats, marqueeRows, roleGroups }) {
+export default function Home({ stats, marqueeRows, roleGroups, people }) {
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -474,6 +475,8 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
           </div>
         </section>
 
+        <HomeAppraisalSection people={people} />
+
         <HomeBrochureSection />
 
         <section className="overflow-hidden border-y border-orange-100 bg-orange-50/60 py-16">
@@ -516,45 +519,7 @@ export default function Home({ stats, marqueeRows, roleGroups }) {
           </div>
         </section>
 
-        <section className="apps-section relative overflow-hidden py-16 md:py-24">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.1fr_.9fr]">
-            <Reveal className="order-2 lg:order-1">
-              <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white"><Smartphone size={23} /></span>
-              <p className="relative mt-7 text-xs font-black uppercase tracking-[.18em] text-orange-600">Your institution. Your identity.</p>
-              <h2 className="relative mt-3 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">Institution-branded iOS & Android apps.</h2>
-              <p className="relative mt-5 max-w-xl leading-7 text-slate-600">
-                Extend your digital campus with mobile experiences carrying your institution name, logo and visual identity, with role-focused workflows for students, parents, teachers and operational teams.
-              </p>
-              <Link href="/modules/branded-mobile-apps" className="relative mt-7 inline-flex items-center gap-2 font-black text-orange-600">
-                Explore branded apps <ArrowRight size={17} />
-              </Link>
-            </Reveal>
-
-            <Reveal delay={0.1} y={50} className="order-1 flex justify-center lg:order-2">
-              <div className="phone" aria-label="Illustration of an institution-branded parent app">
-                <div className="phone-notch" />
-                <div className="phone-head">
-                  <span className="phone-logo">YS</span>
-                  <span><b>Your School</b><small>Parent app</small></span>
-                </div>
-                <div className="phone-feed">
-                  {[
-                    [CalendarCheck, 'Attendance marked', 'Aarav · Present at 8:02 AM'],
-                    [BusFront, 'Bus 7 arriving', 'Pickup point in ~6 min'],
-                    [Receipt, 'Fee receipt ready', 'Term 2 · download PDF'],
-                    [Bell, 'New circular', 'Annual sports day schedule'],
-                  ].map(([Icon, title, meta], i) => (
-                    <div key={title} className="phone-card" style={{ '--d': `${i * 0.9}s` }}>
-                      <span><Icon size={15} /></span>
-                      <p><b>{title}</b><small>{meta}</small></p>
-                    </div>
-                  ))}
-                </div>
-                <div className="phone-glow" aria-hidden="true" />
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <HomeBrandedApp />
 
         <TransportAppsShowcase />
 

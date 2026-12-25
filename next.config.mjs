@@ -29,6 +29,8 @@ const nextConfig = {
         destination: 'https://www.edubridgeerp.in/:path',
         permanent: true,
       },
+      // The branded apps page replaced these two. 301 is asked for by name (permanent: true would send 308).
+      ...['/modules/branded-mobile-apps', '/mobile-app'].map((source) => ({ source, destination: '/branded-mobile-apps-for-schools-colleges', statusCode: 301 })),
       ...mergedPages.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },

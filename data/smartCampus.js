@@ -102,7 +102,7 @@ export const faqs = [
 export const related = [
   ['/student-360-view', 'Student 360° View', 'The complete timeline in detail'],
   ['/modules/student-id-cards', 'Student ID Cards', 'Templates, previews and bulk PDFs'],
-  ['/modules/branded-mobile-apps', 'Branded Mobile Apps', 'Your school’s name and logo'],
+  ['/branded-mobile-apps-for-schools-colleges', 'Branded Mobile Apps', 'Your school’s name and logo'],
   ['/school-fee-management-software', 'Fee Management', 'Dues, payments and receipts'],
   ['/visitor-management', 'Visitor Management', 'Who is on campus, and why'],
   ['/health-physical-education-software', 'Health & Physical Education', 'Growth, screenings and fitness'],

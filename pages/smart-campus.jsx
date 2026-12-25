@@ -87,7 +87,7 @@ export default function SmartCampusPage() {
             <div className={wrap}>
               <Head id="apps-title" sub="Smart Campus reaches people where they are: a parent at work, a teacher between periods.">Integrated Parent and Staff Mobile Applications</Head><p className="mt-6"><Tag status="live" /></p>
               <div className="mt-10 grid gap-12 md:grid-cols-2">{[['For parents', d.parentApp], ['For staff', d.staffApp]].map(([t, items]) => <div key={t}><h3 className="border-b-2 border-slate-950 pb-3 text-xl font-black text-slate-950">{t}</h3><ul>{items.map((x) => <li key={x} className="border-b border-slate-200 py-3 font-semibold leading-6 text-slate-800">{x}</li>)}</ul></div>)}</div>
-              <p className="mt-8"><Link href="/modules/branded-mobile-apps" className={link}>See the branded mobile apps</Link></p>
+              <p className="mt-8"><Link href="/branded-mobile-apps-for-schools-colleges" className={link}>See the branded mobile apps</Link></p>
             </div>
           </section>
 

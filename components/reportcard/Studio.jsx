@@ -1,0 +1,71 @@
+import { useEffect, useRef, useState } from 'react';
+import { Download, Maximize2, Printer, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
+import { chartStyles, designOf, designs, fonts, palettes, scales, sectionsList, stageOf, stages, students, terms } from '../../data/reportCards';
+import { build, defaults, r1 } from './model';
+import { canWide, Sheet } from './Sheet';
+import { track } from '../../utils/track';
+import s from '../../styles/ReportCards.module.css';
+
+export const Seg = ({ label, items, value, onChange, dark }) => <div role="group" aria-label={label} className={`flex flex-wrap gap-1 rounded-2xl p-1 ${dark ? 'bg-white/10' : 'bg-slate-100'}`}>{items.map(([id, name]) => <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)} className={`min-h-[40px] flex-1 whitespace-nowrap rounded-xl px-3 text-sm font-semibold ${value === id ? 'bg-white text-slate-950 shadow-sm' : dark ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-white/60'}`}>{name}</button>)}</div>;
+const input = 'mt-1 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-950 focus:border-[#0f5c57] focus:outline-none focus:ring-2 focus:ring-[#0f5c57]/30 md:text-sm';
+const Text = ({ label, ...p }) => <label className="block text-sm font-semibold text-slate-800">{label}<input type="text" className={input} {...p} onChange={(e) => p.onChange(e.target.value)} /></label>;
+const Pick = ({ label, items, ...p }) => <label className="block text-sm font-semibold text-slate-800">{label}<select className={input} {...p} onChange={(e) => p.onChange(e.target.value)}>{items.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>;
+const Switch = ({ label, on, set }) => <label className="flex min-h-[40px] cursor-pointer items-center justify-between gap-3 text-sm text-slate-800">{label}<span className="relative"><input type="checkbox" role="switch" checked={on} onChange={(e) => set(e.target.checked)} className="peer sr-only" /><span className="block h-6 w-11 rounded-full bg-slate-400 transition peer-checked:bg-[#0f5c57] peer-focus-visible:ring-2 peer-focus-visible:ring-orange-500 peer-focus-visible:ring-offset-2" /><span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition peer-checked:translate-x-5" /></span></label>;
+
+function Upload({ label, value, onChange }) {
+  const [err, setErr] = useState('');
+  const read = (e) => {
+    const f = e.target.files?.[0]; e.target.value = ''; if (!f) return;
+    if (!/^image\/(png|jpe?g|webp)$/.test(f.type) || f.size > 4e6) { setErr('Choose a PNG, JPG or WebP image under 4 MB.'); return; }
+    const r = new FileReader(); r.onload = () => { setErr(''); onChange(r.result); }; r.readAsDataURL(f);
+  };
+  return <div className="text-sm"><div className="flex items-center gap-2"><label className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-xl border border-dashed border-slate-500 px-3 font-semibold text-slate-800 focus-within:ring-2 focus-within:ring-[#0f5c57] hover:bg-slate-50">{value ? `Change ${label}` : `Try your own ${label}`}<input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={read} /></label>{value && <button type="button" onClick={() => onChange('')} className="min-h-[44px] px-2 font-semibold text-slate-700 underline">Remove</button>}</div>{err && <p role="alert" className="mt-1 text-red-700">{err}</p>}</div>;
+}
+
+function Groups({ o, set, only }) {
+  const st = stageOf(o.stage); const d = designOf(o.design); const pre = o.stage === 'pre';
+  const show = (k, v) => { const n = { ...o.show, [k]: v }; if (!n.marks && !n.grades) n[k === 'marks' ? 'grades' : 'marks'] = true; set({ show: n }); };
+  const g = {
+    design: ['Design', <div key="d" className="space-y-1">{st.designs.map((id) => <button key={id} type="button" aria-pressed={o.design === id} onClick={() => set({ design: id, a: '', b: '', wide: false })} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold ${o.design === id ? 'bg-[#0f3f3a] text-white' : 'text-slate-800 hover:bg-slate-100'}`}><span className="flex -space-x-1.5" aria-hidden="true">{[designOf(id).a, designOf(id).b].map((c) => <i key={c} className="h-5 w-5 rounded-full border-2 border-white" style={{ background: c }} />)}</span>{designOf(id).name}</button>)}</div>],
+    school: ['School branding', <div key="s" className="space-y-3"><Text label="School name" value={o.school} maxLength={44} onChange={(v) => set({ school: v })} /><Text label="Address or contact line" value={o.address} maxLength={70} onChange={(v) => set({ address: v })} /><Upload label="logo" value={o.logo} onChange={(v) => set({ logo: v })} /><p className="text-xs leading-5 text-slate-600">Your logo and photo stay in this browser. They are not uploaded.</p></div>],
+    student: ['Student', <div key="t" className="space-y-3"><Pick label="Sample student" value={o.student} items={st.students.map((id) => [id, `${students[id].name}, ${students[id].cls}`])} onChange={(v) => set({ student: v, remark: '', photo: '' })} /><Upload label="photo" value={o.photo} onChange={(v) => set({ photo: v })} /></div>],
+    assess: ['Assessment', <div key="a" className="space-y-3"><Text label="Report card title" value={o.title} maxLength={34} onChange={(v) => set({ title: v })} /><div className="grid grid-cols-2 gap-2"><Text label="Session" value={o.session} maxLength={12} onChange={(v) => set({ session: v })} /><Text label="Exam name" value={o.exam} placeholder={terms[o.term]} maxLength={22} onChange={(v) => set({ exam: v })} /></div><div><p className="mb-1 text-sm font-semibold text-slate-800">Results from</p><Seg label="Term" items={terms.map((t, i) => [i, t])} value={o.term} onChange={(v) => set({ term: v })} /></div><Pick label="Grading pattern" value={o.scale} items={Object.entries(scales).filter(([, x]) => x.stage === (pre ? 'pre' : 'marks')).map(([k, x]) => [k, x.name])} onChange={(v) => set({ scale: v })} /><label className="block text-sm font-semibold text-slate-800">Teacher’s remark<textarea rows={4} maxLength={230} className={`${input} h-auto py-2 leading-6`} value={o.remark || students[o.student].remark} onChange={(e) => set({ remark: e.target.value })} /></label></div>],
+    show: ['Show on the card', <div key="v">{sectionsList.filter(([k]) => !(pre && k === 'marks') && !(o.design === 'classic' && k === 'footer') && !(o.design === 'senior' && k === 'footer')).map(([k, n]) => <Switch key={k} label={pre && k === 'cosch' ? 'Milestones and activities' : pre && k === 'chart' ? 'Progress pictures' : pre && k === 'grades' ? 'Skill words' : n} on={o.show[k]} set={(v) => show(k, v)} />)}</div>],
+    type: ['Typography', <Seg key="f" label="Typeface" items={fonts} value={o.font} onChange={(v) => set({ font: v })} />],
+    colour: ['Colours', <div key="c"><div className="flex flex-wrap gap-2">{palettes.map(([n, a, b]) => <button key={n} type="button" aria-label={`${n} colours`} title={n} aria-pressed={(o.a || d.a) === a && (o.b || d.b) === b} onClick={() => set({ a, b })} className="h-10 w-10 rounded-full ring-offset-2 aria-pressed:ring-2 aria-pressed:ring-slate-900" style={{ background: `linear-gradient(135deg, ${a} 50%, ${b} 50%)` }} />)}</div><div className="mt-3 grid grid-cols-2 gap-2">{[['a', 'Main'], ['b', 'Accent']].map(([k, n]) => <label key={k} className="flex items-center gap-2 text-sm font-semibold text-slate-800"><input type="color" value={o[k] || d[k]} onChange={(e) => set({ [k]: e.target.value })} className="h-10 w-12 cursor-pointer rounded-lg border border-slate-300 bg-white p-1" />{n}</label>)}</div></div>],
+    chart: ['Chart style', pre ? <p key="n" className="text-sm leading-6 text-slate-700">Pre-primary designs use pictures of progress in place of mark charts.</p> : <Seg key="h" label="Chart style" items={chartStyles} value={o.chart} onChange={(v) => set({ chart: v })} />],
+    layout: ['Page layout', <div key="l" className="space-y-3"><Seg label="Orientation" items={[['p', 'Portrait'], ['l', 'Landscape']].filter(([k]) => k === 'p' || canWide(o))} value={o.wide ? 'l' : 'p'} onChange={(v) => set({ wide: v === 'l' })} />{!canWide(o) && <p className="text-xs leading-5 text-slate-600">{pre ? 'These designs are' : 'This design is'} portrait only.{pre ? '' : ' Try Modern Minimalist for landscape.'}</p>}<Pick label="Page border" value={o.border} items={[['none', 'None'], ['line', 'Single line'], ['double', 'Double line']]} onChange={(v) => set({ border: v })} /><Switch label="Tighter rows" on={o.tight} set={(v) => set({ tight: v })} /></div>],
+  };
+  return only.map((k) => <section key={k} className="border-b border-slate-200 px-5 py-5 last:border-0"><h3 className="mb-3 text-[15px] font-black text-slate-950">{g[k][0]}</h3>{g[k][1]}</section>);
+}
+
+export default function Studio({ o, setO, onOpen, onPrint }) {
+  const panel = useRef(null); const card = useRef(null); const [tab, setTab] = useState(null);
+  const set = (x) => setO((p) => ({ ...p, ...x }));
+  const pick = (stage) => { setO((p) => ({ ...p, ...defaults(stage), school: p.school, address: p.address, logo: p.logo, title: p.title, session: p.session })); track('report_card_stage', { stage }); };
+  useEffect(() => { if (tab && !panel.current.open) { card.current.scrollIntoView({ block: 'start' }); panel.current.showModal(); } }, [tab]);
+  // While the studio is on screen, the site's bottom-left buttons step aside so they never cover a setting.
+  const frame = useRef(null);
+  useEffect(() => { const c = document.documentElement.classList; const io = new IntersectionObserver(([e]) => c.toggle('studio-in-view', e.isIntersecting), { rootMargin: '-55% 0px 0px 0px' }); io.observe(frame.current); return () => { io.disconnect(); c.remove('studio-in-view'); }; }, []);
+  const m = build(o); const act = 'inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-bold';
+  const tabs = [['design', 'Design', ['design']], ['school', 'School', ['school']], ['student', 'Student', ['student']], ['assess', 'Assessment', ['assess']], ['show', 'Sections', ['show']], ['style', 'Style', ['colour', 'type', 'chart', 'layout']]];
+  return (
+    <div ref={frame} className="overflow-hidden rounded-[26px] bg-white text-slate-900 shadow-2xl shadow-black/40">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 md:px-5">
+        <div role="group" aria-label="School stage" className={`${s.scroll} -mx-1 flex max-w-full gap-1 overflow-x-auto px-1`}>{stages.map((x) => <button key={x.id} type="button" aria-pressed={o.stage === x.id} onClick={() => pick(x.id)} className={`min-h-[44px] shrink-0 rounded-full px-4 text-sm font-bold ${o.stage === x.id ? 'bg-[#0f3f3a] text-white' : 'text-slate-700 hover:bg-slate-100'}`}>{x.short}</button>)}</div>
+        <div className="flex flex-wrap items-center gap-1"><button type="button" className={`${act} hover:bg-slate-100`} onClick={() => { setO(defaults(o.stage)); }}><RotateCcw size={17} aria-hidden="true" />Reset</button><button type="button" className={`${act} hover:bg-slate-100`} onClick={() => onOpen(o)}><Maximize2 size={17} aria-hidden="true" />Full screen</button><a href={`/downloads/report-cards/${o.design}.pdf`} download className={`${act} hover:bg-slate-100`}><Download size={17} aria-hidden="true" />Sample PDF</a><button type="button" className={`${act} bg-[#0f3f3a] text-white hover:bg-[#0a2c29]`} onClick={() => onPrint(o)}><Printer size={17} aria-hidden="true" />Print preview</button></div>
+      </div>
+      <div className="xl:grid xl:h-[880px] xl:grid-cols-[292px_minmax(0,1fr)_292px]">
+        <div className={`${s.scroll} hidden overflow-y-auto border-r border-slate-200 xl:block`} tabIndex={0} role="region" aria-label="Content settings"><Groups o={o} set={set} only={['design', 'school', 'student', 'assess']} /></div>
+        <div ref={card} className={`${s.desk} flex scroll-mt-20 flex-col items-center justify-center px-3 py-5 md:px-8`}>
+          <div className="w-full" style={{ maxWidth: o.wide ? 860 : 562 }}><div className={s.paper}><Sheet o={o} /></div></div>
+          <p className="mt-4 text-center text-sm text-slate-700" role="status">{m.rows ? <><b className="text-slate-950">{m.total} of {m.full}</b> marks, <b className="text-slate-950">{r1(m.pct)}%</b>, grade <b className="text-slate-950">{m.grade}</b></> : <>{m.name}, {m.exam}: growing in {m.areas.length} development areas</>}. Fictional student.</p>
+          <div className={`${s.scroll} mt-4 flex max-w-full gap-2 overflow-x-auto pb-1 xl:hidden`} role="group" aria-label="Customise">{tabs.map(([k, n]) => <button key={k} type="button" onClick={() => setTab(k)} className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-slate-900 shadow-sm">{k === 'design' && <SlidersHorizontal size={16} aria-hidden="true" />}{n}</button>)}</div>
+        </div>
+        <div className={`${s.scroll} hidden overflow-y-auto border-l border-slate-200 xl:block`} tabIndex={0} role="region" aria-label="Appearance settings"><Groups o={o} set={set} only={['show', 'colour', 'type', 'chart', 'layout']} /></div>
+      </div>
+      <dialog ref={panel} className={s.panel} aria-label="Customise the report card" onClose={() => setTab(null)} onClick={(e) => e.target === panel.current && panel.current.close()}>{tab && <div className="flex max-h-[58dvh] flex-col"><div className="flex items-center gap-2 border-b border-slate-200 px-2 py-2"><div className={`${s.scroll} flex flex-1 gap-1 overflow-x-auto`} role="group" aria-label="Settings">{tabs.map(([k, n]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={`min-h-[44px] shrink-0 rounded-full px-3.5 text-sm font-bold ${tab === k ? 'bg-[#0f3f3a] text-white' : 'text-slate-700'}`}>{n}</button>)}</div><button type="button" onClick={() => panel.current.close()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100" aria-label="Done"><X size={20} aria-hidden="true" /></button></div><div className="overflow-y-auto pb-6"><Groups o={o} set={set} only={tabs.find(([k]) => k === tab)[2]} /></div></div>}</dialog>
+    </div>
+  );
+}
+export { designs };

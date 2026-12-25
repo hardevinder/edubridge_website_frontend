@@ -109,7 +109,7 @@ function Page() {
         <div className={wrap}>
           <Head id="brand-title" dark sub="Families should see your name on their phone, not a software company’s. EduBridge builds school apps with your name, logo, icon, splash screen and colours.">Your School. Your Brand. Your App.</Head>
           <div className="mt-10"><BrandStudio /></div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"><button type="button" onClick={() => demo('brand')} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 font-bold text-slate-950 hover:bg-slate-100">Get Your School’s Branded App</button><Link href="/modules/branded-mobile-apps" className="font-bold underline underline-offset-4">About branded mobile apps</Link></div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"><button type="button" onClick={() => demo('brand')} className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 font-bold text-slate-950 hover:bg-slate-100">Get Your School’s Branded App</button><Link href="/branded-mobile-apps-for-schools-colleges" className="font-bold underline underline-offset-4">About branded mobile apps</Link></div>
           <p className="mt-5 text-sm leading-6 text-white/85">Branded apps are subject to your subscription and the deployment arrangements agreed with you.</p>
         </div>
       </section>

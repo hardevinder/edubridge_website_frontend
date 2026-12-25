@@ -131,7 +131,7 @@ export const welfare = [
 export const campus = [
   ['/college-lecture-attendance-software', 'Lecture attendance'], ['/college-timetable-software', 'Timetable'], ['/school-fee-management-software', 'Fees'], ['/school-hr-payroll-software', 'HR and payroll'],
   ['/teacher-performance-appraisal-software', 'Faculty appraisal'], ['/library', 'Library'], ['/school-laboratory-inventory-management-software', 'Laboratory and department stock'], ['/school-college-transport-management-software', 'Transport and GPS'],
-  ['/visitor-management', 'Visitors'], ['/school-certificate-generation-software', 'Certificates'], ['/secure-school-chat-app', 'Secure chat'], ['/school-task-management-software', 'Tasks'], ['/group-of-colleges-management-software', 'Group of colleges'], ['/mobile-app', 'Branded apps'],
+  ['/visitor-management', 'Visitors'], ['/school-certificate-generation-software', 'Certificates'], ['/secure-school-chat-app', 'Secure chat'], ['/school-task-management-software', 'Tasks'], ['/group-of-colleges-management-software', 'Group of colleges'], ['/branded-mobile-apps-for-schools-colleges', 'Branded apps'],
 ];
 
 const w = (slug, name, headline, widgets, app, href, label) => ({ slug, name, headline, widgets, app, href, label });

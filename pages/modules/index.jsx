@@ -9,6 +9,7 @@ import ProductSpotlights from '../../components/ProductSpotlights';
 import SEOHead from '../../components/SEOHead';
 import { iconFor } from '../../components/moduleIcons';
 import { moduleCategories, modules } from '../../data/moduleCatalog';
+import { moduleHref } from '../../data/moduleLinks';
 
 const countBy = Object.fromEntries(moduleCategories.map((c) => [c.id, modules.filter((m) => m.category === c.id).length]));
 const half = Math.ceil(modules.length / 2);
@@ -31,7 +32,7 @@ function ModuleCard({ item }) {
   const Icon = iconFor(item.category);
   const cat = moduleCategories.find((c) => c.id === item.category);
   return (
-    <Link href={item.slug === 'admission-crm' ? '/admission-crm' : `/modules/${item.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/70">
+    <Link href={item.slug === 'admission-crm' ? '/admission-crm' : moduleHref(item.slug)} className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/70">
       <div aria-hidden className="absolute -right-14 -top-14 h-36 w-36 rounded-full bg-orange-200/0 blur-2xl transition group-hover:bg-orange-200/70" />
       <div className="relative flex items-start justify-between gap-3">
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-950 text-orange-400 transition group-hover:bg-orange-500 group-hover:text-white"><Icon size={20} /></span>

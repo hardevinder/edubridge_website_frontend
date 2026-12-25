@@ -48,7 +48,7 @@ const areas = [
     text: 'Attendance, leave, holidays and salary structures share one employee record. Geo-fenced app punch-in (no biometric machine needed), PF, ESI, professional tax and TDS, loss-of-pay from attendance, and payroll runs from draft to published to paid with payslips emailed.' },
   { icon: MessageCircle, title: 'Parent communication', page: 12, href: '/school-communication-software', link: 'School communication software',
     text: 'Circulars, push notifications, parent-teacher meetings and secure in-app chat between students and their assigned teachers, without sharing personal phone numbers.' },
-  { icon: MonitorSmartphone, title: 'School mobile apps', page: 16, href: '/mobile-app', link: 'School mobile apps',
+  { icon: MonitorSmartphone, title: 'School mobile apps', page: 16, href: '/branded-mobile-apps-for-schools-colleges', link: 'School mobile apps',
     text: `${b.roleDashboards} role-based dashboards on the web plus iOS and Android apps that carry your school’s name, logo and colours, for leadership, teachers, parents, students, drivers and office teams.` },
   { icon: BusFront, title: 'Transport & live bus tracking', page: 14, href: '/school-college-transport-management-software', link: 'School transport management software',
     text: 'Connected apps for the transport admin, the driver and families. Live location comes from the driver app during active trips, with pickup and drop attendance, arrival alerts, transport fees in the fee ledger and insurance, registration and fitness documents for every vehicle.' },
