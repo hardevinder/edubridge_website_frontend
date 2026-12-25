@@ -1,3 +1,5 @@
+import WebsiteAnalyticsPreference from '../components/WebsiteAnalyticsPreference';
+import { recordWebsitePageView } from '../utils/websiteTraffic';
 import Head from 'next/head';
 import Script from 'next/script';
 import '../styles/globals.css';
@@ -29,6 +31,41 @@ export default function App({ Component, pageProps }) {
   const isAdminPage = router.pathname.startsWith('/admin');
 
   useEffect(() => {
+
+    if (!isProduction || !router.isReady) return;
+
+    const onRoute = (url) => {
+      recordWebsitePageView(url);
+    };
+
+    const onPreference = () => {
+      recordWebsitePageView(router.asPath);
+    };
+
+    recordWebsitePageView(router.asPath);
+
+    router.events.on('routeChangeComplete', onRoute);
+
+    window.addEventListener(
+      'eb-analytics-preference',
+      onPreference
+    );
+
+    return () => {
+
+      router.events.off('routeChangeComplete', onRoute);
+
+      window.removeEventListener(
+        'eb-analytics-preference',
+        onPreference
+      );
+
+    };
+
+  }, [isProduction, router.isReady, router.events]);
+
+
+  useEffect(() => {
     document.addEventListener('click', trackContactClick);
     return () => document.removeEventListener('click', trackContactClick);
   }, []);
@@ -50,6 +87,8 @@ export default function App({ Component, pageProps }) {
 
       <Component {...pageProps} />
       {!isAdminPage && <StickyMobileCTA />}
+
+      {isProduction && !isAdminPage && <WebsiteAnalyticsPreference />}
 
       {!isAdminPage && (
       <Link
