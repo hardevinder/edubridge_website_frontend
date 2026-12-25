@@ -189,3 +189,11 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `/smart-campus` added. Copy and feature status in `data/smartCampus.js`, demos in `components/smartcampus/`.
 - Checked against the ERP code. Student 360°, role-based access, teacher observations and the apps are live. No canteen code and no QR on student cards was found, so both carry "Scoped implementation" and stay out of the structured data (including their FAQs).
 - No "Coming Soon", countdowns, client names or pricing on this page.
+
+## Parent app page (2026-12-25)
+
+- `/parent-app-for-schools` rebuilt as a working demonstration. Copy, demo data and feature status in `data/parentApp.js`, demos in `components/parentapp/`, styles in `styles/ParentApp.module.css`.
+- One shared state (selected child, simulated payment, school brand and typed name) drives every phone on the page. It makes no network calls.
+- Checked against the app and ERP code. The top of `data/parentApp.js` lists what the app does not do; do not add those claims.
+- Canteen and QR card carry "Scoped implementation" and stay out of the structured data.
+- Run `npm run sitemap` after committing so lastmod is right.

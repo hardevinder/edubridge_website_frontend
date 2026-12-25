@@ -1,0 +1,35 @@
+/* /parent-app-for-schools. Every colour in the phones comes from --b1, --b2 and --tint, set by the chosen school. */
+.page { --b1:#0b4a3e; --b2:#14785f; --tint:#e8f3ef; }
+.brandBg { background:var(--b1); transition:background-color .4s ease; }
+.tintBg { background:var(--tint); transition:background-color .4s ease; }
+.head { background:linear-gradient(135deg,var(--b1),var(--b2)); }
+.heroBg { background:radial-gradient(70% 90% at 78% 30%,color-mix(in srgb,var(--b2) 26%,var(--tint)),var(--tint) 70%); transition:background-color .4s ease; }
+
+.phone { position:relative; display:flex; flex-direction:column; width:min(300px,calc(100vw - 40px)); max-width:100%; height:620px; margin-inline:auto; overflow:hidden; border:9px solid #10141c; border-radius:46px; background:#f4f6fa; color:#0f172a; box-shadow:0 0 0 1.5px #3b4250,0 36px 70px -18px rgba(8,18,32,.45); isolation:isolate; }
+.android { border-width:7px; border-radius:32px; }
+.status { position:relative; z-index:2; display:flex; flex:none; align-items:center; justify-content:space-between; height:34px; padding:0 20px; color:#fff; font-size:11px; font-weight:700; background:var(--b1); }
+.island { position:absolute; left:50%; top:8px; width:78px; height:20px; transform:translateX(-50%); border-radius:20px; background:#000; }
+.android .island { top:10px; width:11px; height:11px; }
+.body { position:relative; flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#cbd5e1 transparent; }
+.body:focus-visible { outline:3px solid #fff; outline-offset:-3px; box-shadow:inset 0 0 0 5px var(--b2); }
+.enter { animation:enter .32s cubic-bezier(.22,1,.36,1); }
+@keyframes enter { from { opacity:0; transform:translateY(10px); } }
+.tabs { display:grid; flex:none; grid-template-columns:repeat(4,1fr); border-top:1px solid #e2e8f0; background:#fff; padding-bottom:8px; }
+
+/* Notifications take turns arriving in the hero */
+.toast { animation:toast 15s cubic-bezier(.22,1,.36,1) infinite both; }
+.toast:nth-child(2) { animation-delay:5s; }
+.toast:nth-child(3) { animation-delay:10s; }
+@keyframes toast { 0% { opacity:0; transform:translateY(-14px) scale(.96); } 4%,30% { opacity:1; transform:none; } 34%,100% { opacity:0; transform:translateY(8px) scale(.98); } }
+.drift { animation:drift 7s ease-in-out infinite; }
+@keyframes drift { 50% { transform:translateY(-9px); } }
+.drop { animation:drop .45s cubic-bezier(.22,1,.36,1); }
+@keyframes drop { from { opacity:0; transform:translateY(-22px); } }
+.ping { transform-box:fill-box; transform-origin:center; animation:ping 2.2s ease-out infinite; }
+@keyframes ping { from { opacity:.55; transform:scale(.6); } to { opacity:0; transform:scale(2); } }
+
+@media (prefers-reduced-motion:reduce) {
+  .toast { opacity:0; animation:none; }
+  .toast:first-child { opacity:1; }
+  .drift,.ping,.enter,.drop { animation:none; }
+}

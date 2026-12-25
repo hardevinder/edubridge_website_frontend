@@ -817,35 +817,6 @@ export const seoLandingPages = {
     ],
     videos: [],
   },
-  'parent-app-for-schools': {
-    path: '/parent-app-for-schools',
-    eyebrow: 'Parent App for Schools',
-    title: 'Parent App for Schools with Fees, Attendance & Updates | EduBridge ERP',
-    h1: 'A Parent App that Keeps Families Connected with Everyday School Information',
-    description:
-      'Give parents connected access to attendance, fees, academic updates, notices, transport information and school communication through EduBridge school parent-app workflows.',
-    intro:
-      'Parents should not need different apps or repeated phone calls to understand routine school information. EduBridge can bring relevant student, fee, attendance, academic, communication and transport information into a role-based parent experience connected directly with the institution’s ERP data.',
-    audience: 'Schools that want to improve parent communication and provide a connected digital experience around everyday student information.',
-    highlights: [
-      'Student attendance visibility for authorized parent accounts',
-      'Fee dues, payment information and related account visibility',
-      'Academic updates, homework, diary, notices and institutional communication',
-      'Exam, result and report-related information from connected ERP workflows',
-      'Transport information and journey-related notifications where configured',
-      'Quick institutional notifications without depending only on manual phone calls',
-      'Role-based access keeps each family connected with the appropriate student information',
-      'Branded mobile experience can align with the institution identity',
-    ],
-    keywords: ['parent app for schools', 'school parent app', 'school app for parents', 'parent communication app school', 'school fee attendance parent app', 'school ERP mobile app parents'],
-    faqs: [
-      { q: 'What information can a school parent app show?', a: 'Depending on configuration, a parent app can show attendance, fees, academic updates, notices, exam information, transport updates and other student-related information from the connected school system.' },
-      { q: 'Can parents receive transport or delay notifications?', a: 'Where transport workflows are configured, EduBridge can support journey-related notifications such as bus-arrival or delay updates for relevant students.' },
-      { q: 'Does the parent app use the same ERP data?', a: 'Yes. The goal is to surface authorized information from the connected EduBridge platform rather than maintain a separate disconnected parent database.' },
-      ...commonFaq,
-    ],
-    videos: [],
-  },
   'school-communication-software': {
     path: '/school-communication-software',
     eyebrow: 'School Communication Software',
