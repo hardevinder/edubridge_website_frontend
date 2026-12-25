@@ -19,6 +19,7 @@ import ModuleDirectory from '../components/brochure/ModuleDirectory';
 import BrochureDownloadButton from '../components/brochure/BrochureDownloadButton';
 import { trackBrochure, trackBrochureOnce, openBrochureDemo } from '../components/brochure/brochureAnalytics';
 import { schoolErpBrochure as b, SITE_URL } from '../data/brochures';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 const path = b.landingPath;
 const url = `${SITE_URL}${path}`;
@@ -147,7 +148,6 @@ const related = [
 
 export async function getStaticProps() {
   const { modules, moduleCategories } = await import('../data/moduleCatalog');
-  const { moduleSeo } = await import('../data/moduleSeo');
   return {
     props: {
       moduleGroups: moduleCategories.map((c) => ({
@@ -156,7 +156,7 @@ export async function getStaticProps() {
         description: c.description,
         modules: modules
           .filter((m) => m.category === c.id)
-          .map((m) => ({ slug: m.slug, title: m.title, href: moduleSeo[m.slug]?.canonicalPath || `/modules/${m.slug}` })),
+          .map((m) => ({ slug: m.slug, title: m.title, href: moduleHref(m.slug) })),
       })),
     },
   };

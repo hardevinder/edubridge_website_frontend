@@ -13,6 +13,7 @@ import SEOHead from '../components/SEOHead';
 import { moduleCategories, modules } from '../data/moduleCatalog';
 import { roles } from '../data/roleCatalog';
 import { catIcons } from '../components/moduleIcons';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 
 const pillars = [
@@ -105,7 +106,7 @@ function AreaExplorer() {
             <p className="mt-5 max-w-2xl leading-7 text-slate-300">{cat.description}</p>
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               {list.slice(0, 8).map((m) => (
-                <Link key={m.slug} href={`/modules/${m.slug}`} className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-orange-400/50 hover:bg-orange-500/10 hover:text-white">
+                <Link key={m.slug} href={moduleHref(m.slug)} className="group flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-orange-400/50 hover:bg-orange-500/10 hover:text-white">
                   <span className="flex items-center gap-2"><CheckCircle2 size={15} className="shrink-0 text-orange-400" />{m.title}</span>
                   <ArrowRight size={15} className="shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-orange-300" />
                 </Link>

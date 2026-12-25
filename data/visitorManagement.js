@@ -195,7 +195,6 @@ export const gateFeatures = [
   ['Unique QR token for each pass', 'live'], ['QR scanning at the gate', 'planned'],
 ];
 export const related = [
-  ['/modules/visitor-management', 'Visitor Management module', 'Fields, statuses and access rights in detail'],
   ['/admission-crm', 'Admission CRM', 'Enquiries, counsellors and follow-ups'],
   ['/modules/gate-pass', 'Gate Pass Management', 'Student and staff exit and return'],
   ['/roles/front-office', 'Front office management', 'The reception team’s full workspace'],
@@ -208,6 +207,8 @@ export const faqs = [
   { q: 'What is a school visitor management system?', a: 'It is software that records every visitor to a school: who they are, why they came, whom they met, and when they arrived and left. It replaces the paper register, and staff can search it later. EduBridge Visitor Management is one module of EduBridge ERP and works for colleges and universities too.' },
   { q: 'How does digital visitor registration work?', a: 'Reception enters the visitor’s name, phone number and purpose and chooses the person to meet. In the staff app, reception can also photograph an ID so the details are filled in automatically. EduBridge then gives the visit a number, saves the arrival time and notifies the host.' },
   { q: 'Can visitors receive QR-based entry passes?', a: 'Today visitors can be given a printable PDF pass with a unique visit number. EduBridge also creates a unique QR token for every visit. Printing that QR code on the pass and scanning it with a camera at the gate are planned, so ask us about the current status in your demo.' },
+  { q: 'What happens when a host declines a visitor?', a: 'The visit is cancelled, and the decision is saved with its date and time. Reception sees the answer against the visit.' },
+  { q: 'Can a closed visit be changed later?', a: 'No. Once a visit is checked out or cancelled, its details stay as they are.' },
   { q: 'Can teachers approve visitor requests from their phones?', a: 'Yes. The teacher gets a push notification in the EduBridge staff app, opens My Visitors, and taps Accept or Decline. The same list is available in a web browser. Teachers can also record when the meeting starts and ends.' },
   { q: 'Can EduBridge scan visitor identity documents?', a: 'Yes, in the staff app. Reception photographs the ID, and an AI service connected to the ERP reads the name, document type, number and address. A staff member must check the result, because AI can misread a worn or unclear document. On the web screen, ID details are typed in.' },
   { q: 'Can the system track visitor entry and exit?', a: 'Yes. Check-in, host decision, meeting start, meeting completion and check-out are saved with the date and time. It records what staff enter at each step. It does not track a visitor’s location on campus.' },

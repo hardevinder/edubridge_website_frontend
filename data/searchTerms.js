@@ -70,7 +70,7 @@ export const searchTerms = {
   '/secure-school-chat-app': 'secure chat, staff chat, parent teacher chat, messaging app',
   '/visitor-management': 'visitor management, visitor entry, gate entry, visitors, reception register, आगंतुक',
   '/modules/gate-pass': 'gate pass, early leave student, out pass, गेट पास',
-  '/modules/ptm': 'ptm, parent teacher meeting, अभिभावक बैठक',
+  '/parent-teacher-meeting-management-software': 'ptm, ptm software, parent teacher meeting, parents meeting, parent teacher conference, parent meeting, open house, ptm form, ptm report, ptm feedback, parent feedback, parent engagement, follow up with parents, अभिभावक बैठक, अभिभावक शिक्षक बैठक, पीटीएम, ਮਾਪੇ ਅਧਿਆਪਕ ਮਿਲਣੀ',
   '/health-physical-education-software': 'health, health records, health card, health check-up, screening, nurse, sports, sports day, games, physical education, pe teacher, hpe, fitness, खेल, स्वास्थ्य, ਖੇਡਾਂ, ਸਿਹਤ',
   '/smart-campus': 'smart campus, smart school, campus automation',
   '/school-task-management-software': 'task management, tasks, staff tasks, department management, department work, department annual report, staff duty, duty list, hod work, assign work, to do list, vibhag, kaam, कार्य प्रबंधन, विभाग, ड्यूटी, ਵਿਭਾਗ, ਡਿਊਟੀ',

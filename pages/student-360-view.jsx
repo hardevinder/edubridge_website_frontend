@@ -65,7 +65,7 @@ const areaText = {
 };
 
 const uses = [
-  { icon: MessagesSquare, title: 'Parent–teacher meetings', text: 'Walk in with attendance, marks, remarks and fee status on one screen instead of five registers.' },
+  { icon: MessagesSquare, title: 'Parent–teacher meetings', text: 'Coordinators walk in with attendance, marks, remarks and fee status on one screen instead of five registers.', href: '/parent-teacher-meeting-management-software', link: 'PTM management software' },
   { icon: HandCoins, title: 'Fee and office queries', text: 'Answer a parent at the counter with dues, payments and documents already in front of you.' },
   { icon: HeartHandshake, title: 'Counselling and follow-up', text: 'See the pattern behind a problem: absences, late arrivals, remarks and earlier follow-ups.' },
   { icon: UserCheck, title: 'New class teacher', text: 'Understand every student in a new class at the start of the session in minutes.' },
@@ -102,7 +102,7 @@ const faqs = [
   { q: 'Can I filter and search the timeline?', a: 'Yes. Filter by any combination of the ten areas, choose a date range, and search for tests, observations, documents or remarks.' },
   { q: 'Why are daily attendance records hidden?', a: 'Routine daily records like “present” and bus boarding would bury the important events, so they are hidden by default. Switch on “Show routine daily records” to see them.' },
   { q: 'Can I print a student’s timeline?', a: 'Yes. Use Print / Save PDF to print the timeline or keep it as a PDF for a parent meeting or the student file.' },
-  { q: 'How does Student 360° help in parent–teacher meetings?', a: 'Teachers and coordinators can see marks, attendance, remarks, fee status and recent events together, and print the timeline to discuss with parents.' },
+  { q: 'How does Student 360° help in parent–teacher meetings?', a: 'The principal and coordinators can see marks, attendance, remarks, fee status and recent events together, and print the timeline to discuss with parents.' },
   { q: 'Is Student 360° available for colleges?', a: 'Yes. EduBridge also has a Student 360° view for colleges, built on the college student record.' },
   { q: 'Is Student 360° different from a student information system?', a: 'The student information system is where student records are created and managed. Student 360° is the read-only view that brings those records together with fees, attendance, academics and everything else about the student.' },
   { q: 'Is Student 360° included in the price?', a: 'Yes. EduBridge costs ₹10,000 per month for up to 1,000 students with all modules included. Larger schools and groups get a custom quote.' },
@@ -227,11 +227,12 @@ export default function Student360Page() {
                 <h2 id="uses-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">The right context for every conversation about a student</h2>
               </Reveal>
               <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {uses.map(({ icon: Icon, title: t, text }, i) => (
+                {uses.map(({ icon: Icon, title: t, text, href, link }, i) => (
                   <Reveal key={t} delay={(i % 3) * 0.06} className="h-full rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-700"><Icon size={20} /></span>
                     <h3 className="mt-4 font-black text-slate-950">{t}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+                    {href && <Link href={href} className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-sky-800 underline underline-offset-4">{link}</Link>}
                   </Reveal>
                 ))}
               </div>

@@ -56,7 +56,7 @@ const tools = [
   { icon: FileCheck2, title: 'Answer-sheet evaluation', text: 'Scan handwritten answer sheets; AI suggests marks with reasons and remedials for the teacher to approve.', href: '/ai-assessment-evaluation-school' },
   { icon: ScanLine, title: 'Marks register scan', text: 'Photograph a handwritten marks register and AI fills marks entry for you to check and save.', href: '/school-exam-marks-entry-software' },
   { icon: CalendarDays, title: 'Calendar import', text: 'Upload the academic calendar document; AI finds the events and you review them before import.', href: '/modules/academic-calendar' },
-  { icon: MessageSquareText, title: 'PTM feedback analysis', text: 'Scan parent–teacher meeting feedback forms and AI reads the responses into the ERP.', href: '/modules/ptm' },
+  { icon: MessageSquareText, title: 'PTM feedback analysis', text: 'Scan parent–teacher meeting feedback forms and AI reads the responses into the ERP.', href: '/parent-teacher-meeting-management-software' },
   { icon: GraduationCap, title: 'AI entrance tests', text: 'Generate admission and entrance test papers for applicants.', href: '/ai-entrance-exam-software' },
   { icon: Sparkles, title: 'AI teacher assistant', text: 'One place for teachers to plan, create and assess with AI.', href: '/ai-teacher-assistant-school' },
 ];

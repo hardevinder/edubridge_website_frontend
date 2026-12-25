@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { moduleCategories, modules } from '../data/moduleCatalog';
-import { moduleHref } from '../data/moduleLinks';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 export default function ModuleCatalog({ compact = false }) {
   const [active, setActive] = useState('all');

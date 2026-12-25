@@ -48,6 +48,7 @@ const groups = [
       ['Report Builder & Analytics', '/school-college-report-builder-software'],
       ['Online Classes with Zoom', '/online-class-management-software'],
       ['Teacher Substitution', '/teacher-substitution-management-software'],
+      ['Parent-Teacher Meetings', '/parent-teacher-meeting-management-software'],
       ['AI Assessment & Evaluation', '/ai-assessment-evaluation-school'],
       ['Exam Seating Plan Software', '/exam-seating-plan-software'],
       ['Report Card Software', '/custom-report-card-designer-school'],

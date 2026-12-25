@@ -1,4 +1,5 @@
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
+import { moduleRedirects } from './data/moduleLinks.mjs';
 
 // Old URLs merged into a stronger page (permanent 308 redirects).
 const mergedPages = [
@@ -29,12 +30,14 @@ const nextConfig = {
         destination: 'https://www.edubridgeerp.in/:path',
         permanent: true,
       },
-      // The branded apps page replaced these two. 301 is asked for by name (permanent: true would send 308).
-      ...['/modules/branded-mobile-apps', '/mobile-app'].map((source) => ({ source, destination: '/branded-mobile-apps-for-schools-colleges', statusCode: 301 })),
-      // Merged into the report card designer page.
-      { source: '/school-report-card-software', destination: '/custom-report-card-designer-school', statusCode: 301 },
-      // These modules have their own pages; the older substitution page was merged into the new one.
-      ...[['/modules/teacher-substitution', '/teacher-substitution-management-software'], ['/school-substitution-management-software', '/teacher-substitution-management-software'], ['/modules/report-builder', '/school-college-report-builder-software'], ['/modules/online-classes', '/online-class-management-software']].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
+      // Modules with their own product page. The list is data/moduleLinks.mjs. 301 is asked for by name (permanent: true would send 308).
+      ...moduleRedirects,
+      // Older pages merged into a newer one.
+      ...[
+        ['/mobile-app', '/branded-mobile-apps-for-schools-colleges'],
+        ['/school-report-card-software', '/custom-report-card-designer-school'],
+        ['/school-substitution-management-software', '/teacher-substitution-management-software'],
+      ].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
       ...mergedPages.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },

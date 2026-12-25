@@ -301,3 +301,18 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `components/reports/data.js` makes the same fictional records every time. `engine.js` turns them into one table that the screen, PDF, Excel and CSV all use, so change the engine, never a figure.
 - `files.js` writes the PDF, Excel and CSV files itself, with no extra package. The PDF prints English letters only.
 - The share image `og-report-builder.jpg` is captured from the page.
+
+## Parent-teacher meeting page (`/parent-teacher-meeting-management-software`)
+
+- New December 2026: `data/ptm.js` (verified facts at the top), `components/ptm/`, `styles/Ptm.module.css`. HTTP 301 from `/modules/ptm`.
+- `components/ptm/model.js` makes the sample school. The command centre, register, reports and role views all count the same rows, so change a row rule, never a total.
+- AI reading of scanned forms is real in the ERP, but this page only plays back prepared results. Slot booking, parent screens, alerts on saving, online PTMs and changing a saved date are not in the ERP. Keep the notes on the page.
+- Share image `og-ptm.jpg` is captured from the page. `public/fonts/kalam.woff2` (Kalam, SIL Open Font License) is the handwriting. The people are drawn, because no freely licensed photograph of a real meeting was found.
+
+## One address per module (December 2026)
+
+- `data/moduleLinks.mjs` is the only list of modules that have their own product page (40 of 108). It makes the 301 redirects, removes the generic page from the build and the sitemap, and gives `moduleHref()` its answers. Never write `/modules/${slug}` by hand.
+- To move another module: add one line there, then `npm run build`, `npm run sitemap`, `npm run check:links`. Compare the two pages first, and move anything useful the old page alone had.
+- `npm run check:links` reads the finished build and fails on links that redirect or do not exist, redirect chains, wrong canonicals and wrong sitemap entries.
+- 68 modules keep their generic page. Parts of a bigger page (online fee payments, fee reports, leave, staff attendance, live bus tracking, transfer certificate, assignments, digital diary) stay separate because they answer their own search.
+- `components/AdmissionsCRMFeatures.jsx` is no longer shown anywhere. Four of its questions moved to `/admission-crm`.

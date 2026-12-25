@@ -13,7 +13,7 @@ import SEOHead from '../../components/SEOHead';
 import RoleCatalog from '../../components/RoleCatalog';
 import { roleCategories, roles } from '../../data/roleCatalog';
 import { moduleMap } from '../../data/moduleCatalog';
-import { moduleHref } from '../../data/moduleLinks';
+import { moduleHref } from '../../data/moduleLinks.mjs';
 
 const roleIcons = {
   management: Building2, principal: School, admin: ShieldCheck, coordinator: CalendarRange, hod: Network, examination: ClipboardList,

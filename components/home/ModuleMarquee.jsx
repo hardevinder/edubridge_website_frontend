@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { moduleHref } from '../../data/moduleLinks';
+import { moduleHref } from '../../data/moduleLinks.mjs';
 
 // Two rows of module links scrolling in opposite directions. The duplicated half of each
 // row is hidden from assistive tech and keyboard focus so each link is only announced once.

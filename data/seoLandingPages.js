@@ -342,7 +342,7 @@ export const seoLandingPages = {
       {
             "title": "Lesson Plan Assistance",
             "text": "Help teachers create and improve lesson-plan drafts using academic context while keeping the final plan editable and teacher-controlled.",
-            "href": "/modules/lesson-plans",
+            "href": "/ai-lesson-plan-generator-school",
             "label": "Explore lesson plans"
       },
       {
@@ -360,7 +360,7 @@ export const seoLandingPages = {
       {
             "title": "Academic Planning",
             "text": "Connect lesson plans, syllabus progress, assignments and academic records so AI assistance works around the school’s real teaching context.",
-            "href": "/modules/syllabus-monitoring",
+            "href": "/ai-syllabus-breakup-school",
             "label": "Explore syllabus monitoring"
       },
       {

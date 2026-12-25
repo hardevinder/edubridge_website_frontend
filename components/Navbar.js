@@ -43,6 +43,7 @@ const popularModules = [
   ['College Timetable', '/college-timetable-software'],
   ['Report Builder & Analytics', '/school-college-report-builder-software'],
   ['Teacher Substitution', '/teacher-substitution-management-software'],
+  ['Parent-Teacher Meetings', '/parent-teacher-meeting-management-software'],
   ['AI-Powered LMS', '/lms'],
   ['Online Classes with Zoom', '/online-class-management-software'],
   ['Smart Assessments', '/ai-assessment-evaluation-school'],

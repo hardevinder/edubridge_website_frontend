@@ -8,7 +8,7 @@ import Footer from './Footer';
 import FinalCTA from './FinalCTA';
 import SEOHead from './SEOHead';
 import { moduleMap } from '../data/moduleCatalog';
-import { moduleHref } from '../data/moduleLinks';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 export default function SolutionPage({ data, path }){
   const items=data.modules.map(slug=>moduleMap[slug]).filter(Boolean);

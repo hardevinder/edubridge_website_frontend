@@ -173,7 +173,7 @@ export const modules = [
     ['Set houses and duty cycles','Assign student responsibilities','Run assemblies/competitions','Publish points and results'],
     ['More organized co-curricular life','Transparent house points','Better student participation records'],'Campus Life'),
   m('ptm','Parent-Teacher Meeting Management','communication','Plan PTMs, track class-wise progress, capture attendance and feedback, and retain scanned meeting forms.',
-    ['PTM meeting setup','Class-wise meetings','Student PTM forms','Teacher attendance and feedback','Scanned form upload and PDF'],
+    ['PTM meeting setup','Class-wise meetings','Student PTM forms','Parent attendance and feedback','Printed forms as PDF, scanned form upload with AI reading'],
     ['Teacher','Coordinator','Parent','Principal'],
     ['Schedule PTM','Prepare student forms','Conduct meeting and capture feedback','Upload/retain meeting record'],
     ['Better parent engagement','Structured follow-up','Central PTM history'],'Parent Engagement'),

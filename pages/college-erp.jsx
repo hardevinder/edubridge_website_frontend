@@ -17,6 +17,7 @@ import { qualitySteps } from '../data/accreditation';
 import { aiGroups, approvals, basics, campus, collegeWorkspaces, commandViews, department, examSteps, finance, flows, guide, heroFacts, liveFeed, lms, newFaqs, research, sections, structure, videos, welfare, workspaces } from '../data/collegeSystem';
 import s from '../styles/SchoolSystem.module.css';
 import h from '../styles/HigherEd.module.css';
+import { moduleHref } from '../data/moduleLinks.mjs';
 
 // Separate chunks, server-rendered. Do not wrap these in <Suspense> (see pages/school-management-system.jsx).
 const AccreditationWorkspace = dynamic(() => import('../components/higher-ed/AccreditationWorkspace'));
@@ -97,8 +98,7 @@ export async function getStaticProps() {
   // Imported here so the full catalog stays out of the browser bundle.
   const { collegeModuleGroups } = await import('../data/collegeErpModules');
   const { moduleMap } = await import('../data/moduleCatalog');
-  const { moduleSeo } = await import('../data/moduleSeo');
-  const href = (link) => (link.startsWith('/') ? link : moduleSeo[link]?.canonicalPath || `/modules/${link}`);
+  const href = (link) => (link.startsWith('/') ? link : moduleHref(link));
   const listed = collegeModuleGroups.map((g) => ({
     id: g.id, name: g.label, blurb: g.description, pages: [],
     // A module that lives on this very page gets no link.

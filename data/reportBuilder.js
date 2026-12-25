@@ -50,7 +50,7 @@ export const roles = [
   { id: 'admin', name: 'Administrator', line: 'Everything the institution has authorised.', can: ['strength', 'attendance', 'fees', 'exams', 'enquiries', 'staff', 'activity', 'library'], hide: [] },
 ];
 
-export const feeds = [['Student records', '/student-360-view'], ['Attendance', '/modules/attendance-management'], ['Fees', '/school-fee-management-software'], ['Examinations', '/exam-result-analysis-software'], ['Admission CRM', '/admission-crm'], ['HR and payroll', '/school-hr-payroll-software'], ['Transport', '/school-college-transport-management-software'], ['Library', '/library'], ['Hostel', '/college-hostel-management-software'], ['Departments', '/school-task-management-software']];
+export const feeds = [['Student records', '/student-360-view'], ['Attendance', '/school-attendance-management-software'], ['Fees', '/school-fee-management-software'], ['Examinations', '/exam-result-analysis-software'], ['Admission CRM', '/admission-crm'], ['HR and payroll', '/school-hr-payroll-software'], ['Transport', '/school-college-transport-management-software'], ['Library', '/library'], ['Hostel', '/college-hostel-management-software'], ['Departments', '/school-task-management-software']];
 
 export const changes = [
   ['Where the figures come from', 'Seven Excel files, one from each office', 'The records staff already keep in the ERP'],

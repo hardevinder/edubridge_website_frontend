@@ -409,19 +409,11 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/answer-scripts</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/assessment-components</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/modules/assignments</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/attendance-management</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
@@ -477,14 +469,6 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/entrance-assessment</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/exam-date-sheet</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/expense-management</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
@@ -517,10 +501,6 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/institution-website</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/internal-messaging</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
@@ -546,14 +526,6 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/modules/marks-access-tracking</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/marks-management</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/multi-campus-institute-management</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
@@ -593,15 +565,7 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/ptm</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/registration-management</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/report-card-designer</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
@@ -626,10 +590,6 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/modules/student-id-cards</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
-    <loc>https://www.edubridgeerp.in/modules/student-information-system</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
@@ -685,10 +645,6 @@
     <lastmod>2026-12-25</lastmod>
   </url>
   <url>
-    <loc>https://www.edubridgeerp.in/modules/visitor-management</loc>
-    <lastmod>2026-12-25</lastmod>
-  </url>
-  <url>
     <loc>https://www.edubridgeerp.in/modules/whatsapp-integration</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
@@ -703,6 +659,9 @@
   <url>
     <loc>https://www.edubridgeerp.in/parent-app-for-schools</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/parent-teacher-meeting-management-software</loc>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/pricing</loc>

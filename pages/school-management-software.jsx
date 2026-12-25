@@ -81,6 +81,7 @@ const related = [
   ['/school-timetable-software', 'School timetable software'],
   ['/teacher-performance-appraisal-software', 'Teacher performance and appraisal'],
   ['/parent-app-for-schools', 'Parent app'],
+  ['/parent-teacher-meeting-management-software', 'Parent-teacher meetings'],
   ['/college-erp', 'College ERP'],
   ['/pricing', 'Pricing'],
   ['/how-to-choose-school-erp', 'How to choose a school ERP'],

@@ -240,6 +240,7 @@ export const related = [
   ['/school-management-system', 'School management system', 'The complete guide'],
   ['/branded-mobile-apps-for-schools-colleges', 'Branded mobile apps', 'Your school’s name and logo'],
   ['/student-360-view', 'Student 360° view', 'The full record, for school leaders'],
+  ['/parent-teacher-meeting-management-software', 'Parent-teacher meetings', 'Forms, feedback and follow-up'],
   ['/modules/live-bus-tracking', 'Live bus tracking', 'GPS trips and alerts'],
   ['/school-college-transport-management-software', 'Transport management', 'Routes, buses and staff'],
   ['/lms', 'AI-powered LMS', 'Lessons, tests and assignments'],

@@ -9,6 +9,7 @@ import FinalCTA from '../../components/FinalCTA';
 import SEOHead from '../../components/SEOHead';
 import { moduleMap } from '../../data/moduleCatalog';
 import { roleMap, roles } from '../../data/roleCatalog';
+import { moduleHref } from '../../data/moduleLinks.mjs';
 
 export default function RoleDetail({role, linkedModules}){
   if (role.slug === 'accounts') return <AccountsManagementPage path="/roles/accounts" />;
@@ -25,4 +26,4 @@ export default function RoleDetail({role, linkedModules}){
 }
 
 export async function getStaticPaths(){return {paths:roles.map(role=>({params:{slug:role.slug}})),fallback:false};}
-export async function getStaticProps({params}){const role=roleMap[params.slug];const {moduleSeo}=await import('../../data/moduleSeo');const linkedModules=role.modules.map(slug=>moduleMap[slug]).filter(Boolean).map(m=>({...m,href:moduleSeo[m.slug]?.canonicalPath||`/modules/${m.slug}`}));return {props:{role,linkedModules}};}
+export async function getStaticProps({params}){const role=roleMap[params.slug];const linkedModules=role.modules.map(slug=>moduleMap[slug]).filter(Boolean).map(m=>({...m,href:moduleHref(m.slug)})).filter(m=>m.href!==`/roles/${params.slug}`);return {props:{role,linkedModules}};}

@@ -145,7 +145,7 @@ export default function CollegeExaminationPage() {
           </div></section>
 
           <section id="online" className={sec} aria-labelledby="cbt-title"><div className={`${wrap} grid gap-12 lg:grid-cols-[.9fr_1.1fr]`}>
-            <div><Head id="cbt-title" sub="Use them for internal assessment, practice and entrance tests.">Online examinations and computer-based tests</Head><p className="mt-6 flex flex-wrap gap-x-6 gap-y-3"><Link href="/cbt" className={link}>Computer-based tests</Link><Link href="/modules/smart-assessments" className={link}>Smart assessments</Link><Link href="/lms" className={link}>College LMS</Link></p></div>
+            <div><Head id="cbt-title" sub="Use them for internal assessment, practice and entrance tests.">Online examinations and computer-based tests</Head><p className="mt-6 flex flex-wrap gap-x-6 gap-y-3"><Link href="/cbt" className={link}>Computer-based tests</Link><Link href="/ai-assessment-evaluation-school" className={link}>Smart assessments</Link><Link href="/lms" className={link}>College LMS</Link></p></div>
             <ol>{d.cbt.map((x, i) => <li key={x} className="flex gap-5 border-t border-slate-200 py-4 text-lg font-bold leading-7 text-slate-950"><span className="w-6 shrink-0 text-right text-orange-700">{i + 1}</span>{x}</li>)}</ol>
           </div></section>
 
