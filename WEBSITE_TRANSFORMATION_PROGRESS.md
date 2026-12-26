@@ -317,6 +317,14 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `components/school-system/Videos.jsx` takes an optional `pick`, so a button in another section can start a video.
 - Share image `og-cbse-school-erp.jpg` is captured from the page hero.
 
+## Punjab page (`/best-school-erp-punjab`)
+
+- Rebuilt December 2026: `data/punjab.js` (copy and map points), `components/punjab/PunjabMap.jsx`, `styles/Punjab.module.css`. It reuses `Flows`, `Videos`, `SectionNav` and `BrochureCTA`. The entry left in `data/seoLandingPages.js` only feeds the related-page cards.
+- The page never calls EduBridge the best. The "best" search is answered by questions a school can ask any vendor.
+- Punjabi and Hindi are claimed only for AI test questions, the website chatbot and FieldPro voice notes. The ERP screens are in English.
+- The outline comes from Natural Earth 1:10m (public domain). City names on the map and the cards link to `/locations/*`; local detail belongs on those pages.
+- Share image `og-school-erp-punjab.jpg` is captured from the page hero.
+
 ## One address per module (December 2026)
 
 - `data/moduleLinks.mjs` is the only list of modules that have their own product page (40 of 108). It makes the 301 redirects, removes the generic page from the build and the sitemap, and gives `moduleHref()` its answers. Never write `/modules/${slug}` by hand.

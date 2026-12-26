@@ -81,6 +81,7 @@ export const searchTerms = {
   '/school-college-report-builder-software': 'report builder, custom reports, reports, mis report, mis, analytics, excel report, export excel, management report, student strength report, fee report, attendance report, dashboard report, रिपोर्ट, ਰਿਪੋਰਟ',
   '/online-class-management-software': 'online class, live class, zoom class, zoom integration, virtual classroom, online lecture, hybrid learning, ऑनलाइन क्लास',
   '/cbse-school-erp-lms': 'cbse, cbse school software, cbse school management software, cbse erp, cbse school erp, cbse lms, सीबीएसई',
+  '/best-school-erp-punjab': 'punjab, school erp punjab, school software punjab, school management software punjab, erp mohali, ਪੰਜਾਬ, पंजाब',
   '/state-board-school-erp-lms': 'state board, state board school',
   '/cbse-analyzer': 'cbse result analyzer, cbse result analysis, class 10 result, class 12 result, board result',
   '/pricing': 'pricing, price, cost, charges, how much, plans, rate, kitna paisa, kimat, कीमत, मूल्य, ਕੀਮਤ',
