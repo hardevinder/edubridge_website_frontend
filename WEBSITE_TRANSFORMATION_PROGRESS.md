@@ -309,6 +309,14 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - AI reading of scanned forms is real in the ERP, but this page only plays back prepared results. Slot booking, parent screens, alerts on saving, online PTMs and changing a saved date are not in the ERP. Keep the notes on the page.
 - Share image `og-ptm.jpg` is captured from the page. `public/fonts/kalam.woff2` (Kalam, SIL Open Font License) is the handwriting. The people are drawn, because no freely licensed photograph of a real meeting was found.
 
+## CBSE school page (`/cbse-school-erp-lms`)
+
+- Rebuilt December 2026 as its own page: `data/cbseErp.js` (copy), `components/cbse/WorkflowTour.jsx` and `ReportStructures.jsx`, `styles/CbseErp.module.css`. The entry left in `data/seoLandingPages.js` only feeds the related-page cards.
+- The previews are line drawings without names, marks or figures, labelled as illustrations. No real product screenshots exist; the PNGs in `public/images/screenshots` are generated mock-ups. If real screens are supplied, replace the drawings.
+- The page says EduBridge does not claim CBSE approval, and that mark structures are examples. Keep both.
+- `components/school-system/Videos.jsx` takes an optional `pick`, so a button in another section can start a video.
+- Share image `og-cbse-school-erp.jpg` is captured from the page hero.
+
 ## One address per module (December 2026)
 
 - `data/moduleLinks.mjs` is the only list of modules that have their own product page (40 of 108). It makes the 301 redirects, removes the generic page from the build and the sitemap, and gives `moduleHref()` its answers. Never write `/modules/${slug}` by hand.

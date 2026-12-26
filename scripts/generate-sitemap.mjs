@@ -22,6 +22,7 @@ const EXCLUDED_DIRS = new Set(['api']);
 
 const { videos: systemVideos } = await import(pathToFileURL(join(ROOT, 'data/schoolSystem.js')).href);
 const { videos: collegeVideos } = await import(pathToFileURL(join(ROOT, 'data/collegeSystem.js')).href);
+const { videos: cbseVideos } = await import(pathToFileURL(join(ROOT, 'data/cbseErp.js')).href);
 const listVideos = (videos) => videos.map((v) => ({
   thumbnail: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, title: v.title, description: v.text,
   player: `https://www.youtube-nocookie.com/embed/${v.id}`, duration: v.sec, publication_date: v.date,
@@ -31,6 +32,7 @@ const listVideos = (videos) => videos.map((v) => ({
 const VIDEOS = {
   '/school-management-system': listVideos(systemVideos),
   '/college-erp': listVideos(collegeVideos),
+  '/cbse-school-erp-lms': listVideos(cbseVideos),
   '/ai-lesson-plan-generator-school': listVideos(systemVideos.filter((v) => v.id === '7OnB0fdPtGc')),
   '/custom-report-card-designer-school': listVideos(systemVideos.filter((v) => v.id === 'Mrq-GG5RZnQ')),
   '/teacher-substitution-management-software': listVideos(systemVideos.filter((v) => v.id === 'jG-uM6xrF3s')),
@@ -79,8 +81,13 @@ function dataImports(file) {
   });
 }
 
+// -z: plain paths, so names such as [slug].jsx are not quoted.
+const uncommitted = new Set(execFileSync('git', ['status', '--porcelain', '-z', '--untracked-files=all', '--', 'pages', 'data'], { cwd: ROOT, encoding: 'utf8' }).split('\0').map((l) => l.slice(3)));
+
 function lastCommitDate(files) {
   try {
+    // Not committed yet: the change goes out with the next commit, so use today's date.
+    if (files.some((f) => uncommitted.has(relative(ROOT, f)))) return new Date().toLocaleDateString('en-CA');
     const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files.map((f) => relative(ROOT, f))], {
       cwd: ROOT,
       encoding: 'utf8',

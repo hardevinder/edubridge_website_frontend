@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
 import { track } from '../../utils/track';
@@ -7,10 +7,12 @@ import s from '../../styles/SchoolSystem.module.css';
 const time = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 
 // The YouTube player loads only after a click. Thumbnails are local copies in public/images/school-system.
-export default function Videos({ videos }) {
+// `pick` ({ id }) lets a link elsewhere on the page choose and start a video.
+export default function Videos({ videos, pick }) {
   const [cur, setCur] = useState(videos[0]);
   const [play, setPlay] = useState(false);
   const start = (v) => { setCur(v); setPlay(true); track('video_play', { video_id: v.id, video_title: v.title }); };
+  useEffect(() => { const v = pick && videos.find((x) => x.id === pick.id); if (v) start(v); }, [pick]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr]">
       <div className="min-w-0 lg:sticky lg:top-40 lg:self-start">
