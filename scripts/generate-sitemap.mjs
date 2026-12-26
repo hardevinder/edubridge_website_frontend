@@ -3,7 +3,8 @@
 // Run with `npm run sitemap` after adding, removing or editing pages, then commit the result.
 //
 // lastmod = date of the latest git commit touching the page file or the data/ files it imports,
-// so it only changes when that page's content actually changes.
+// so it only changes when that page's content actually changes. Blog articles use their own `updated` or `date`,
+// and the blog listing uses the newest of them.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -119,9 +120,11 @@ for (const { prefix, page, data, key } of dynamicRoutes) {
   const lastmod = lastCommitDate([pageFile, ...dataImports(pageFile)]);
   for (const item of mod[key]) {
     const route = `${prefix}/${item.slug}`;
-    if (!moved.has(route) && !EXCLUDED_ROUTES.has(route)) entries.push({ route, lastmod });
+    if (!moved.has(route) && !EXCLUDED_ROUTES.has(route)) entries.push({ route, lastmod: item.updated || item.date || lastmod });
   }
 }
+const blogDates = entries.filter((e) => e.route.startsWith('/blog/')).map((e) => e.lastmod).sort();
+entries.find((e) => e.route === '/blog').lastmod = blogDates.at(-1);
 
 entries.sort((a, b) => (a.route === '/' ? -1 : b.route === '/' ? 1 : a.route.localeCompare(b.route)));
 

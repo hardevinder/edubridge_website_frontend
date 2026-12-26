@@ -10,12 +10,18 @@ const base = 'https://www.edubridgeerp.in';
 const author = 'EduBridge Team';
 const formatDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+// Turns [text](/path) into a link.
+const rich = (text) => text.split(/(\[[^\]]+\]\(\/[^)]*\))/).map((part, i) => {
+  const link = /^\[([^\]]+)\]\((.+)\)$/.exec(part);
+  return link ? <Link key={i} href={link[2]} className="font-bold text-orange-700 underline underline-offset-2 hover:text-orange-800">{link[1]}</Link> : part;
+});
+
 function Block({ block }) {
-  if (block.p) return <p className="leading-8 text-slate-700">{block.p}</p>;
+  if (block.p) return <p className="leading-8 text-slate-700">{rich(block.p)}</p>;
   if (block.h3) return <h3 className="pt-2 text-xl font-black text-slate-950">{block.h3}</h3>;
-  if (block.note) return <p className="rounded-2xl bg-orange-50 p-5 leading-7 text-slate-800">{block.note}</p>;
-  if (block.ul) return <ul className="space-y-3">{block.ul.map((item) => <li key={item} className="flex gap-3 leading-7 text-slate-700"><CheckCircle2 size={18} className="mt-1.5 shrink-0 text-orange-500" />{item}</li>)}</ul>;
-  if (block.ol) return <ol className="list-decimal space-y-2 pl-6 leading-7 text-slate-700 marker:font-black marker:text-orange-600">{block.ol.map((item) => <li key={item}>{item}</li>)}</ol>;
+  if (block.note) return <p className="break-words rounded-2xl bg-orange-50 p-5 leading-7 text-slate-800">{rich(block.note)}</p>;
+  if (block.ul) return <ul className="space-y-3">{block.ul.map((item) => <li key={item} className="flex gap-3 leading-7 text-slate-700"><CheckCircle2 size={18} className="mt-1.5 shrink-0 text-orange-500" /><span className="min-w-0">{rich(item)}</span></li>)}</ul>;
+  if (block.ol) return <ol className="list-decimal space-y-2 pl-6 leading-7 text-slate-700 marker:font-black marker:text-orange-600">{block.ol.map((item) => <li key={item}>{rich(item)}</li>)}</ol>;
   if (block.table) return (
     <div className="overflow-x-auto rounded-2xl border border-slate-200">
       <table className="w-full text-left text-sm">
@@ -56,7 +62,7 @@ export default function Article({ article, more }) {
 
   return (
     <div className="bg-white text-slate-800">
-      <SEOHead title={`${article.title} | EduBridge`} description={article.description} path={path} exactTitle />
+      <SEOHead title={article.seoTitle || `${article.title} | EduBridge`} description={article.description} path={path} exactTitle />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Navbar />
       <main>

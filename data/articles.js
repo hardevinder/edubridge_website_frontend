@@ -3,8 +3,381 @@
 // One new article a month. Each one answers a question schools and colleges search for,
 // and links to the product page that solves it (relatedPath).
 // Block types: p (paragraph), h3, ul (bullets), ol (numbered steps), table ({ head, rows }), note.
+// Text in a block can link to another page: [link text](/path). Titles and FAQs are plain text.
+// seoTitle (optional) replaces the title in search results when the title is too long. Newest article first.
 
 export const articles = [
+  {
+    slug: 'improve-school-fee-collection-track-pending-dues',
+    title: 'How Schools Can Improve Fee Collection and Track Pending Dues',
+    seoTitle: 'Improve School Fee Collection and Track Dues | EduBridge',
+    description:
+      'A practical plan for school accounts teams: clear fee schedules, a follow-up calendar, ageing of pending dues, daily matching and a short weekly review.',
+    date: '2026-12-26',
+    readMinutes: 9,
+    relatedPath: '/school-fee-management-software',
+    relatedLabel: 'School fee management software',
+    sections: [
+      { blocks: [
+        { p: 'Most late fees are not a refusal to pay. A parent missed the circular, was unsure of the amount, thought the bus fee was included, or was waiting for a concession to be approved. Meanwhile the accounts office is working from last week’s list and calls a family that paid on Monday.' },
+        { p: 'Better collection starts with better information: the right amount, a known due date and a list of dues that is correct today. This guide sets out a routine a school can start this month, on paper, in a spreadsheet or in software.' },
+      ] },
+      { h2: 'Step 1: Separate the four numbers people call “pending”', blocks: [
+        { p: 'Ask three people how much is pending and you may get three answers, because each is counting something different. Agree on these four figures first:' },
+        { table: { head: ['Figure', 'What it means', 'Example'], rows: [
+          ['Expected for the session', 'All fees for the year, after concessions', '₹1,20,00,000'],
+          ['Due to date', 'Instalments whose due date has passed', '₹60,00,000'],
+          ['Received', 'Money collected against those instalments', '₹51,00,000'],
+          ['Overdue', 'Due to date minus received', '₹9,00,000'],
+        ] } },
+        { p: 'In this made-up example, ₹69 lakh of the session’s fees has not come in yet, but only ₹9 lakh is late. The other ₹60 lakh is not due. Follow up the ₹9 lakh, and use the larger figure only for planning cash flow.' },
+        { note: 'Keep advance payments separate. If a parent pays the next instalment early, adding it to “received” makes this instalment look better than it is.' },
+      ] },
+      { h2: 'Step 2: Make the fee schedule impossible to misread', blocks: [
+        { p: 'Before the session begins, give every family one page that answers these questions:' },
+        { ul: [
+          'What is the amount for each instalment, by fee head: tuition, transport, examination and so on?',
+          'What is the last date for each instalment?',
+          'How can they pay, and how will they get a receipt?',
+          'Is there a late fee? From which day, and how much?',
+          'Whom do they contact if the amount looks wrong?',
+        ] },
+        { p: 'Settle concessions, sibling discounts, fee-exempt seats and transport changes before the first due date. A bill that is wrong will not be paid on time, and the parent is right to wait. Record who approved each [concession](/modules/concession-management) and why, so the same discussion does not come back next term.' },
+        { p: 'Fee rules, including those on increases and late fees, differ from state to state. Check yours before you publish the schedule.' },
+      ] },
+      { h2: 'Step 3: Make paying easier than postponing', blocks: [
+        { p: 'Watch how a payment happens at your school today. If a working parent has to take leave to stand in a queue, delay is built into the process. A few changes help:' },
+        { ul: [
+          'Offer more than one way to pay, including an [online payment](/modules/online-fee-payments) option',
+          'Keep the counter open late, or on a Saturday, in the week of the due date',
+          'Give a receipt for every payment, including part payments',
+          'Show the balance after the payment on the receipt or in the parent’s app',
+          'Avoid due dates that fall before most salaries are paid',
+        ] },
+      ] },
+      { h2: 'Step 4: Follow a reminder calendar', blocks: [
+        { p: 'Reminders work best when they are expected and polite, and when they stop as soon as the fee is paid. Decide the dates once and use them for every instalment:' },
+        { table: { head: ['When', 'Action', 'Who'], rows: [
+          ['7 days before', 'Message to all families with the amount, date and payment options', 'Accounts office'],
+          ['On the due date', 'Short reminder to unpaid families only', 'Accounts office'],
+          ['3 days after', 'Second message, asking whether there is a problem with the bill', 'Accounts office'],
+          ['10 days after', 'Phone call. Note the reason and the date the parent promises to pay', 'Named staff member'],
+          ['30 days after', 'Private meeting to agree on a written payment plan', 'Accounts head or principal'],
+        ] } },
+        { p: 'Refresh the unpaid list just before each message goes out. Nothing annoys a parent more than a reminder for a fee already paid.' },
+        { h3: 'A reminder you can copy' },
+        { note: 'Dear Parent, the second instalment for Aarav (Class 6 B) is ₹15,000 and was due on 10 July. You can pay online or at the fee counter, 8:30 am to 2 pm. If you have already paid, or the amount looks wrong, please reply or call the accounts office so that we can correct it. Thank you.' },
+        { p: 'It names the child, the amount, the date and the way to pay, and it leaves room for a mistake on the school’s side. Send it to the parent, never to a class group, and do not ask a child about fees in front of others.' },
+      ] },
+      { h2: 'Step 5: Sort pending dues by age and reason', blocks: [
+        { p: 'One total tells you how big the problem is, but not what to do on Monday morning. Group overdue fees by how late they are. Here is the same ₹9 lakh, again with made-up numbers:' },
+        { table: { head: ['Days overdue', 'Families', 'Amount', 'Next step'], rows: [
+          ['1–15', '70', '₹4,20,000', 'Messages only; many will pay'],
+          ['16–30', '38', '₹2,40,000', 'Phone call and a promised date'],
+          ['31–60', '21', '₹1,50,000', 'Meeting and a payment plan'],
+          ['More than 60', '9', '₹90,000', 'Principal reviews each case'],
+        ] } },
+        { p: 'Now 30 families, not 138, need a personal conversation. Next to each name, write a reason: bill disputed, concession awaited, temporary difficulty, student has left, or no response. Each reason has a different owner. A disputed bill is for the accounts office to fix; a family in difficulty needs a plan, not a fourth reminder.' },
+        { p: 'Bring forward last year’s unpaid balances as a separate, checked [opening balance](/modules/opening-balances). Mixed into this year’s fees, they cause arguments that nobody can settle.' },
+      ] },
+      { h2: 'Step 6: Match the money every day', blocks: [
+        { p: 'The list of dues is only as good as yesterday’s entries. Before closing the day, the accounts office should:' },
+        { ol: [
+          'Count the cash and match it with cash receipts',
+          'List cheques received, deposited, cleared and returned',
+          'Match online payments with the gateway or bank statement, noting any that settle on a later day',
+          'Check each cancelled receipt for a reason and an approval',
+          'Have a second person look at the day’s total',
+        ] },
+        { p: 'If a cheque is returned, put the amount back in the student’s dues the same day.' },
+      ] },
+      { h2: 'Step 7: Hold a 20-minute review every week', blocks: [
+        { p: 'The principal and the accounts head need only one page:' },
+        { ul: [
+          'Collected so far as a share of what is due to date. In our example, ₹51 lakh of ₹60 lakh is 85%',
+          'Overdue amount by age, compared with last week',
+          'Classes or bus routes where dues are concentrated',
+          'Promised payment dates that have passed',
+          'Bills and concessions still waiting for a decision',
+        ] },
+        { p: 'End with names and dates. “Accounts to follow up” is not an action. “Ms. Rana calls the 12 families in Class 9 by Thursday” is.' },
+      ] },
+      { h2: 'Where fee management software helps', blocks: [
+        { p: 'A spreadsheet can manage a small school with one fee structure. It becomes hard to trust when there are several instalments, transport months, concessions and online payments, and more than one person editing the file.' },
+        { p: '[EduBridge fee management](/school-fee-management-software) keeps fee structures, collections, concessions and student ledgers together. The accounts team can see expected, received and pending fees for the session or up to a chosen date, and send individual or bulk reminders by app, email, SMS and WhatsApp. [Fee reports](/modules/fee-reports) by day, class, fee head and payment mode export to PDF and Excel. If bus fees are a large part of your dues, see how [transport management](/school-college-transport-management-software) handles month-wise charges.' },
+        { p: 'Software gives you a correct list. The phone calls, fair decisions and weekly review still belong to your team.' },
+      ] },
+      { h2: 'Your first week', blocks: [
+        { ol: [
+          'Monday: agree on the four figures and calculate them for today',
+          'Tuesday: sort overdue fees by age',
+          'Wednesday: correct disputed bills and pending concessions',
+          'Thursday: send a clear reminder to families who are overdue',
+          'Friday: call the families more than 30 days late and hold your first review',
+        ] },
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the difference between pending and overdue fees?', a: 'Pending usually means everything not yet received for the session, including instalments that are not due. Overdue means only the instalments whose due date has passed. Follow up overdue fees, and use the full pending figure for cash-flow planning.' },
+      { q: 'How often should a school send fee reminders?', a: 'A simple pattern is one message a week before the due date, one on the date, one three days later and a phone call after about ten days. Stop as soon as the fee is paid.' },
+      { q: 'How should a school handle parents who cannot pay on time?', a: 'Meet them privately, agree on smaller amounts with dates, put the plan in writing and name one person to follow it up. Keep the child out of the conversation.' },
+      { q: 'What should a pending fee report show?', a: 'It should show the student, class, fee head, amount, due date, days overdue, last contact, reason for the delay and promised payment date. Sort it by days overdue so the oldest dues are seen first.' },
+    ],
+  },
+  {
+    slug: 'how-to-create-balanced-school-timetable',
+    title: 'How to Create a Balanced School Timetable: A Practical Guide',
+    seoTitle: 'How to Create a Balanced School Timetable | EduBridge',
+    description:
+      'Build a fair school timetable step by step: count periods, check teacher load, place labs and shared teachers first, spread subjects and test before publishing.',
+    date: '2026-12-26',
+    readMinutes: 9,
+    relatedPath: '/school-timetable-software',
+    relatedLabel: 'School timetable software',
+    sections: [
+      { blocks: [
+        { p: 'A timetable can be free of clashes and still be a bad one. Class 8 has Mathematics in the last period four days a week. One teacher has six periods on Tuesday and two on Wednesday. The computer lab is empty all morning, then two classes arrive together.' },
+        { p: 'A balanced timetable is fair to three groups at once: students, teachers and the rooms they share. The method below works on paper, in a spreadsheet or in software. The order of the steps matters, because the hardest things to place must go in first.' },
+      ] },
+      { h2: 'Step 1: Agree on what “balanced” means', blocks: [
+        { p: 'Write your rules on one page before anyone fills in a period. Divide them into two lists.' },
+        { h3: 'Rules that cannot be broken' },
+        { ul: [
+          'A teacher is in one place at a time',
+          'Every subject gets its weekly number of periods',
+          'Labs and the sports ground are never double-booked',
+          'Part-time and shared teachers are used only when they are available',
+        ] },
+        { h3: 'Rules to follow as far as possible' },
+        { ul: [
+          'No more than three periods in a row for a teacher',
+          'At least one free period a day for every teacher',
+          'Demanding subjects do not always fall at the end of the day',
+          'A subject is spread across the week, not packed into two days',
+          'First and last periods rotate among teachers',
+        ] },
+        { p: 'The numbers are yours to choose. When two wishes conflict, the written order of priority decides, not the person who complains first.' },
+      ] },
+      { h2: 'Step 2: Count the periods for each class', blocks: [
+        { p: 'Multiply working days by teaching periods. Six days of eight periods gives 48 a week, and the subjects must add up to exactly that. This is a sample for Class 8; follow your own board’s requirements for the real figures:' },
+        { table: { head: ['Subject', 'Periods a week'], rows: [
+          ['Mathematics', '8'],
+          ['Science, including practicals', '8'],
+          ['English', '7'],
+          ['Social Science', '6'],
+          ['Hindi', '6'],
+          ['Third language', '4'],
+          ['Physical Education', '3'],
+          ['Computer', '2'],
+          ['Art and Music', '2'],
+          ['Library', '1'],
+          ['Class teacher period', '1'],
+          ['Total', '48'],
+        ] } },
+        { p: 'If the total comes to 50, settle it now. Two extra periods cannot be hidden later. An approved [syllabus breakup](/ai-syllabus-breakup-school) helps here, because it shows which subjects truly need the time.' },
+      ] },
+      { h2: 'Step 3: Check the teacher load before you place anyone', blocks: [
+        { p: 'For each subject, multiply sections by weekly periods. Suppose Classes 6, 7 and 8 have two sections each, and every section has eight Mathematics periods:' },
+        { note: '6 sections × 8 periods = 48 periods of Mathematics a week. Two teachers would take 24 each. One teacher would need all 48 slots in the week, so the plan cannot work with one, however cleverly it is arranged.' },
+        { p: 'Make a load table for all staff, with teaching periods, class teacher duty, labs, clubs and exam work. Two teachers with 28 periods do not have the same load if one also runs the science lab. Move sections between teachers at this stage, while it is still a change on one line.' },
+      ] },
+      { h2: 'Step 4: Place the most difficult items first', blocks: [
+        { p: 'Fill in the timetable in this order:' },
+        { ol: [
+          'Fixed events: assembly, lunch, and any weekly activity period',
+          'Teachers who are part-time or shared with another branch',
+          'Labs and other double periods that need consecutive slots',
+          'Combined groups, such as languages or electives, where several teachers are needed together',
+          'Subjects with many periods: Mathematics, Science, languages',
+          'Subjects with one or two periods, which can fit into the gaps',
+        ] },
+        { p: 'Many timetables fail because the easy periods went in first. By the time the lab was considered, no two consecutive slots were left.' },
+        { p: 'Keep a separate chart for each shared space, with the days across and the periods down. Two classes in one lab will not show up as a teacher clash if they have different teachers.' },
+      ] },
+      { h2: 'Step 5: Spread subjects across the day and week', blocks: [
+        { p: 'Look at a class’s whole week, not one day at a time. Compare two ways to place six Social Science periods in Class 8:' },
+        { table: { head: ['Day', 'Uneven plan', 'Balanced plan'], rows: [
+          ['Monday', 'Periods 7 and 8', 'Period 3'],
+          ['Tuesday', 'None', 'Period 6'],
+          ['Wednesday', 'Periods 7 and 8', 'Period 2'],
+          ['Thursday', 'None', 'Period 5'],
+          ['Friday', 'Periods 7 and 8', 'Period 7'],
+          ['Saturday', 'None', 'Period 4'],
+        ] } },
+        { p: 'Both plans have six periods. In the second, students meet the subject every day, at different times, and one holiday costs one lesson instead of two.' },
+        { p: 'For subjects with eight periods in a six-day week, plan one each day and use the extra two for a practical, problem-solving or a test. Avoid placing Physical Education straight after lunch if you can.' },
+      ] },
+      { h2: 'Step 6: Read the timetable from the teacher’s side', blocks: [
+        { p: 'Class timetables hide teacher problems. Turn the same data around and print one page for each teacher. Then look for:' },
+        { ul: [
+          'Four or more periods without a break',
+          'One very heavy day beside a very light one',
+          'No free period before lunch all week',
+          'The same teacher always in the last period',
+          'Long walks between buildings with no gap',
+        ] },
+        { p: 'Fix these by swapping, not by starting again. If Mrs. Verma has six periods on Tuesday and three on Wednesday, look for a Tuesday period in one class that can change places with a Wednesday period in the same class. Then check that both teachers are free in their new slots.' },
+      ] },
+      { h2: 'Step 7: Test it before you publish', blocks: [
+        { ol: [
+          'Add up each class’s subjects and compare them with the table from Step 2',
+          'Check each teacher for double booking in every period',
+          'Check the chart for each lab and shared space',
+          'Ask one teacher from each department to look for practical problems',
+          'Walk through one full day: who is where in Period 1, Period 2 and so on',
+          'Imagine two teachers absent on your busiest day. Is anyone free to cover?',
+        ] },
+        { p: 'Share a draft and give staff a fixed date for comments. Ask for reasons, not preferences: “I cannot reach the lab in time from the primary block” is useful, “I prefer mornings” may not be possible.' },
+      ] },
+      { h2: 'Step 8: Plan for absences and mid-session changes', blocks: [
+        { p: 'Decide now how cover will be arranged. A common order is a free teacher of the same subject, then a free teacher who knows the class, then anyone free with a light day. Keep a count of covers so that the same helpful person is not asked every time. Our page on [teacher substitution](/teacher-substitution-management-software) explains one way to apply such rules.' },
+        { p: 'When a teacher leaves or a section is added, give the new timetable a start date and keep the old one. In March you may need to know who taught Class 9 Science in August.' },
+      ] },
+      { h2: 'What timetable software can and cannot do', blocks: [
+        { p: 'Software is good at the checking that people find tiring. In [EduBridge school timetable software](/school-timetable-software), the coordinator arranges classes, subjects and teachers period by period. It flags a teacher booked in two places before saving, suggests fixes and shows each teacher’s load. Class and teacher timetables print as PDFs, and later changes take effect from a chosen date.' },
+        { p: 'It does not generate the full timetable by itself, so your priorities from Step 1 still guide the work. Keep your lab and room chart beside it. Colleges have different needs, such as semesters, electives and lecture, lab and tutorial hours; these are covered under [college timetable software](/college-timetable-software).' },
+      ] },
+      { h2: 'Quick checklist', blocks: [
+        { ul: [
+          'Written rules, in order of priority',
+          'Subject periods that add up for every class',
+          'A load table for every teacher',
+          'Labs, shared teachers and combined groups placed first',
+          'Subjects spread across the week',
+          'Teacher-wise view checked and corrected',
+          'Draft tested, reviewed and published with a start date',
+          'A fair method for covering absences',
+        ] },
+        { p: 'Exam weeks need a plan of their own. When they come around, use our guide to [making an exam seating plan](/blog/how-to-make-exam-seating-plan).' },
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the first step in making a school timetable?', a: 'Write down your rules, then count the weekly periods for every class and subject. Check that you have enough teachers for those periods before you place anything.' },
+      { q: 'How do you avoid clashes in a school timetable?', a: 'Place shared teachers, labs and combined groups first. Then check the timetable teacher by teacher and room by room, because a class-wise view does not show double bookings.' },
+      { q: 'Should difficult subjects always be in the morning?', a: 'Not always. There are only a few morning periods, and every subject would like them. Rotate them, so that no subject or class is always left with the last period of the day.' },
+      { q: 'How many periods should a teacher have in a day?', a: 'It depends on your staffing, the length of a period and any rules that apply to your school. Set a daily limit and a limit on periods in a row, protect at least one free period, and count duties such as labs and exam work too.' },
+    ],
+  },
+  {
+    slug: 'naac-iqac-documentation-guide-for-colleges',
+    title: 'How Colleges Can Organise NAAC and IQAC Documentation',
+    seoTitle: 'NAAC and IQAC Documentation Guide for Colleges | EduBridge',
+    description:
+      'Organise NAAC and IQAC documentation through the year: metric owners, file names, evidence packs, verification, action taken records and a monthly review.',
+    date: '2026-12-26',
+    readMinutes: 9,
+    relatedPath: '/naac-record-keeping-software',
+    relatedLabel: 'NAAC record keeping software',
+    sections: [
+      { blocks: [
+        { p: 'The seminar took place. Eighty students attended, the speaker was excellent and there were photographs. Two years later, the IQAC coordinator needs proof and finds one undated picture in a WhatsApp group. The attendance sheet was with a lecturer who has since moved to another city.' },
+        { p: 'That is how most documentation trouble begins. The work was done, but nobody saved the record on the day. This guide shows how a college can collect evidence as a normal part of the year, so that writing a report means selecting records, not hunting for them.' },
+      ] },
+      { h2: 'What each term means', blocks: [
+        { ul: [
+          'NAAC: the National Assessment and Accreditation Council, which assesses and accredits higher education institutions in India',
+          'IQAC: the Internal Quality Assurance Cell, the college’s own team that plans, records and reviews quality work through the year',
+          'AQAR: the Annual Quality Assurance Report, prepared by an accredited institution for each year',
+          'SSR: the Self Study Report, prepared by the institution when it applies for assessment',
+        ] },
+        { p: 'All of them draw on the same daily records. Collect a record once, label it well, and you can use it wherever it is needed.' },
+        { note: 'Check the current rules first. NAAC has announced a move to Basic Accreditation and Maturity-Based Graded Levels, and formats and dates can change. Use the manual and deadlines published on naac.gov.in for your type of institution. The method below does not depend on one framework.' },
+      ] },
+      { h2: 'Step 1: Turn the manual into a list of owners', blocks: [
+        { p: 'Take the manual that applies to you and make one row for each metric. A metric without a named owner will be empty when you need it.' },
+        { table: { head: ['Area', 'Record needed', 'Owner', 'Checked by', 'Due'], rows: [
+          ['Teaching and learning', 'Student strength by programme', 'Registrar', 'IQAC coordinator', '30 September'],
+          ['Research', 'Publications with links', 'Research coordinator', 'HOD', 'Every quarter'],
+          ['Extension', 'NSS activity reports', 'NSS officer', 'IQAC coordinator', '7 days after each event'],
+          ['Student progression', 'Placement offers and joining', 'Placement officer', 'Principal’s nominee', '30 June'],
+          ['Governance', 'Faculty training certificates', 'HR office', 'IQAC coordinator', 'Every quarter'],
+        ] } },
+        { p: 'These rows are examples. Write a person’s name beside each post, and choose a second person to check. The one who prepares a record should not be the only one to approve it.' },
+      ] },
+      { h2: 'Step 2: Use one folder plan and one way to name files', blocks: [
+        { p: 'Arrange folders in the same order for every year: academic year, then criterion, then metric, then department. Agree on a file name that makes sense even when it is outside its folder:' },
+        { note: '2026-27_Extension_Commerce_BloodDonationCamp_2026-09-18_Report.pdf' },
+        { p: 'Anyone can read the year, area, department, event, date and document type. Names such as “final new 2.pdf” tell you nothing.' },
+        { ul: [
+          'Keep one master copy and share a link to it, not more copies',
+          'If a record supports two metrics, store it once and refer to it twice',
+          'Limit who can delete or replace files',
+          'Keep a backup in a second place',
+          'Use an official college account, never a staff member’s personal drive',
+        ] },
+      ] },
+      { h2: 'Step 3: Collect a complete evidence pack for each event', blocks: [
+        { p: 'Give departments a short list and a deadline of seven days after the event, while details are fresh:' },
+        { ol: [
+          'Approval or notice, with the date',
+          'Programme or brochure',
+          'Attendance sheet with names, classes and signatures',
+          'One-page report: purpose, date, place, speaker, number of participants and outcome',
+          'Two or three dated photographs with captions',
+          'Feedback summary, if feedback was collected',
+          'Sample certificate or letter of thanks',
+        ] },
+        { p: 'Check that the pack agrees with itself. If the report says 80 participants and the sheet has 64 names, correct it that week. After two years nobody will know which number was right.' },
+        { p: 'Attendance sheets, feedback and student cases contain personal information. Restrict who can open them, and hide phone numbers and similar details before you publish anything on the college website.' },
+      ] },
+      { h2: 'Step 4: Make IQAC minutes lead to action', blocks: [
+        { p: 'Many minutes record what was discussed and stop there. The next meeting then discusses it again. End each set of minutes with a table, and open the next meeting with it:' },
+        { table: { head: ['Decision', 'Owner', 'Due', 'Action taken', 'Evidence'], rows: [
+          ['Add remedial classes in Accountancy', 'HOD, Commerce', '15 October', 'Eight classes held for semester 3', 'Schedule and attendance'],
+          ['Review student feedback on the library', 'Librarian', '30 October', 'Reading room now open until 6 pm', 'Notice and feedback summary'],
+          ['Start peer learning in two departments', 'IQAC coordinator', '20 January', 'In progress', 'Plan approved'],
+        ] } },
+        { p: 'This is the heart of an Action Taken Report. It shows a complete loop: a problem was found, somebody acted, and there is a record of what changed. Keep the agenda, attendance, signed minutes and action table together for each meeting.' },
+      ] },
+      { h2: 'Step 5: Verify records while they can still be corrected', blocks: [
+        { p: 'Uploading is not the same as verifying. For each file, the checker should ask:' },
+        { ul: [
+          'Does it prove this metric, or only mention it?',
+          'Does it belong to the right academic year?',
+          'Is it readable, complete and signed where it should be?',
+          'Do its figures match the data sheet and other offices?',
+          'Does the link open from a computer outside the college?',
+        ] },
+        { p: 'Use a few plain statuses: Pending, Uploaded, Needs correction, Verified. When you return a file, say exactly what is missing. “Attendance sheet has no date” gets a faster result than “incomplete”.' },
+        { p: 'Also agree on one source for every number. Student strength should come from the registrar and placements from the placement cell. If the website, the report and the data sheet show three different totals, expect questions.' },
+      ] },
+      { h2: 'Step 6: Spread the work across the year', blocks: [
+        { table: { head: ['Time', 'What to do'], rows: [
+          ['Start of the year', 'Read the current manual, confirm owners, create folders, plan IQAC meetings'],
+          ['Every month', 'Collect event packs and review overdue records for 30 minutes'],
+          ['Every quarter', 'Hold the IQAC meeting, update actions, check research and training records'],
+          ['End of each semester', 'Add results, feedback analysis and action taken'],
+          ['End of the year', 'Freeze the figures, verify remaining files, draft the annual report'],
+          ['Before submission', 'Test every link, match every number, get the approvals your college needs'],
+        ] } },
+        { p: 'In the monthly review, look only at three lists: records that are overdue, files returned for correction and actions past their date. Send each HOD their own list, not the whole college’s.' },
+      ] },
+      { h2: 'If you are already behind', blocks: [
+        { ol: [
+          'List every metric and mark it green (verified), amber (partly ready) or red (nothing found)',
+          'Start with records held by people who may leave or retire soon',
+          'Collect from central offices first: admissions, examinations, HR, accounts and library',
+          'Ask departments for their five most important events, then complete the rest',
+          'Where a record does not exist, say so and fix the process for next year',
+        ] },
+        { p: 'Never create or backdate a document to fill a gap. An honest gap can be explained. A false record puts the credibility of all the others at risk.' },
+      ] },
+      { h2: 'Where a college ERP helps', blocks: [
+        { p: 'Shared folders can work well for a small college with a disciplined coordinator. As departments and years add up, the difficult part is knowing who owes what and which files have been checked.' },
+        { p: 'With [EduBridge NAAC record keeping](/naac-record-keeping-software), a college can set up its own criteria and metrics, give each one an owner and target date, and collect files or links as evidence. A coordinator accepts each file or returns it with a remark. Some counts, such as student strength, publications and [placements](/college-placement-management-software), can be read from the ERP. The [IQAC workspace](/iqac-management-software) records meetings, audits, action taken and review dates, and the [HOD workspace](/roles/hod) supports department records.' },
+        { p: 'There are limits. EduBridge does not write or submit the SSR or AQAR, it is not endorsed by or integrated with NAAC, and it cannot promise a grade. Your team still writes the reports, working from records that are easier to find and trust.' },
+      ] },
+      { h2: 'Start with one department this week', blocks: [
+        { p: 'Choose one willing department and its last three events. Build three evidence packs, name the files properly and have a second person verify them. Note what was missing, adjust your checklist and then share it with the whole college. A small working example will teach more than a long circular.' },
+      ] },
+    ],
+    faqs: [
+      { q: 'What is the difference between NAAC and IQAC?', a: 'NAAC is the national body that assesses and accredits higher education institutions. The IQAC is a team inside the college that plans, records and reviews quality work, and usually leads the preparation of the AQAR.' },
+      { q: 'What documents should a college keep for each event?', a: 'Keep the approval or notice, programme, signed attendance sheet, a one-page report, dated photographs with captions, a feedback summary and a sample certificate, all under one clear file name.' },
+      { q: 'Who should be responsible for NAAC documentation?', a: 'The coordinator manages the process, but each metric should have a named owner in the department or office where the work happens, and a second person to verify the record.' },
+      { q: 'Can software prepare the AQAR or SSR for us?', a: 'EduBridge does not write or submit either report. It helps you organise and verify the records behind them. Your college prepares the reports and submits them as NAAC requires.' },
+    ],
+  },
   {
     slug: 'admission-enquiry-management-guide',
     title: 'Admission Enquiry Management: How Schools and Colleges Can Stop Losing Leads',
