@@ -3,7 +3,8 @@
 // Run with `npm run sitemap` after adding, removing or editing pages, then commit the result.
 //
 // lastmod = date of the latest git commit touching the page file or the data/ files it imports,
-// so it only changes when that page's content actually changes.
+// so it only changes when that page's content actually changes. Blog articles use their own `updated` or `date`,
+// and the blog listing uses the newest of them.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -21,6 +22,8 @@ const EXCLUDED_DIRS = new Set(['api']);
 
 const { videos: systemVideos } = await import(pathToFileURL(join(ROOT, 'data/schoolSystem.js')).href);
 const { videos: collegeVideos } = await import(pathToFileURL(join(ROOT, 'data/collegeSystem.js')).href);
+const { videos: cbseVideos } = await import(pathToFileURL(join(ROOT, 'data/cbseErp.js')).href);
+const { videos: punjabVideos } = await import(pathToFileURL(join(ROOT, 'data/punjab.js')).href);
 const listVideos = (videos) => videos.map((v) => ({
   thumbnail: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, title: v.title, description: v.text,
   player: `https://www.youtube-nocookie.com/embed/${v.id}`, duration: v.sec, publication_date: v.date,
@@ -30,6 +33,8 @@ const listVideos = (videos) => videos.map((v) => ({
 const VIDEOS = {
   '/school-management-system': listVideos(systemVideos),
   '/college-erp': listVideos(collegeVideos),
+  '/best-school-erp-punjab': listVideos(punjabVideos),
+  '/cbse-school-erp-lms': listVideos(cbseVideos),
   '/ai-lesson-plan-generator-school': listVideos(systemVideos.filter((v) => v.id === '7OnB0fdPtGc')),
   '/custom-report-card-designer-school': listVideos(systemVideos.filter((v) => v.id === 'Mrq-GG5RZnQ')),
   '/teacher-substitution-management-software': listVideos(systemVideos.filter((v) => v.id === 'jG-uM6xrF3s')),
@@ -78,8 +83,13 @@ function dataImports(file) {
   });
 }
 
+// -z: plain paths, so names such as [slug].jsx are not quoted.
+const uncommitted = new Set(execFileSync('git', ['status', '--porcelain', '-z', '--untracked-files=all', '--', 'pages', 'data'], { cwd: ROOT, encoding: 'utf8' }).split('\0').map((l) => l.slice(3)));
+
 function lastCommitDate(files) {
   try {
+    // Not committed yet: the change goes out with the next commit, so use today's date.
+    if (files.some((f) => uncommitted.has(relative(ROOT, f)))) return new Date().toLocaleDateString('en-CA');
     const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files.map((f) => relative(ROOT, f))], {
       cwd: ROOT,
       encoding: 'utf8',
@@ -119,9 +129,11 @@ for (const { prefix, page, data, key } of dynamicRoutes) {
   const lastmod = lastCommitDate([pageFile, ...dataImports(pageFile)]);
   for (const item of mod[key]) {
     const route = `${prefix}/${item.slug}`;
-    if (!moved.has(route) && !EXCLUDED_ROUTES.has(route)) entries.push({ route, lastmod });
+    if (!moved.has(route) && !EXCLUDED_ROUTES.has(route)) entries.push({ route, lastmod: item.updated || item.date || lastmod });
   }
 }
+const blogDates = entries.filter((e) => e.route.startsWith('/blog/')).map((e) => e.lastmod).sort();
+entries.find((e) => e.route === '/blog').lastmod = blogDates.at(-1);
 
 entries.sort((a, b) => (a.route === '/' ? -1 : b.route === '/' ? 1 : a.route.localeCompare(b.route)));
 

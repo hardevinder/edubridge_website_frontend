@@ -176,69 +176,17 @@ export const seoLandingPages = {
     ],
     videos: [],
   },
+  // Only the related-page card. The page itself is pages/best-school-erp-punjab.jsx with data/punjab.js.
   'best-school-erp-punjab': {
     path: '/best-school-erp-punjab',
     eyebrow: 'School ERP · Punjab',
-    title: 'Best School ERP in Punjab? EduBridge ERP + LMS for Modern Schools',
-    h1: 'Choosing the Best School ERP in Punjab for Your Institution',
-    description:
-      'EduBridge ERP + LMS is built for schools in Punjab with academics, CBSE/state-board workflows, fees, exams, transport, mobile apps and AI-assisted education tools.',
-    intro:
-      'Punjab schools often need more than a generic cloud ERP: responsive implementation, examination flexibility, fee workflows, transport, communication, mobile access and support for both academic and administrative teams. EduBridge is built as a connected platform for those day-to-day requirements.',
-    audience: 'Schools and education groups in Punjab looking for local implementation support and a complete school ERP + LMS.',
-    highlights: [
-      'Punjab-based implementation and support presence from Mohali',
-      'English, Hindi and Punjabi-friendly institutional workflows',
-      'CBSE and configurable state-board academic and examination processes',
-      'Transport, fees, attendance, academics and parent/student engagement in one platform',
-    ],
-    locationLinksHeading: 'School ERP in Punjab cities',
-    locationLinks: [
-      ['/locations/mohali-chandigarh', 'Mohali & Chandigarh'],
-      ['/locations/ludhiana', 'Ludhiana'],
-      ['/locations/amritsar', 'Amritsar'],
-      ['/locations/jalandhar', 'Jalandhar'],
-      ['/locations/patiala', 'Patiala'],
-      ['/locations/bathinda', 'Bathinda'],
-      ['/locations', 'All locations'],
-    ],
-    keywords: ['best school ERP Punjab', 'school ERP Punjab', 'school management software Punjab', 'ERP LMS Punjab schools', 'school software Mohali Chandigarh Punjab'],
-    faqs: [
-      { q: 'Is EduBridge suitable for schools in Punjab?', a: 'Yes. EduBridge supports school ERP and LMS workflows used by institutions in Punjab, with a Mohali presence for implementation and support coordination.' },
-      { q: 'Can Punjab schools use EduBridge for both CBSE and state-board processes?', a: 'Yes. Academic and examination structures can be configured around the institution’s board, terms, subjects, grading and reporting requirements.' },
-      ...commonFaq,
-    ],
-    videos: ['jX8am6fMDHk', 'JGlX1PpvmOI'],
+    h1: 'School ERP for Punjab, Set Up and Supported from Mohali',
   },
+  // Only the related-page card. The page itself is pages/cbse-school-erp-lms.jsx with data/cbseErp.js.
   'cbse-school-erp-lms': {
-    contextLinks: [
-      { href: '/ai-syllabus-breakup-school', label: 'AI syllabus breakup', text: 'Import the syllabus, get it approved and follow each unit.' },
-      { href: '/lms', label: 'AI-powered LMS for schools', text: 'Try the lesson plan, worksheet, test and answer evaluation demos.' },
-      { href: '/ai-assessment-evaluation-school', label: 'AI assessment and evaluation', text: 'Online and paper tests, with marks reviewed by the teacher.' },
-      { href: '/school-management-system', label: 'School management system', text: 'The full ERP the LMS belongs to.' },
-    ],
     path: '/cbse-school-erp-lms',
     eyebrow: 'CBSE School ERP + LMS',
-    title: 'CBSE School ERP & LMS with AI-Assisted Academics | EduBridge ERP',
-    h1: 'CBSE School ERP + LMS for Academics, Exams, Assessment and Operations',
-    description:
-      'EduBridge supports CBSE schools with ERP + LMS, exam schemes, report cards, assessments, AI-assisted evaluation, academic planning, fees, attendance, transport and apps.',
-    intro:
-      'CBSE schools need an ERP that connects academic planning with assessment, examination, reporting and everyday administration. EduBridge supports configurable term structures, assessment components, report cards and academic workflows while keeping fees, attendance, HR, transport and communication connected.',
-    audience: 'CBSE schools looking to connect academic planning, examination, result and operational workflows.',
-    highlights: [
-      'Configurable terms, assessment components, grading and report cards',
-      'AI-assisted question generation and written-answer evaluation with teacher review',
-      'Syllabus breakup, lesson planning, assignments and LMS workflows',
-      'Exam seating, invigilation, marks locking and result publication workflows',
-    ],
-    keywords: ['CBSE school ERP', 'CBSE ERP LMS', 'CBSE school management software', 'CBSE exam software', 'CBSE report card software', 'AI assessment CBSE school'],
-    faqs: [
-      { q: 'Can EduBridge support different CBSE assessment structures?', a: 'Yes. Schools can configure terms, components, marks, grades and report-card structures to match their approved academic scheme.' },
-      { q: 'Does EduBridge support CBSE examination operations beyond marks entry?', a: 'Yes. Supported workflows include exam setup, date sheets, seating plans, invigilation, answer-script processes, marks, results and report cards.' },
-      ...commonFaq,
-    ],
-    videos: ['jX8am6fMDHk', 'JGlX1PpvmOI'],
+    h1: 'CBSE School ERP + LMS, Connected from Syllabus to Report Card',
   },
   'state-board-school-erp-lms': {
     path: '/state-board-school-erp-lms',
