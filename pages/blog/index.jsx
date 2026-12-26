@@ -14,7 +14,7 @@ export default function Blog() {
     <div className="bg-white text-slate-800">
       <SEOHead
         title="School & College Management Blog: Guides for Principals and Admins | EduBridge"
-        description="Practical guides for schools and colleges on admissions, exams, seating plans, result analysis, report cards, fees and transport."
+        description="Practical guides for schools and colleges on admissions, fee collection, timetables, exam seating plans, result analysis and NAAC documentation."
         path="/blog"
         exactTitle
       />
@@ -24,7 +24,7 @@ export default function Blog() {
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <span className="brand-kicker brand-kicker-dark">Blog</span>
             <h1 className="mt-6 max-w-4xl text-4xl font-black leading-[1.05] tracking-[-.035em] md:text-6xl">Practical guides for running schools and colleges</h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">Step-by-step advice on admissions, exams, results, fees and transport from the EduBridge team.</p>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">Step-by-step advice on admissions, fees, timetables, exams, results and NAAC records from the EduBridge team.</p>
           </div>
         </section>
         <section className="py-16">
