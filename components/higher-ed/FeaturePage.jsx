@@ -22,11 +22,12 @@ export const collegeDemo = (source) => {
   openDemo(source, { product: brochure.product, institutionGroup: brochure.institutionGroup, enquirySource: source });
 };
 
-function schema(page) {
+function schema(page, video) {
   const url = `${base}${page.path}`;
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png` },
-    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${url}#software` }, breadcrumb: { '@id': `${url}#breadcrumb` }, publisher: org, inLanguage: 'en-IN' },
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${url}#software` }, breadcrumb: { '@id': `${url}#breadcrumb` }, ...(video && { video: { '@id': video['@id'] } }), publisher: org, inLanguage: 'en-IN' },
+    ...(video ? [video] : []),
     { '@type': 'SoftwareApplication', '@id': `${url}#software`, name: `EduBridge ${page.crumb}`, url, applicationCategory: 'EducationalApplication', applicationSubCategory: page.crumb, operatingSystem: 'Web, Android, iOS', description: page.description, provider: org, featureList: page.features },
     { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [['Home', '/'], ['College ERP', '/college-erp'], [page.crumb, page.path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${base}${p}` })) },
     { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -34,13 +35,14 @@ function schema(page) {
 }
 
 // Shared layout of the college landing pages. Content: data/higherEdPages.js. `demo` is the page's own interactive part;
-// `children` is a second one, used where the page has no `widgets`.
-export default function FeaturePage({ page, demo, children }) {
+// `children` is a second one, used where the page has no `widgets`. `video` is an optional section under the hero, and
+// `videoData` its VideoObject (only on the page that is the video's home).
+export default function FeaturePage({ page, demo, video, videoData, children }) {
   const ask = (where) => collegeDemo(`${page.demo}_software_${where}`);
   return (
     <div className={`bg-white text-slate-700 ${s.page}`}>
       <SEOHead title={page.title} exactTitle description={page.description} path={page.path} image={`/images/higher-ed/og-${page.demo}.jpg`} keywords={page.keywords} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(page)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(page, videoData)) }} />
       <Navbar />
       <main>
         <section className="bg-[#0b1736] text-white" aria-labelledby="page-title">
@@ -60,6 +62,8 @@ export default function FeaturePage({ page, demo, children }) {
             </div>
           </div>
         </section>
+
+        {video}
 
         <section id="try" className={`bg-[#f4f6fb] ${pad} scroll-mt-20`} aria-labelledby="try-title">
           <div className={wrap}>

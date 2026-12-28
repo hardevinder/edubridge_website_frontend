@@ -10,6 +10,7 @@ import CommandCenter from '../components/school-system/CommandCenter';
 import SectionNav from '../components/school-system/SectionNav';
 import { Heading } from '../components/school-system/ui';
 import { collegeDemo } from '../components/higher-ed/FeaturePage';
+import { NaacVideoCard } from '../components/higher-ed/NaacVideo';
 import BrochureDownloadButton from '../components/brochure/BrochureDownloadButton';
 import { trackBrochure } from '../components/brochure/brochureAnalytics';
 import { collegeErpBrochure as brochure } from '../data/brochures';
@@ -164,7 +165,7 @@ export default function CollegeErpPage({ groups, total }) {
             <Heading id="quality-title" title="Strengthen Institutional Quality with Digital IQAC Management" sub="Your Internal Quality Assurance Cell (IQAC) needs records from every department. Collect them as the work happens, and annual reporting stops being a search through old folders." className="mb-10" />
             <AccreditationWorkspace start="iqac" />
             <ol className={`${s.flow} mt-14`} style={{ '--n': qualitySteps.length }}>{qualitySteps.map(([t, x], i) => <li key={t} data-on="true"><span>{i + 1}</span><b>{t}</b><p>{x}</p></li>)}</ol>
-            <More links={[['/iqac-management-software', 'Explore IQAC management']]} />
+            <NaacVideoCard place="college_erp" onDemo={() => demo('video')} text="A recorded walkthrough of the quality command centre, accreditation criteria, IQAC meetings, the evidence repository and SSR and AQAR preparation drafts. The two pages below explain each part." className="mt-14" />
           </div>
         </section>
 
@@ -243,8 +244,8 @@ export default function CollegeErpPage({ groups, total }) {
             <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
               <AiByRole groups={aiGroups} />
               <div>
-                <h3 className="text-xl font-black text-white">What AI does not do here</h3>
-                <p className="mt-3 leading-7 text-slate-300">There is no AI in the IQAC and NAAC workspace today. Seating plans, clash checks and workload flags follow fixed rules that you set, so we do not call them AI.</p>
+                <h3 className="text-xl font-black text-white">What runs on records and rules</h3>
+                <p className="mt-3 leading-7 text-slate-300">IQAC and NAAC reports, including the SSR and AQAR preparation drafts, are compiled by the ERP from saved records. They are not AI-generated. Seating plans, clash checks and workload flags follow fixed rules that you set, so we do not call them AI.</p>
                 <h3 className="mt-9 text-xl font-black text-white">The LMS around it</h3>
                 <ul className="mt-3">{lms.map(([t, x]) => <li key={t} className="border-t border-white/15 py-2.5 leading-6 text-slate-300"><b className="text-white">{t}.</b> {x}</li>)}</ul>
                 <Link href="/lms" className="mt-4 inline-flex items-center gap-2 font-bold text-amber-300 underline underline-offset-4">Explore the LMS <ArrowRight size={15} aria-hidden="true" /></Link>

@@ -29,7 +29,7 @@ export const searchTerms = {
   '/whatsapp-admission-marketing': 'whatsapp marketing, whatsapp campaign, bulk whatsapp, whatsapp automation, whatsapp admission',
   '/fieldpro': 'field team app, field staff tracking, marketing team app, admission field app',
   '/library': 'library management, library, book issue, issue books, book return, library fine, librarian, books, pustakalaya, kitab, पुस्तकालय, लाइब्रेरी, किताब, ਲਾਇਬ੍ਰੇਰੀ, ਕਿਤਾਬਾਂ',
-  '/naac-record-keeping-software': 'naac, naac accreditation, college accreditation, accreditation, ssr data, criteria files, मान्यता',
+  '/naac-record-keeping-software': 'naac, naac accreditation, college accreditation, accreditation, ssr data, criteria files, naac demo video, मान्यता',
   '/iqac-management-software': 'iqac, internal quality assurance, college accreditation, aqar, quality cell',
   '/school-hr-payroll-software': 'hr, payroll, hr payroll, teacher salary, staff salary, salary slip, payslip, salary, employee management, pf esi, tankhwah, वेतन, तनख्वाह, सैलरी, ਤਨਖਾਹ, ਤਨਖ਼ਾਹ',
   '/modules/leave-management': 'staff leave, leave application, teacher leave, chutti, छुट्टी, ਛੁੱਟੀ',

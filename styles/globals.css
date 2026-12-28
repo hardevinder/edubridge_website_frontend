@@ -46,6 +46,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
 
+/* The page behind an open video dialog does not scroll (components/higher-ed/NaacVideo.jsx) */
+html:has(dialog.video-dialog[open]) { overflow:hidden; }
+
 /* Premium homepage hero + role cards */
 .premium-card { @apply rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/60; }
 .hero-console { isolation:isolate; }
