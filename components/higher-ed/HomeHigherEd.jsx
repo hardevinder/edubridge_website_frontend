@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, CalendarCheck, Download } from 'lucide-react';
 import HeroDashboards from '../home/HeroDashboards';
 import BrochureDownloadButton from '../brochure/BrochureDownloadButton';
+import { NaacVideoCard } from './NaacVideo';
 import { Heading, Panel, Tabs } from '../school-system/ui';
 import { collegeErpBrochure } from '../../data/brochures';
 import { openDemo, track } from '../../utils/track';
@@ -54,7 +55,7 @@ const lifecycle = [
 ];
 
 export default function HomeHigherEd() {
-  const demo = () => { track('cta_click', { cta: 'home_higher_ed_demo' }); openDemo('home_higher_ed', { product: collegeErpBrochure.product, institutionGroup: collegeErpBrochure.institutionGroup, enquirySource: 'home_higher_ed' }); };
+  const ask = (source) => { track('cta_click', { cta: `${source}_demo` }); openDemo(source, { product: collegeErpBrochure.product, institutionGroup: collegeErpBrochure.institutionGroup, enquirySource: source }); };
   return (
     <section id="higher-education" className="scroll-mt-20" aria-labelledby="home-he-title">
       <div className="bg-[#f4f6fb] py-16 md:py-24">
@@ -63,12 +64,15 @@ export default function HomeHigherEd() {
             <Heading id="home-he-title" title="Built for Modern Colleges. Ready for Higher Education." sub="Manage academics, institutional quality, accreditation documentation, examinations, placements and campus operations through one connected AI-powered platform." />
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/college-erp" className="btn-primary">Explore College ERP <ArrowRight size={18} aria-hidden="true" /></Link>
-              <button type="button" onClick={demo} className="hx-btn-light gap-2"><CalendarCheck size={18} aria-hidden="true" /> Request a College Demo</button>
+              <button type="button" onClick={() => ask('home_higher_ed')} className="hx-btn-light gap-2"><CalendarCheck size={18} aria-hidden="true" /> Request a College Demo</button>
               <Link href="/iqac-management-software" className="font-bold text-[#0b1736] underline decoration-orange-500 underline-offset-4">Explore IQAC & NAAC Record Keeping</Link>
               <BrochureDownloadButton brochure={collegeErpBrochure} location="home_higher_ed" className="inline-flex items-center gap-2 font-bold text-[#0b1736] underline decoration-orange-500 underline-offset-4"><Download size={17} aria-hidden="true" /> Download College ERP Brochure</BrochureDownloadButton>
             </div>
           </div>
           <ul className={h.caps}>{capabilities.map(([t, x, u]) => <li key={t}><Link href={u}><b>{t}</b><span>{x}</span></Link></li>)}</ul>
+        </div>
+        <div className="mx-auto mt-14 max-w-7xl px-5 md:px-8">
+          <NaacVideoCard place="home" onDemo={() => ask('home_video')} text="See how a college keeps accreditation records, IQAC meetings and digital evidence in one place, and prepares SSR and AQAR drafts from them." />
         </div>
       </div>
       <div className="bg-[#0b1736] py-14 md:py-20">

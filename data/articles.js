@@ -265,6 +265,7 @@ export const articles = [
     description:
       'Organise NAAC and IQAC documentation through the year: metric owners, file names, evidence packs, verification, action taken records and a monthly review.',
     date: '2026-12-26',
+    updated: '2026-12-28',
     readMinutes: 9,
     relatedPath: '/naac-record-keeping-software',
     relatedLabel: 'NAAC record keeping software',
@@ -365,7 +366,7 @@ export const articles = [
       { h2: 'Where a college ERP helps', blocks: [
         { p: 'Shared folders can work well for a small college with a disciplined coordinator. As departments and years add up, the difficult part is knowing who owes what and which files have been checked.' },
         { p: 'With [EduBridge NAAC record keeping](/naac-record-keeping-software), a college can set up its own criteria and metrics, give each one an owner and target date, and collect files or links as evidence. A coordinator accepts each file or returns it with a remark. Some counts, such as student strength, publications and [placements](/college-placement-management-software), can be read from the ERP. The [IQAC workspace](/iqac-management-software) records meetings, audits, action taken and review dates, and the [HOD workspace](/roles/hod) supports department records.' },
-        { p: 'There are limits. EduBridge does not write or submit the SSR or AQAR, it is not endorsed by or integrated with NAAC, and it cannot promise a grade. Your team still writes the reports, working from records that are easier to find and trust.' },
+        { p: 'There are limits. EduBridge can export SSR and AQAR preparation drafts compiled from saved records, but these are not in NAAC’s official format. It does not submit the reports, it is not endorsed by or integrated with NAAC, and it cannot promise a grade. Your team still completes the final reports, working from records that are easier to find and trust.' },
       ] },
       { h2: 'Start with one department this week', blocks: [
         { p: 'Choose one willing department and its last three events. Build three evidence packs, name the files properly and have a second person verify them. Note what was missing, adjust your checklist and then share it with the whole college. A small working example will teach more than a long circular.' },
@@ -375,7 +376,7 @@ export const articles = [
       { q: 'What is the difference between NAAC and IQAC?', a: 'NAAC is the national body that assesses and accredits higher education institutions. The IQAC is a team inside the college that plans, records and reviews quality work, and usually leads the preparation of the AQAR.' },
       { q: 'What documents should a college keep for each event?', a: 'Keep the approval or notice, programme, signed attendance sheet, a one-page report, dated photographs with captions, a feedback summary and a sample certificate, all under one clear file name.' },
       { q: 'Who should be responsible for NAAC documentation?', a: 'The coordinator manages the process, but each metric should have a named owner in the department or office where the work happens, and a second person to verify the record.' },
-      { q: 'Can software prepare the AQAR or SSR for us?', a: 'EduBridge does not write or submit either report. It helps you organise and verify the records behind them. Your college prepares the reports and submits them as NAAC requires.' },
+      { q: 'Can software prepare the AQAR or SSR for us?', a: 'EduBridge can export a preparation draft of either report, compiled from the records you have saved. It is a starting point, not the finished report. Your college reviews and completes the reports and submits them as NAAC requires.' },
     ],
   },
   {

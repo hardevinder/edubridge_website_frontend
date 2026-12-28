@@ -24,6 +24,7 @@ const { videos: systemVideos } = await import(pathToFileURL(join(ROOT, 'data/sch
 const { videos: collegeVideos } = await import(pathToFileURL(join(ROOT, 'data/collegeSystem.js')).href);
 const { videos: cbseVideos } = await import(pathToFileURL(join(ROOT, 'data/cbseErp.js')).href);
 const { videos: punjabVideos } = await import(pathToFileURL(join(ROOT, 'data/punjab.js')).href);
+const { naacVideo } = await import(pathToFileURL(join(ROOT, 'data/naacVideo.js')).href);
 const listVideos = (videos) => videos.map((v) => ({
   thumbnail: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, title: v.title, description: v.text,
   player: `https://www.youtube-nocookie.com/embed/${v.id}`, duration: v.sec, publication_date: v.date,
@@ -33,6 +34,7 @@ const listVideos = (videos) => videos.map((v) => ({
 const VIDEOS = {
   '/school-management-system': listVideos(systemVideos),
   '/college-erp': listVideos(collegeVideos),
+  '/naac-record-keeping-software': listVideos([{ id: naacVideo.id, title: naacVideo.name, text: naacVideo.description, sec: naacVideo.sec, date: naacVideo.date }]),
   '/best-school-erp-punjab': listVideos(punjabVideos),
   '/cbse-school-erp-lms': listVideos(cbseVideos),
   '/ai-lesson-plan-generator-school': listVideos(systemVideos.filter((v) => v.id === '7OnB0fdPtGc')),

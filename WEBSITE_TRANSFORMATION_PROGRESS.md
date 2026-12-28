@@ -332,3 +332,9 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `npm run check:links` reads the finished build and fails on links that redirect or do not exist, redirect chains, wrong canonicals and wrong sitemap entries.
 - 68 modules keep their generic page. Parts of a bigger page (online fee payments, fee reports, leave, staff attendance, live bus tracking, transfer certificate, assignments, digital diary) stay separate because they answer their own search.
 - `components/AdmissionsCRMFeatures.jsx` is no longer shown anywhere. Four of its questions moved to `/admission-crm`.
+
+## NAAC and IQAC product video (December 2026)
+
+- `data/naacVideo.js` holds the verified YouTube details (name, date, length, chapters). `components/higher-ed/NaacVideo.jsx` has the full section (NAAC and IQAC pages) and the preview card with a dialog (home and College ERP pages). Both use `components/LiteYouTube.jsx`, so nothing loads from YouTube before a click.
+- The VideoObject data and the sitemap video entry are only on `/naac-record-keeping-software`. Do not add them to the other pages.
+- The NAAC and IQAC pages now mention the committee register, evidence search and exports, and SSR and AQAR preparation drafts, as shown in the video. These are not in NAAC's format and nothing is submitted to NAAC. AI drafting is optional and off by default. The owner's rule: do not advertise it, do not say the workspace has no AI, and describe reports and drafts as compiled by the ERP, not AI-generated.
