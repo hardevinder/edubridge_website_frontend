@@ -1,5 +1,6 @@
-import FeaturePage from '../components/higher-ed/FeaturePage';
+import FeaturePage, { collegeDemo } from '../components/higher-ed/FeaturePage';
 import AccreditationWorkspace from '../components/higher-ed/AccreditationWorkspace';
+import { NaacVideoSection } from '../components/higher-ed/NaacVideo';
 import InstitutionMap from '../components/higher-ed/InstitutionMap';
 import { qualitySteps } from '../data/accreditation';
 import { higherEdPages } from '../data/higherEdPages';
@@ -10,5 +11,5 @@ export function getStaticProps() {
 }
 
 export default function Page({ page }) {
-  return <FeaturePage page={page} demo={<AccreditationWorkspace start="iqac" />}><InstitutionMap /></FeaturePage>;
+  return <FeaturePage page={page} video={<NaacVideoSection place="iqac_software" onDemo={() => collegeDemo('iqac_software_video')} />} demo={<AccreditationWorkspace start="iqac" />}><InstitutionMap /></FeaturePage>;
 }

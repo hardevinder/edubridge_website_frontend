@@ -4,8 +4,12 @@
 //
 // In the ERP: accreditation cycles, editable criteria and metrics, owners and target dates, evidence files or links with
 // coordinator verification, ERP counts for 11 metrics, IQAC activities, a readiness dashboard.
-// Not in the ERP: SSR/AQAR generation, submission to NAAC, evidence search across a cycle, an IQAC member register,
-// AI for accreditation. Say so; do not imply otherwise.
+// Added in the newer ERP code (ses-backend collegeNaacWorkspaceController.js and iqacOfficeController.js, read 2026-12-28) and
+// shown in the product video: IQAC member register, meeting minutes, evidence search, workbook and evidence bundle exports,
+// SSR and AQAR preparation drafts as PDF.
+// Not in the ERP: reports in NAAC's official format, or submission to NAAC.
+// AI drafting is optional and off by default (COLLEGE_AI_ENABLED). Do not advertise it, and do not say the workspace has no AI.
+// Say that reports and drafts are compiled by the ERP and are not AI-generated.
 
 export const statusLabel = {
   pending: 'Pending', in_progress: 'In progress', evidence_uploaded: 'Evidence uploaded', under_verification: 'Under verification',
