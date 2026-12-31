@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react';
 import { trackBrochure } from './brochure/brochureAnalytics';
+import SocialLinks from './SocialLinks';
 
 const brochureIds = { '/school-erp-brochure': 'school-erp', '/college-erp-brochure': 'college-erp' };
 
@@ -17,6 +18,7 @@ const groups = [
       ['AI-Powered School Management Software', '/ai-school-management-software'],
       ['School ERP in Punjab', '/best-school-erp-punjab'],
       ['CBSE ERP + LMS', '/cbse-school-erp-lms'],
+      ['AI Result Analyzer', '/ai-result-analyzer-for-schools'],
       ['QuestionForge AI', '/questionforge'],
       ['Branded Mobile Apps', '/branded-mobile-apps-for-schools-colleges'],
     ],
@@ -107,6 +109,8 @@ export default function Footer() {
               <a href="tel:+919417873297" className="flex items-center gap-3 hover:text-white"><Phone size={17} className="text-orange-400" />+91 94178 73297</a>
               <div className="flex items-start gap-3"><MapPin size={17} className="mt-1 shrink-0 text-orange-400" /><span>NEXT57 Coworking, Plot F88, Industrial Area Phase 7, Sector 73, SAS Nagar, Mohali 160055</span></div>
             </div>
+            <p className="mt-8 text-sm font-bold uppercase tracking-[.16em] text-slate-300">Follow us</p>
+            <SocialLinks className="mt-4" />
           </div>
 
           <div className="grid gap-8 sm:grid-cols-4">

@@ -19,6 +19,7 @@ import { aiGroups, approvals, basics, campus, collegeWorkspaces, commandViews, d
 import s from '../styles/SchoolSystem.module.css';
 import h from '../styles/HigherEd.module.css';
 import { moduleHref } from '../data/moduleLinks.mjs';
+import { socialProfiles } from '../data/social';
 
 // Separate chunks, server-rendered. Do not wrap these in <Suspense> (see pages/school-management-system.jsx).
 const AccreditationWorkspace = dynamic(() => import('../components/higher-ed/AccreditationWorkspace'));
@@ -79,7 +80,7 @@ const useful = [
 const org = { '@id': `${base}/#organization` };
 const iso = (n) => `PT${Math.floor(n / 60)}M${n % 60}S`;
 const schemas = [
-  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91-94178-73297', sameAs: ['https://www.youtube.com/@EduBridgeERP'] },
+  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91-94178-73297', sameAs: socialProfiles },
   { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${pageUrl}#software` }, breadcrumb: { '@id': `${pageUrl}#breadcrumb` }, primaryImageOfPage: `${base}${ogImage}`, publisher: org, inLanguage: 'en-IN' },
   {
     '@type': 'SoftwareApplication', '@id': `${pageUrl}#software`, name: 'EduBridge College ERP + LMS', url: pageUrl, applicationCategory: 'EducationalApplication', applicationSubCategory: 'College Management Software', operatingSystem: 'Web, Android, iOS', image: `${base}${ogImage}`, description, provider: org,

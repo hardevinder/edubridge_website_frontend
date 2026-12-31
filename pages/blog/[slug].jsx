@@ -5,6 +5,7 @@ import Footer from '../../components/Footer';
 import FinalCTA from '../../components/FinalCTA';
 import SEOHead from '../../components/SEOHead';
 import { articleMap, articles } from '../../data/articles';
+import SocialLinks from '../../components/SocialLinks';
 
 const base = 'https://www.edubridgeerp.in';
 const author = 'EduBridge Team';
@@ -107,6 +108,11 @@ export default function Article({ article, more }) {
                 ))}
               </div>
             </section>
+
+            <div className="flex flex-col gap-4 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-bold text-slate-950">Follow EduBridge ERP for updates and tutorials</p>
+              <SocialLinks variant="light" className="shrink-0" />
+            </div>
           </div>
         </article>
 

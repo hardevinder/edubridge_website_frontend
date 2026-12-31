@@ -25,6 +25,7 @@ const { videos: collegeVideos } = await import(pathToFileURL(join(ROOT, 'data/co
 const { videos: cbseVideos } = await import(pathToFileURL(join(ROOT, 'data/cbseErp.js')).href);
 const { videos: punjabVideos } = await import(pathToFileURL(join(ROOT, 'data/punjab.js')).href);
 const { naacVideo } = await import(pathToFileURL(join(ROOT, 'data/naacVideo.js')).href);
+const { video: analyzerVideo } = await import(pathToFileURL(join(ROOT, 'data/resultAnalyzer.js')).href);
 const listVideos = (videos) => videos.map((v) => ({
   thumbnail: `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, title: v.title, description: v.text,
   player: `https://www.youtube-nocookie.com/embed/${v.id}`, duration: v.sec, publication_date: v.date,
@@ -42,6 +43,7 @@ const VIDEOS = {
   '/teacher-substitution-management-software': listVideos(systemVideos.filter((v) => v.id === 'jG-uM6xrF3s')),
   '/lms': listVideos(systemVideos.filter((v) => ['jX8am6fMDHk', '7OnB0fdPtGc', 'Mrq-GG5RZnQ'].includes(v.id))),
   '/college-examination-management-software': listVideos(systemVideos.filter((v) => ['ObbbYkWbT5U', 'JGlX1PpvmOI', 'jX8am6fMDHk'].includes(v.id))),
+  '/ai-result-analyzer-for-schools': [{ thumbnail: analyzerVideo.thumbnail, title: analyzerVideo.name, description: analyzerVideo.description, player: analyzerVideo.embed, duration: analyzerVideo.sec, publication_date: analyzerVideo.date }],
   '/ai-chatbot': [
     {
       thumbnail: 'https://i.ytimg.com/vi/ql-z9fRsFmc/maxresdefault.jpg',

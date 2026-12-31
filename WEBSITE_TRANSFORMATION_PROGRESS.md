@@ -338,3 +338,20 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `data/naacVideo.js` holds the verified YouTube details (name, date, length, chapters). `components/higher-ed/NaacVideo.jsx` has the full section (NAAC and IQAC pages) and the preview card with a dialog (home and College ERP pages). Both use `components/LiteYouTube.jsx`, so nothing loads from YouTube before a click.
 - The VideoObject data and the sitemap video entry are only on `/naac-record-keeping-software`. Do not add them to the other pages.
 - The NAAC and IQAC pages now mention the committee register, evidence search and exports, and SSR and AQAR preparation drafts, as shown in the video. These are not in NAAC's format and nothing is submitted to NAAC. AI drafting is optional and off by default. The owner's rule: do not advertise it, do not say the workspace has no AI, and describe reports and drafts as compiled by the ERP, not AI-generated.
+
+## AI Result Analyzer page (`/ai-result-analyzer-for-schools`)
+
+- New December 2026: `data/resultAnalyzer.js` (copy and verified facts), `data/resultAnalyzerDemo.json` (figures), `components/result-analyzer/`, `styles/ResultAnalyzer.module.css`. The home page section is `HomeResultAnalyzer.jsx`.
+- **On the day school registration opens** on result.edubridgeerp.in, set `registrationOpen = true` in `data/resultAnalyzer.js`. Until then the page says registration opens soon.
+- The figures are the live demo's own results for its fictional school, saved on 31 December 2026 from the public demo pages. If the demo school is rebuilt, save them again. Never edit a figure by hand.
+- Screens in `public/images/result-analyzer/` are real captures of the demo and the product's test school. `docs/` holds pages of documents the product generated.
+- Fixed rules calculate marks and write the standard recommendations. AI is optional and is switched off on the live platform today. Keep that wording.
+- Three result pages, three searches: this one is for marks in Excel, `/exam-result-analysis-software` for marks inside the ERP, `/cbse-analyzer` for the official board result file.
+- VideoObject data and the sitemap video entry are only on this page. FAQ markup was left out because Google does not show FAQ results for product sites.
+
+## Social media links
+
+- The official Facebook, LinkedIn and YouTube links live only in `data/social.js`. Change them there. Structured data uses `profile` (no subscribe parameter); buttons use `href`.
+- `components/SocialLinks.jsx` draws the icons (footer, mobile menu, contact, blog). `components/home/StayConnected.jsx` is the homepage section and is separate so the header and footer do not load the animation library.
+- Any new full Organization entry in structured data must use `sameAs: socialProfiles`, and a page should have only one.
+- No icons in the desktop header: it has about 22px to spare. There is no About Us page yet.

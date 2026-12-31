@@ -16,6 +16,7 @@ import DocumentReader from '../components/syllabus/DocumentReader';
 import { Tracker, DueCheck } from '../components/syllabus/ProgressDesk';
 import ApprovalDesk from '../components/syllabus/ApprovalDesk';
 import { RoleDesks, WeekMatch, UnitThread } from '../components/syllabus/SidePanels';
+import { socialProfiles } from '../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const path = '/ai-syllabus-breakup-school';
@@ -25,7 +26,7 @@ const description = 'Create AI-assisted syllabus breakup, allocate teaching peri
 const ogImage = '/images/og-ai-syllabus-breakup.jpg';
 
 const schemas = [
-  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297' }, // same identity as the home page
+  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: socialProfiles }, // same identity as the home page
   { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${pageUrl}#software` }, breadcrumb: { '@id': `${pageUrl}#breadcrumb` }, primaryImageOfPage: `${base}${ogImage}`, inLanguage: 'en-IN' },
   { '@type': 'SoftwareApplication', '@id': `${pageUrl}#software`, name: 'EduBridge Syllabus Breakup and Monitoring', url: pageUrl, applicationCategory: 'EducationalApplication', applicationSubCategory: 'Syllabus management software', operatingSystem: 'Web, iOS, Android', image: `${base}${ogImage}`, description, provider: { '@id': `${base}/#organization` }, areaServed: { '@type': 'Country', name: 'India' }, featureList: [d.documentFeatures, d.approvalFeatures, d.trackFeatures, d.calendarFeatures].flat().map((f) => f[0]) },
   { '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`, itemListElement: [['Home', `${base}/`], ['AI Syllabus Breakup', pageUrl]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },

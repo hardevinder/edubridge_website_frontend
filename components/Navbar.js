@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned, MessageCircle, FileText } from 'lucide-react';
+import { useRouter } from 'next/router';
+import { ChevronDown, Menu, X, Sparkles, Smartphone, GraduationCap, Building2, Wallet, ArrowRight, Bot, Workflow, MapPinned, MessageCircle, FileText, ChartColumn } from 'lucide-react';
 import DemoModal from './DemoModal';
 import SiteSearch from './search/SiteSearch';
 import { OPEN_DEMO_EVENT } from '../utils/track';
 import { trackBrochure } from './brochure/brochureAnalytics';
 import { brochureList } from '../data/brochures';
+import SocialLinks from './SocialLinks';
 
 const solutions = [
   { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
   { title: 'College Management Software', href: '/college-erp', desc: 'Academic, administrative and campus workflows', icon: GraduationCap },
   { title: 'AI-Powered School Management Software', href: '/ai-school-management-software', desc: 'AI-assisted school workflows connected to the ERP', icon: Sparkles },
+  { title: 'AI Result Analyzer', href: '/ai-result-analyzer-for-schools', desc: 'Exam results from Excel. First exam free', icon: ChartColumn },
   { title: 'Accounts & Fee Management', href: '/school-fee-management-software', desc: 'Collections, dues, reports and transport fees', icon: Wallet },
   { title: 'Branded Mobile Apps', href: '/branded-mobile-apps-for-schools-colleges', desc: 'Institution-branded iOS & Android apps', icon: Smartphone },
 ];
@@ -65,6 +68,8 @@ const popularModules = [
 ];
 
 export default function Navbar() {
+  const { pathname } = useRouter();
+  const current = (href) => (pathname === href ? 'page' : undefined);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
@@ -91,7 +96,7 @@ export default function Navbar() {
 
           <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex">
             <div className="relative" onMouseEnter={() => setProductsOpen(true)} onMouseLeave={() => setProductsOpen(false)}>
-              <button type="button" aria-expanded={productsOpen} aria-controls="platform-menu" onClick={() => setProductsOpen(!productsOpen)} onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className="nav-link flex items-center gap-1.5">Platform <ChevronDown size={16} /></button>
+              <button type="button" aria-expanded={productsOpen} aria-controls="platform-menu" onClick={() => setProductsOpen(!productsOpen)} onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className={`nav-link flex items-center gap-1.5 ${solutions.some((x) => current(x.href)) ? '!text-orange-600' : ''}`}>Platform <ChevronDown size={16} /></button>
               <div id="platform-menu" onKeyDown={event => { if (event.key === 'Escape') setProductsOpen(false); }} className={`absolute -left-28 top-full w-[min(940px,calc(100vw-2rem))] whitespace-normal pt-5 transition ${productsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
                 <div className="max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/10">
                 <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-2">
@@ -99,7 +104,7 @@ export default function Navbar() {
                     <p className="px-2 text-xs font-bold uppercase tracking-[.18em] text-orange-300">Solutions</p>
                     <div className="mt-2 space-y-1">
                       {solutions.map(({ title, href, desc, icon: Icon }) => (
-                        <Link key={href} href={href} className="group flex gap-3 rounded-xl px-3 py-2 hover:bg-white/10">
+                        <Link key={href} href={href} aria-current={current(href)} className="group flex gap-3 rounded-xl px-3 py-2 hover:bg-white/10 aria-[current=page]:bg-white/15">
                           <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-orange-300"><Icon size={18} /></span>
                           <span><b className="block text-sm">{title}</b><small className="mt-0.5 block leading-5 text-slate-400">{desc}</small></span>
                         </Link>
@@ -169,7 +174,7 @@ export default function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-6 pt-4 xl:hidden">
+          <div className="max-h-[calc(100dvh_-_5rem_-_var(--cta-h,0px))] overflow-y-auto border-t border-slate-100 bg-white px-5 pb-6 pt-4 xl:hidden">
             <div className="mx-auto max-w-7xl space-y-1">
               <p className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Explore EduBridge</p>
               <Link href="/whatsapp-admission-marketing" onClick={() => setMobileOpen(false)} className="mb-2 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-3 font-bold text-emerald-900"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white"><MessageCircle size={18} /></span><span className="min-w-0">WhatsApp Admission Marketing<small className="block font-semibold text-emerald-700">New · automated replies &amp; brochures</small></span></Link>
@@ -187,6 +192,7 @@ export default function Navbar() {
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
+                ['AI Result Analyzer', '/ai-result-analyzer-for-schools'],
                 ['School Timetable', '/school-timetable-software'],
                 ['College Timetable', '/college-timetable-software'],
                 ['Admissions CRM', '/admission-crm'],
@@ -211,9 +217,11 @@ export default function Navbar() {
                 ['Pricing', '/pricing'],
                 ['Contact', '/contact'],
               ].map(([x, h]) => (
-                <Link key={h} href={h} onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-3 font-semibold text-slate-800 hover:bg-slate-50">{x}</Link>
+                <Link key={h} href={h} aria-current={current(h)} onClick={() => setMobileOpen(false)} className="block rounded-xl px-3 py-3 font-semibold text-slate-800 hover:bg-slate-50 aria-[current=page]:bg-orange-50 aria-[current=page]:text-orange-700">{x}</Link>
               ))}
               <button onClick={() => { setMobileOpen(false); setDemoOpen(true); }} className="mt-3 w-full rounded-xl bg-orange-500 px-5 py-3 font-bold text-white">Request Demo</button>
+              <p className="px-3 pt-5 text-xs font-bold uppercase tracking-wider text-slate-500">Follow us</p>
+              <SocialLinks variant="light" className="max-w-[19rem] pl-3 pt-2 sm:max-w-none" />
             </div>
           </div>
         )}

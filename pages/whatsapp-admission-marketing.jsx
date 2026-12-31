@@ -16,6 +16,7 @@ import WorkflowDiagram from '../components/whatsapp/WorkflowDiagram';
 import WhatsAppEnquiryForm from '../components/whatsapp/WhatsAppEnquiryForm';
 import { track } from '../utils/track';
 import { WA_PATH, faqs, features, institutions, keywords, related, requirements, statusLabels, waVideo as video } from '../data/whatsappMarketing';
+import { socialProfiles } from '../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const url = `${base}${WA_PATH}`;
@@ -45,7 +46,7 @@ export default function WhatsAppAdmissionMarketingPage() {
   const liveFeatures = features.filter((f) => f.status !== 'dev').map((f) => f.title);
   const schemas = [
     { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${url}#software` }, primaryImageOfPage: `${base}${ogImage}`, breadcrumb: { '@id': `${url}#breadcrumb` }, inLanguage: 'en-IN', ...(video.verified ? { video: { '@id': `${url}#video` } } : {}) },
-    { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: ['https://www.youtube.com/@EduBridgeERP'] },
+    { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: socialProfiles },
     { '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${url}#software`, name: 'EduBridge Admissions CRM – WhatsApp Marketing & Automation', applicationCategory: 'BusinessApplication', applicationSubCategory: 'WhatsApp admission marketing for educational institutions', operatingSystem: 'Web', url, description, image: `${base}${ogImage}`, provider: { '@id': `${base}/#organization` }, featureList: liveFeatures, audience: { '@type': 'Audience', audienceType: 'Schools, colleges, universities and coaching institutes' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` }, { '@type': 'ListItem', position: 2, name: 'Admissions CRM', item: `${base}/admission-crm` }, { '@type': 'ListItem', position: 3, name: 'WhatsApp Admission Marketing', item: url }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },

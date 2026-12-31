@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { Play } from 'lucide-react';
 import { track } from '../../utils/track';
 import s from '../../styles/SchoolSystem.module.css';
+import { youtubeChannel } from '../../data/social';
 
 const time = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 
@@ -28,7 +29,7 @@ export default function Videos({ videos, pick }) {
         </div>
         <h3 className="mt-4 text-xl font-black text-white">{cur.title}</h3>
         <p className="mt-1 leading-7 text-slate-300">{cur.text}</p>
-        <a href="https://www.youtube.com/@EduBridgeERP" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-bold text-amber-300 underline underline-offset-4">More on the EduBridge YouTube channel</a>
+        <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-bold text-amber-300 underline underline-offset-4">More on the EduBridge YouTube channel</a>
       </div>
       <ul className={s.playlist} tabIndex={0} aria-label="Product videos">
         {videos.map((v) => (

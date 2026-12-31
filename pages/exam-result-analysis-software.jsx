@@ -89,6 +89,7 @@ const related = [
   ['/college-examination-management-software', 'College & university exams'],
   ['/lms', 'AI-powered LMS'],
   ['/ai-assessment-evaluation-school', 'AI assessment & evaluation'],
+  ['/ai-result-analyzer-for-schools', 'Marks in Excel? AI Result Analyzer'],
   ['/cbse-analyzer', 'Free CBSE Result Analyzer'],
 ];
 

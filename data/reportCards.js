@@ -190,6 +190,7 @@ export const links = [
   ['/college-examination-management-software', 'College grade cards', 'SGPA, CGPA and semester transcripts'],
   ['/school-examination-management-software', 'Examination management', 'Schemes, date sheets, seating and results'],
   ['/exam-result-analysis-software', 'Exam result analysis', 'Class, subject and student comparisons'],
+  ['/ai-result-analyzer-for-schools', 'AI Result Analyzer', 'Report cards and analysis from an Excel file'],
   ['/student-360-view', 'Student 360° view', 'One record behind every report card'],
   ['/parent-app-for-schools', 'Parent mobile app', 'Where families find results and documents'],
   ['/ai-assessment-evaluation-school', 'AI assessments', 'Class tests, evaluation and feedback'],

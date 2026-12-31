@@ -21,6 +21,7 @@ import LeadershipBoard from '../components/lessonplan/LeadershipBoard';
 import ImproveLesson from '../components/lessonplan/ImproveLesson';
 import RoleViews from '../components/lessonplan/RoleViews';
 import Devices from '../components/lessonplan/Devices';
+import { socialProfiles } from '../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const path = '/ai-lesson-plan-generator-school';
@@ -32,7 +33,7 @@ const video = { id: '7OnB0fdPtGc', title: 'AI lesson plans, tests, evaluation an
 
 const live = [d.featureGroups.flatMap((g) => g.items), d.materialFeatures, d.leadershipFeatures].flat().filter((f) => f[1] === 'live').map((f) => f[0]);
 const schemas = [
-  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297' }, // same identity as the home page
+  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: socialProfiles }, // same identity as the home page
   { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${pageUrl}#software` }, breadcrumb: { '@id': `${pageUrl}#breadcrumb` }, primaryImageOfPage: `${base}${ogImage}`, inLanguage: 'en-IN' },
   {
     '@type': 'SoftwareApplication', '@id': `${pageUrl}#software`, name: 'EduBridge AI Lesson Planning', url: pageUrl, applicationCategory: 'EducationalApplication', applicationSubCategory: 'Lesson planning software', operatingSystem: 'Web, iOS, Android',

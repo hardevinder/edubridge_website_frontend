@@ -48,7 +48,10 @@ import AIWorkflowDemo from '../components/home/AIWorkflowDemo';
 import ModuleMarquee from '../components/home/ModuleMarquee';
 import TransportAppsShowcase from '../components/home/TransportAppsShowcase';
 import HomeBrandedApp from '../components/home/HomeBrandedApp';
+import HomeResultAnalyzer from '../components/result-analyzer/HomeResultAnalyzer';
 import CampusWalkthrough from '../components/home/CampusWalkthrough';
+import StayConnected from '../components/home/StayConnected';
+import { socialProfiles } from '../data/social';
 
 const keyModules = [
   {
@@ -182,6 +185,7 @@ export async function getStaticProps() {
   const { modules, moduleCategories, moduleMap } = await import('../data/moduleCatalog');
   const { roles, roleCategories } = await import('../data/roleCatalog');
   const { homePeople } = await import('../components/appraisal/store');
+  const { homePreview } = await import('../components/result-analyzer/homePreview');
   return {
     props: {
       roleGroups: roleCategories.map((c) => ({
@@ -189,6 +193,7 @@ export async function getStaticProps() {
         roles: roles.filter((x) => x.category === c.id).map(({ slug, title, eyebrow }) => ({ slug, title, eyebrow })),
       })),
       people: homePeople(),
+      resultScopes: homePreview(),
       stats: { modules: modules.length, categories: moduleCategories.length, roles: roles.length },
       marqueeRows: marqueeSlugs.map((row) =>
         row.filter((slug) => moduleMap[slug]).map((slug) => ({ slug, title: moduleMap[slug].title })),
@@ -197,7 +202,7 @@ export async function getStaticProps() {
   };
 }
 
-export default function Home({ stats, marqueeRows, roleGroups, people }) {
+export default function Home({ stats, marqueeRows, roleGroups, people, resultScopes }) {
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -205,6 +210,7 @@ export default function Home({ stats, marqueeRows, roleGroups, people }) {
     name: 'EduBridge ERP',
     url: 'https://www.edubridgeerp.in/',
     logo: 'https://www.edubridgeerp.in/logo.png',
+    sameAs: socialProfiles,
     email: 'info@edubridgeerp.in',
     telephone: '+91 94178 73297',
     address: {
@@ -475,6 +481,8 @@ export default function Home({ stats, marqueeRows, roleGroups, people }) {
           </div>
         </section>
 
+        <HomeResultAnalyzer scopes={resultScopes} />
+
         <HomeAppraisalSection people={people} />
 
         <HomeBrochureSection />
@@ -583,6 +591,8 @@ export default function Home({ stats, marqueeRows, roleGroups, people }) {
             </div>
           </div>
         </section>
+
+        <StayConnected />
 
         <FinalCTA />
       </main>
