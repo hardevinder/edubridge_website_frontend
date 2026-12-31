@@ -15,6 +15,7 @@ import { aiGroups, alsoUseful, approvals, checks, commandViews, comparison, erpV
 import { openDemo, track } from '../utils/track';
 import s from '../styles/SchoolSystem.module.css';
 import { moduleHref } from '../data/moduleLinks.mjs';
+import { socialProfiles } from '../data/social';
 
 // Separate chunks, server-rendered. Do not wrap these in <Suspense>: React then moves their HTML out of <main> into
 // hidden blocks that need JavaScript, so crawlers and no-JS readers lose the content.
@@ -41,7 +42,7 @@ const description = 'Manage admissions, attendance, fees, exams, LMS, HR, transp
 const org = { '@id': `${base}/#organization` };
 const iso = (n) => `PT${Math.floor(n / 60)}M${n % 60}S`;
 const schemas = [
-  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91-94178-73297', address: { '@type': 'PostalAddress', streetAddress: 'NEXT57 Coworking, Plot F88, Industrial Area Phase 7, Sector 73', addressLocality: 'SAS Nagar', addressRegion: 'Punjab', postalCode: '160055', addressCountry: 'IN' }, sameAs: ['https://www.youtube.com/@EduBridgeERP'] },
+  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91-94178-73297', address: { '@type': 'PostalAddress', streetAddress: 'NEXT57 Coworking, Plot F88, Industrial Area Phase 7, Sector 73', addressLocality: 'SAS Nagar', addressRegion: 'Punjab', postalCode: '160055', addressCountry: 'IN' }, sameAs: socialProfiles },
   { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${base}/#software` }, breadcrumb: { '@id': `${pageUrl}#breadcrumb` }, primaryImageOfPage: `${base}${ogImage}`, publisher: org, inLanguage: 'en-IN' },
   {
     '@type': 'SoftwareApplication', '@id': `${base}/#software`, name: 'EduBridge ERP + LMS', url: `${base}/`, applicationCategory: 'EducationalApplication', applicationSubCategory: 'School Management System', operatingSystem: 'Web, Android, iOS', image: `${base}/og-image.png`, description, provider: org,

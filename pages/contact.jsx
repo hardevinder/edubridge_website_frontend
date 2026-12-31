@@ -7,6 +7,7 @@ import Footer from '../components/Footer';
 import RequestDemoForm from '../components/RequestDemoForm';
 import { BrochurePairCTA } from '../components/brochure/BrochureCTA';
 import SEOHead from '../components/SEOHead';
+import SocialLinks from '../components/SocialLinks';
 
 const EMAIL = 'info@edubridgeerp.in';
 const PHONE = '+91 94178 73297';
@@ -140,6 +141,10 @@ export default function Contact() {
                 <ContactCard icon={Mail} label="Email" value={EMAIL} href={`mailto:${EMAIL}`} onCopy={() => copy('email', EMAIL)} copied={copied === 'email'} />
                 <ContactCard icon={Phone} label="Phone" value={PHONE} href={`tel:${PHONE.replace(/\s/g, '')}`} onCopy={() => copy('phone', PHONE)} copied={copied === 'phone'} />
                 <ContactCard icon={MapPin} label="Office" value={ADDRESS} href={MAPS} action="Open in Google Maps" />
+              </div>
+              <div>
+                <h3 className="text-sm font-black text-slate-950">Follow EduBridge ERP</h3>
+                <SocialLinks variant="light" className="mt-3" />
               </div>
               <div className="rounded-[1.75rem] bg-slate-950 p-6 text-white">
                 <p className="text-xs font-black uppercase tracking-[.18em] text-orange-300">Popular demo topics</p>

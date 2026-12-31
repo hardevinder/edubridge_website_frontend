@@ -25,6 +25,7 @@ import SheetReview from '../components/collegeexam/SheetReview';
 import { MarksDesk, MarksProgress } from '../components/collegeexam/MarksDesk';
 import ResultLab from '../components/collegeexam/ResultLab';
 import { Insights, RoleDesks } from '../components/collegeexam/Insights';
+import { socialProfiles } from '../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const path = '/college-examination-management-software';
@@ -35,7 +36,7 @@ const ogImage = '/images/og-college-examination.jpg';
 const videos = d.videoIds.map((id) => systemVideos.find((v) => v.id === id));
 
 const schemas = [
-  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297' }, // same identity as the home page
+  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: socialProfiles }, // same identity as the home page
   { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${pageUrl}#software` }, breadcrumb: { '@id': `${pageUrl}#breadcrumb` }, primaryImageOfPage: `${base}${ogImage}`, inLanguage: 'en-IN' },
   { '@type': 'SoftwareApplication', '@id': `${pageUrl}#software`, name: 'EduBridge College Examination Management', url: pageUrl, applicationCategory: 'EducationalApplication', applicationSubCategory: 'Examination management software', operatingSystem: 'Web, iOS, Android', description, provider: { '@id': `${base}/#organization` }, audience: { '@type': 'EducationalAudience', educationalRole: 'College and university examination staff' }, featureList: [...d.setupFeatures, ...d.dateFeatures, ...d.seatFeatures, ...d.dutyFeatures, ...d.scriptFeatures, ...d.marksFeatures, ...d.resultFeatures].filter((f) => f[1] === 'live').map((f) => f[0]) },
   { '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`, itemListElement: [['Home', `${base}/`], ['College ERP', `${base}/college-erp`], ['College Examination Management', pageUrl]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },

@@ -344,6 +344,7 @@ export const alsoUseful = [
   ['/cbse-school-erp-lms', 'ERP and LMS for CBSE schools'],
   ['/state-board-school-erp-lms', 'ERP and LMS for state board schools'],
   ['/how-to-choose-school-erp', 'How to choose a school ERP'],
+  ['/ai-result-analyzer-for-schools', 'AI Result Analyzer for Excel results'],
   ['/cbse-analyzer', 'Free CBSE result analyzer'],
   ['/case-studies', 'Case studies'],
   ['/pricing', 'Pricing'],

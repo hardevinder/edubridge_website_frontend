@@ -20,6 +20,7 @@ import ModuleDirectory from '../components/brochure/ModuleDirectory';
 import { trackBrochure, trackBrochureOnce, openBrochureDemo } from '../components/brochure/brochureAnalytics';
 import { collegeErpBrochure as b, SITE_URL } from '../data/brochures';
 import { moduleHref } from '../data/moduleLinks.mjs';
+import { youtubeChannel } from '../data/social';
 
 const path = b.landingPath;
 const url = `${SITE_URL}${path}`;
@@ -598,7 +599,7 @@ export default function CollegeErpBrochurePage({ moduleGroups }) {
                   </article>
                 ))}
               </div>
-              <a href="https://www.youtube.com/@EduBridgeERP" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:underline">More product demos on YouTube <ArrowRight size={15} aria-hidden="true" /></a>
+              <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:underline">More product demos on YouTube <ArrowRight size={15} aria-hidden="true" /></a>
             </div>
           </section>
 

@@ -20,6 +20,7 @@ import BrochureDownloadButton from '../components/brochure/BrochureDownloadButto
 import { trackBrochure, trackBrochureOnce, openBrochureDemo } from '../components/brochure/brochureAnalytics';
 import { schoolErpBrochure as b, SITE_URL } from '../data/brochures';
 import { moduleHref } from '../data/moduleLinks.mjs';
+import { youtubeChannel } from '../data/social';
 
 const path = b.landingPath;
 const url = `${SITE_URL}${path}`;
@@ -471,7 +472,7 @@ export default function SchoolErpBrochurePage({ moduleGroups }) {
                 <span className="brand-kicker">Product demonstration</span>
                 <h2 id="video-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">See the principal’s command center in action</h2>
                 <p className="mt-4 leading-7 text-slate-600">A short walkthrough of the leadership view described on page 4 of the brochure: school-wide signals, classroom monitoring, teacher performance, examinations and student health.</p>
-                <a href="https://www.youtube.com/@EduBridgeERP" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:underline">More product demos on YouTube <ArrowRight size={15} aria-hidden="true" /></a>
+                <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:underline">More product demos on YouTube <ArrowRight size={15} aria-hidden="true" /></a>
               </Reveal>
               <div className="aspect-video overflow-hidden rounded-3xl shadow-2xl">
                 <LiteYouTube id="c3UYCTGikMM" title="EduBridge Principal Dashboard and School Command Center video demonstration" className="h-full w-full" />

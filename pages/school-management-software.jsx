@@ -227,7 +227,7 @@ export default function SchoolManagementSoftware() {
               <Reveal className="mt-8 grid gap-4 md:grid-cols-2">
                 {[
                   <>Report card designer for CBSE formats, plus your own custom layouts</>,
-                  <>Free <Link href="/cbse-analyzer" className="text-orange-700 underline underline-offset-4">CBSE Result Analyzer</Link> for Class 10 and 12 results</>,
+                  <>Free <Link href="/cbse-analyzer" className="text-orange-700 underline underline-offset-4">CBSE Result Analyzer</Link> for board results, and an <Link href="/ai-result-analyzer-for-schools" className="text-orange-700 underline underline-offset-4">AI Result Analyzer</Link> for school exams kept in Excel</>,
                   <>Fees in ₹ with HDFC SmartGateway and PayU</>,
                   <>Role-based access and every change kept on record</>,
                 ].map((item, index) => (

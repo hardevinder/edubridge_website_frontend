@@ -23,6 +23,7 @@ import AnswerReview from '../components/lms/AnswerReview';
 import GapFinder from '../components/lms/GapFinder';
 import { OnlineClass, DiaryPhone, RoleDesk } from '../components/lms/ConnectPanels';
 import Videos from '../components/school-system/Videos';
+import { socialProfiles } from '../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const pageUrl = `${base}/lms`;
@@ -33,7 +34,7 @@ const videos = d.videoIds.map((id) => systemVideos.find((v) => v.id === id));
 const live = [d.syllabusFeatures, d.materialFeatures, d.assignmentFeatures, d.testFeatures, d.insightFeatures, d.onlineFeatures, d.diaryFeatures].flat().filter((f) => f[1] === 'live').map((f) => f[0]);
 
 const schemas = [
-  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297' }, // same identity as the home page
+  { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: socialProfiles }, // same identity as the home page
   { '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${pageUrl}#software` }, breadcrumb: { '@id': `${pageUrl}#breadcrumb` }, primaryImageOfPage: `${base}${ogImage}`, inLanguage: 'en-IN' },
   { '@type': 'SoftwareApplication', '@id': `${pageUrl}#software`, name: 'EduBridge LMS', url: pageUrl, applicationCategory: 'EducationalApplication', applicationSubCategory: 'Learning management system', operatingSystem: 'Web, iOS, Android', image: `${base}${ogImage}`, description, provider: { '@id': `${base}/#organization` }, areaServed: { '@type': 'Country', name: 'India' }, featureList: live },
   { '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`, itemListElement: [['Home', `${base}/`], ['Learning Management System', pageUrl]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },

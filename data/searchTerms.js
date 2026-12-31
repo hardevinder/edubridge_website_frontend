@@ -38,6 +38,7 @@ export const searchTerms = {
   '/school-examination-management-software': 'exam management, examination management, exams, exam software, exam cell, pariksha, परीक्षा, ਪ੍ਰੀਖਿਆ, ਇਮਤਿਹਾਨ',
   '/school-exam-scheduling-software': 'date sheet, datesheet, exam schedule, exam timetable, डेट शीट, ਡੇਟ ਸ਼ੀਟ',
   '/school-exam-marks-entry-software': 'marks entry, enter marks, marks upload, marks feeding, अंक प्रविष्टि',
+  '/ai-result-analyzer-for-schools': 'ai result analyzer, result analyzer, excel result analyzer, excel result analysis, analyze excel marks, analyse excel marks, school result analysis, pre board, preboard, pre-board analysis, pre board comparison, free result analyzer, free result analysis, exam comparison, academic analytics, principal report, result ppt, result presentation, remedial groups, result register',
   '/exam-result-analysis-software': 'result analysis, exam results, result, class performance, weak students, marks analysis, parinam, nateeja, परिणाम, रिजल्ट, ਨਤੀਜਾ',
   '/college-examination-management-software': 'college exam, semester exam, university examination, sgpa, hall ticket college, internal marks',
   '/school-attendance-management-software': 'attendance, student attendance, daily attendance, absent, absentees, haziri, hazri, upasthiti, हाजिरी, उपस्थिति, ਹਾਜ਼ਰੀ',

@@ -11,6 +11,7 @@ import { collegeErpBrochure as brochure } from '../../data/brochures';
 import { openDemo, track } from '../../utils/track';
 import s from '../../styles/SchoolSystem.module.css';
 import h from '../../styles/HigherEd.module.css';
+import { socialProfiles } from '../../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const wrap = 'mx-auto max-w-7xl px-5 md:px-8';
@@ -25,7 +26,7 @@ export const collegeDemo = (source) => {
 function schema(page, video) {
   const url = `${base}${page.path}`;
   return { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png` },
+    { '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, sameAs: socialProfiles },
     { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${url}#software` }, breadcrumb: { '@id': `${url}#breadcrumb` }, ...(video && { video: { '@id': video['@id'] } }), publisher: org, inLanguage: 'en-IN' },
     ...(video ? [video] : []),
     { '@type': 'SoftwareApplication', '@id': `${url}#software`, name: `EduBridge ${page.crumb}`, url, applicationCategory: 'EducationalApplication', applicationSubCategory: page.crumb, operatingSystem: 'Web, Android, iOS', description: page.description, provider: org, featureList: page.features },

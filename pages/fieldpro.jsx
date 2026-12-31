@@ -16,6 +16,7 @@ import { AssignDemo, TeamDemo } from '../components/fieldpro/ManagerDemos';
 import { FeatureGrid, Phone, RoleSwitcher, VideoCard, youtubeId } from '../components/fieldpro/parts';
 import { FIELDPRO_PATH } from '../data/fieldproDefaults';
 import { openDemo, track } from '../utils/track';
+import { socialProfiles } from '../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const CRM_VIDEO = 'fL4VYH0pvrA'; // long-form Admissions CRM demo embedded on /admission-crm
@@ -53,7 +54,7 @@ export default function FieldProPage({ content }) {
   const allShots = [...screenshots.executive, ...screenshots.manager];
   const schemas = [
     { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: seo.title, description: seo.description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${url}#software` }, breadcrumb: { '@id': `${url}#breadcrumb` }, primaryImageOfPage: `${base}${seo.ogImage}`, inLanguage: 'en-IN' },
-    { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: ['https://www.youtube.com/@EduBridgeERP'] },
+    { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: socialProfiles },
     { '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${url}#software`, name: 'EduBridge FieldPro', alternateName: ['EduBridge Field Executive App', 'EduBridge Field Manager App'], applicationCategory: 'BusinessApplication', applicationSubCategory: 'Admission field force management software', operatingSystem: 'Android', url, description: seo.description, screenshot: allShots.map((s) => `${base}${s.src}`), provider: { '@id': `${base}/#organization` }, isPartOf: { '@type': 'SoftwareApplication', name: 'EduBridge Admissions CRM', url: `${base}/admission-crm` }, featureList: [...content.executiveFeatures, ...content.managerFeatures].map((f) => f.title), ...(content.downloads.android ? { downloadUrl: content.downloads.android, installUrl: content.downloads.android } : {}) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` }, { '@type': 'ListItem', position: 2, name: 'Admissions CRM', item: `${base}/admission-crm` }, { '@type': 'ListItem', position: 3, name: 'EduBridge FieldPro', item: url }] },
     ...videoSchemas,

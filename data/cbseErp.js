@@ -74,6 +74,7 @@ export const related = [
   ['/best-school-erp-punjab', 'Choosing a school ERP in Punjab'],
   ['/ai-entrance-exam-software', 'AI entrance exam software'],
   ['/ai-question-paper-generator-school', 'AI question paper generator'],
+  ['/ai-result-analyzer-for-schools', 'AI Result Analyzer for Excel results'],
   ['/cbse-analyzer', 'Free CBSE Result Analyzer'],
   ['/how-to-choose-school-erp', 'How to choose a school ERP'],
   ['/pricing', 'EduBridge pricing'],

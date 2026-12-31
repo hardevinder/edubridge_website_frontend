@@ -35,6 +35,7 @@ import IntegrationShowcase from '../components/chatbot/IntegrationShowcase';
 import { openLiveChat } from '../components/chatbot/liveChat';
 import { openDemo, track } from '../utils/track';
 import { CHATBOT_PATH, chatbotVideo as video, faqs, featureGroups, heroPoints, installSteps, keywords, screenshots as shots } from '../data/aiChatbot';
+import { socialProfiles } from '../data/social';
 
 const base = 'https://www.edubridgeerp.in';
 const title = 'AI Chatbot for Schools & Colleges in India | EduBridge ERP';
@@ -81,7 +82,7 @@ export default function AiChatbotPage() {
 
   const schemas = [
     { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: { '@id': `${url}#software` }, primaryImageOfPage: `${base}/images/chatbot/og-ai-chatbot.jpg`, breadcrumb: { '@id': `${url}#breadcrumb` }, video: { '@id': `${url}#video` }, inLanguage: 'en-IN' },
-    { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: ['https://www.youtube.com/@EduBridgeERP'] },
+    { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}/#organization`, name: 'EduBridge ERP', url: `${base}/`, logo: `${base}/logo.png`, email: 'info@edubridgeerp.in', telephone: '+91 94178 73297', sameAs: socialProfiles },
     { '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${url}#software`, name: 'EduBridge AI Website Chatbot', applicationCategory: 'BusinessApplication', applicationSubCategory: 'AI chatbot for schools and colleges', operatingSystem: 'Web; Android (EduBridge Agent app)', url, description, image: `${base}${shots.website.src}`, screenshot: Object.values(shots).map((s) => `${base}${s.src}`), provider: { '@id': `${base}/#organization` }, featureList: featureGroups.flatMap((g) => g.points.filter((p) => !/in development/i.test(p))), availableLanguage: ['English', 'Hindi', 'Punjabi'] },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` }, { '@type': 'ListItem', position: 2, name: 'AI Website Chatbot', item: url }] },
     {

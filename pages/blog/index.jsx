@@ -5,6 +5,7 @@ import Footer from '../../components/Footer';
 import FinalCTA from '../../components/FinalCTA';
 import SEOHead from '../../components/SEOHead';
 import { articles } from '../../data/articles';
+import SocialLinks from '../../components/SocialLinks';
 
 const formatDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -25,6 +26,10 @@ export default function Blog() {
             <span className="brand-kicker brand-kicker-dark">Blog</span>
             <h1 className="mt-6 max-w-4xl text-4xl font-black leading-[1.05] tracking-[-.035em] md:text-6xl">Practical guides for running schools and colleges</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">Step-by-step advice on admissions, fees, timetables, exams, results and NAAC records from the EduBridge team.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <p className="text-sm font-bold text-slate-300">Follow EduBridge ERP</p>
+              <SocialLinks />
+            </div>
           </div>
         </section>
         <section className="py-16">
