@@ -44,7 +44,7 @@ export default function WebsiteAnalyticsPreference() {
       <button
         type="button"
         onClick={() => setVisible(true)}
-        className="fixed bottom-24 left-3 z-40
+        className="fixed bottom-24 left-3 z-40 lg:bottom-[8.25rem] lg:left-4
           bg-white/95 border border-slate-200
           rounded-full px-3 py-1.5
           text-[10px] text-slate-600 shadow-sm"
@@ -55,7 +55,7 @@ export default function WebsiteAnalyticsPreference() {
   }
 
   return (
-    <div className="fixed bottom-4 left-4 z-50
+    <div className="fixed bottom-[calc(var(--cta-h,0px)_+_1rem)] left-4 z-50
       max-w-[340px] bg-white border border-slate-200
       rounded-xl shadow-xl p-4">
 

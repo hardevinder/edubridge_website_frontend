@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/patch-next-images.mjs",
     "build": "next build",
     "postbuild": "npm run search:index",
     "start": "next start",

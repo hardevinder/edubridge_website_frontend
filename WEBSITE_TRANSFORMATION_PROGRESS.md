@@ -355,3 +355,8 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - `components/SocialLinks.jsx` draws the icons (footer, mobile menu, contact, blog). `components/home/StayConnected.jsx` is the homepage section and is separate so the header and footer do not load the animation library.
 - Any new full Organization entry in structured data must use `sameAs: socialProfiles`, and a page should have only one.
 - No icons in the desktop header: it has about 22px to spare. There is no About Us page yet.
+
+## Stuck images (Next.js fault)
+
+- `scripts/patch-next-images.mjs` runs before every build and changes one line inside the installed Next.js. Without it, a visitor who leaves while an image is first being resized can block that image for everyone until a restart.
+- In a stress test 35 of 72 images got stuck without the fix and none with it. After a Next.js upgrade, look for its warning in the build output.
