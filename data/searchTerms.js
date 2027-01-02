@@ -75,7 +75,7 @@ export const searchTerms = {
   '/health-physical-education-software': 'health, health records, health card, health check-up, screening, nurse, sports, sports day, games, physical education, pe teacher, hpe, fitness, खेल, स्वास्थ्य, ਖੇਡਾਂ, ਸਿਹਤ',
   '/smart-campus': 'smart campus, smart school, campus automation',
   '/school-task-management-software': 'task management, tasks, staff tasks, department management, department work, department annual report, staff duty, duty list, hod work, assign work, to do list, vibhag, kaam, कार्य प्रबंधन, विभाग, ड्यूटी, ਵਿਭਾਗ, ਡਿਊਟੀ',
-  '/school-website': 'school website, website design, website for school, cms, वेबसाइट',
+  '/school-website': 'school website, website design, website development, website for school, school website company, website redesign, admission website, mandatory disclosure, public disclosure, cms, वेबसाइट, ਵੈੱਬਸਾਈਟ',
   '/roles/principal': 'principal dashboard, principal app, command center, प्रधानाचार्य, ਪ੍ਰਿੰਸੀਪਲ',
   '/roles/teacher': 'teacher dashboard, teacher work, शिक्षक, अध्यापक, ਅਧਿਆਪਕ',
   '/roles/management': 'director dashboard, trust, management dashboard, chairman',

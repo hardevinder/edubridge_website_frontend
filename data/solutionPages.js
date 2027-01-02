@@ -61,13 +61,5 @@ export const solutions = {
     modules:['smart-assessments','entrance-assessment','marks-management','results-report-cards'],
     bullets:['Online and offline assessment modes','AI question and assessment generation','AI-assisted evaluation with teacher override','Results connected to the ERP'],
     seo:'Online assessment and CBT software for schools and colleges with AI question generation, submissions, evaluation and analytics.'
-  },
-  'school-website': {
-    title:'School & College Website Solutions', kicker:'Your Public Digital Presence',
-    description:'Create a modern, responsive website for your school or college and connect approved institutional content from EduBridge workflows.',
-    image:'/images/screenshots/school-website.png', imageAlt:'School and college website by EduBridge',
-    modules:['institution-website','admission-crm','branded-mobile-apps','circulars-notifications'],
-    bullets:['Modern responsive institution website','School and college positioning','ERP-connected public content possibilities','Admission and contact lead capture'],
-    seo:'Modern responsive school and college websites connected with education ERP workflows, admissions and institutional content.'
   }
 };

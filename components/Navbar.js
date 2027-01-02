@@ -78,8 +78,8 @@ export default function Navbar() {
   // Lets the sticky mobile CTA and other components open this one demo form.
   useEffect(() => {
     const open = (event) => {
-      const { product, institutionGroup, enquirySource } = event.detail || {};
-      setDemoOptions({ product, institutionGroup, enquirySource });
+      const { product, institutionGroup, enquirySource, message } = event.detail || {};
+      setDemoOptions({ product, institutionGroup, enquirySource, message });
       setDemoOpen(true);
     };
     window.addEventListener(OPEN_DEMO_EVENT, open);

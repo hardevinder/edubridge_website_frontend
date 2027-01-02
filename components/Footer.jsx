@@ -21,6 +21,7 @@ const groups = [
       ['AI Result Analyzer', '/ai-result-analyzer-for-schools'],
       ['QuestionForge AI', '/questionforge'],
       ['Branded Mobile Apps', '/branded-mobile-apps-for-schools-colleges'],
+      ['School Website Development', '/school-website'],
     ],
   },
   {

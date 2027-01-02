@@ -360,3 +360,13 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 
 - `scripts/patch-next-images.mjs` runs before every build and changes one line inside the installed Next.js. Without it, a visitor who leaves while an image is first being resized can block that image for everyone until a restart.
 - In a stress test 35 of 72 images got stuck without the fix and none with it. After a Next.js upgrade, look for its warning in the build output.
+
+## School website development page (`/school-website`)
+
+- Rebuilt 2 Jan 2027. Copy and feature status: `data/schoolWebsite.js`. Fictional demo content: `data/schoolWebsiteDemo.js`. Components: `components/schoolsite/*`. The old entry in `data/solutionPages.js` was removed.
+- Claims were checked against the code of the separate product repo `~/edubridge-school-website`. Status labels: Included, Needs setup, Scoped with you. CRM delivery and the chatbot widget exist there but have not been tested against live services, so they stay "Needs setup".
+- `LazyPart` loads the demo, the concepts and the workbench with plain `import()` when they come near the screen. Everything that matters for search is server-rendered.
+- `Frame` shows real responsive layouts through container queries. The demo forms keep values in the component only and send nothing.
+- Hero and concept pictures in `public/images/school-website/` are captures of the page's own demos. Take them again if a demo's design changes.
+- Photos there are CC0 (sources in `~/edubridge-school-website/storage/demo-assets/credits.json`). Buildings and hills are original drawings in `components/schoolsite/Art.jsx`.
+- `openDemo()` now accepts `message`, which fills in the enquiry form. "School Website" is a new product choice in that form.
