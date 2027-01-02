@@ -16,8 +16,7 @@ const BASE = 'https://www.edubridgeerp.in';
 const PAGES_DIR = join(ROOT, 'pages');
 
 // Routes that must never appear in the sitemap (also blocked in robots.txt).
-// /roles/accounts and /roles/examination canonicalize to their main product pages.
-const EXCLUDED_ROUTES = new Set(['/admin/fieldpro', '/dashboard', '/login', '/404', '/roles/accounts', '/roles/examination']);
+const EXCLUDED_ROUTES = new Set(['/admin/fieldpro', '/dashboard', '/login', '/404']);
 const EXCLUDED_DIRS = new Set(['api']);
 
 const { videos: systemVideos } = await import(pathToFileURL(join(ROOT, 'data/schoolSystem.js')).href);

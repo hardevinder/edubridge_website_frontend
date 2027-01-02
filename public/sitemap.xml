@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.edubridgeerp.in/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/admission-crm</loc>
@@ -358,7 +358,7 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/features</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/fieldpro</loc>
@@ -798,55 +798,99 @@
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/accounts</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/admin</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/admission</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/admission-counsellor</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/alumni-coordinator</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/class-teacher</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/college-faculty</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/coordinator</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/driver</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/examination</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/front-office</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/health-staff</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/hod</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/hostel-warden</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/hr</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/inventory</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/iqac-coordinator</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/library</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/management</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/naac-coordinator</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/parent</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/placement-officer</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/principal</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/c3UYCTGikMM/hqdefault.jpg</video:thumbnail_loc>
       <video:title>EduBridge Principal Dashboard and School Command Center</video:title>
@@ -856,20 +900,32 @@
     </video:video>
   </url>
   <url>
+    <loc>https://www.edubridgeerp.in/roles/school-counsellor</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
     <loc>https://www.edubridgeerp.in/roles/security</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/student</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/student-parent</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/teacher</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/roles/transport</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://www.edubridgeerp.in/roles/vice-principal</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://www.edubridgeerp.in/school-admission-management-software</loc>

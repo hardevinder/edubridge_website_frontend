@@ -370,3 +370,9 @@ Note: localhost numbers exclude network latency and Tawk; field data will differ
 - Hero and concept pictures in `public/images/school-website/` are captures of the page's own demos. Take them again if a demo's design changes.
 - Photos there are CC0 (sources in `~/edubridge-school-website/storage/demo-assets/credits.json`). Buildings and hills are original drawings in `components/schoolsite/Art.jsx`.
 - `openDemo()` now accepts `message`, which fills in the enquiry form. "School Website" is a new product choice in that form.
+
+## Roles section (2 January 2027)
+- 30 role pages (18 rebuilt, 12 new) share `components/roles/RolePage.jsx`; the copy is in `data/roles/*.js`, the list in `data/roleNav.js`, the card facts in `data/roleCatalog.js`.
+- Each page has a working demonstration built from the blocks in `components/roles/blocks.jsx`. Sample data only; nothing is sent.
+- `/roles/accounts` and `/roles/examination` now have their own content and canonical, and are in the sitemap.
+- Add a role: a row in `roleNav.js`, facts in `roleCatalog.js`, an icon in `roleIcons.js`, copy in `data/roles/`, a 1200x630 image in `public/images/roles/`, then `npm run sitemap`.

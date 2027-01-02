@@ -8,6 +8,7 @@ import { OPEN_DEMO_EVENT } from '../utils/track';
 import { trackBrochure } from './brochure/brochureAnalytics';
 import { brochureList } from '../data/brochures';
 import SocialLinks from './SocialLinks';
+import { RolesMenu, RolesMobile } from './RolesMenu';
 
 const solutions = [
   { title: 'School ERP', href: '/school-management-software', desc: 'Connected management for K-12 institutions', icon: Building2 },
@@ -51,8 +52,6 @@ const popularModules = [
   ['Online Classes with Zoom', '/online-class-management-software'],
   ['Smart Assessments', '/ai-assessment-evaluation-school'],
   ['QuestionForge AI', '/questionforge'],
-  ['Examination Management', '/roles/examination'],
-  ['HOD & Department Management', '/roles/hod'],
   ['Exam Management', '/school-examination-management-software'],
   ['Exam Result Analysis', '/exam-result-analysis-software'],
   ['Report Card Software', '/custom-report-card-designer-school'],
@@ -155,7 +154,7 @@ export default function Navbar() {
             </div>
             </div>
             <Link href="/modules" className="nav-link">Modules</Link>
-            <Link href="/roles" className="nav-link">Solutions by Role</Link>
+            <RolesMenu />
             <Link href="/features" className="nav-link">Features</Link>
             <Link href="/case-studies" className="nav-link">Case Studies</Link>
             <Link href="/branded-mobile-apps-for-schools-colleges" className="nav-link">Mobile Apps</Link>
@@ -167,7 +166,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <SiteSearch onOpen={() => { setMobileOpen(false); setProductsOpen(false); }} />
             <button onClick={() => setDemoOpen(true)} className="hidden xl:block rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-orange-600">Request Demo</button>
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-800 xl:hidden" aria-label="Open menu">
+          <button onClick={() => setMobileOpen(!mobileOpen)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-800 xl:hidden" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}>
             {mobileOpen ? <X /> : <Menu />}
           </button>
           </div>
@@ -189,6 +188,7 @@ export default function Navbar() {
                 </div>
                 <Link href="/brochures" onClick={() => setMobileOpen(false)} className="mt-1 block px-2 py-1.5 text-sm font-bold text-amber-800">View all brochures →</Link>
               </div>
+              <RolesMobile onNavigate={() => setMobileOpen(false)} />
               {[
                 ['Home', '/'],
                 ['All Modules', '/modules'],
@@ -200,9 +200,6 @@ export default function Navbar() {
                 ['EduBridge FieldPro', '/fieldpro'],
                 ['Accounts & Fee Management', '/school-fee-management-software'],
                 ['Transport Management', '/school-college-transport-management-software'],
-                ['Solutions by Role', '/roles'],
-                ['Examination Management', '/roles/examination'],
-                ['HOD & Department Management', '/roles/hod'],
                 ['School ERP', '/school-management-software'],
                 ['College Management Software', '/college-erp'],
                 ...higherEd.slice(1),

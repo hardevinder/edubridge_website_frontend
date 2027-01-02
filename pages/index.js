@@ -5,18 +5,7 @@ import { MotionConfig, motion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
-  Boxes,
   BrainCircuit,
-  Briefcase,
-  CalendarRange,
-  DoorOpen,
-  HeartPulse,
-  Library,
-  Navigation,
-  Network,
-  Settings,
-  UserPlus,
-  Wallet,
   Building2,
   BusFront,
   CheckCircle2,
@@ -36,6 +25,7 @@ import Footer from '../components/Footer';
 import FinalCTA from '../components/FinalCTA';
 import SEOHead from '../components/SEOHead';
 import Reveal from '../components/home/Reveal';
+import { roleIcons } from '../components/roles/roleIcons';
 import CountUp from '../components/home/CountUp';
 import HomeChatbotSection from '../components/chatbot/HomeChatbotSection';
 import HomeFieldProSection from '../components/fieldpro/HomeFieldProSection';
@@ -94,26 +84,8 @@ const keyModules = [
   },
 ];
 
-const roleIcons = {
-  management: Briefcase,
-  principal: Landmark,
-  admin: Settings,
-  coordinator: CalendarRange,
-  hod: Network,
-  examination: ClipboardCheck,
-  teacher: BookOpen,
-  'student-parent': GraduationCap,
-  accounts: Wallet,
-  hr: UsersRound,
-  transport: BusFront,
-  driver: Navigation,
-  'front-office': DoorOpen,
-  admission: UserPlus,
-  inventory: Boxes,
-  library: Library,
-  'health-staff': HeartPulse,
-  security: ShieldCheck,
-};
+// Shown on the home page. Every role is on /roles.
+const homeRoles = ['management', 'principal', 'teacher', 'class-teacher', 'examination', 'front-office', 'admission', 'accounts', 'hr', 'transport', 'iqac-coordinator', 'placement-officer', 'student', 'parent'];
 
 const proofPoints = [
   [Workflow, 'Connected by design', 'One source of truth across academic, administrative and operational teams'],
@@ -190,7 +162,7 @@ export async function getStaticProps() {
     props: {
       roleGroups: roleCategories.map((c) => ({
         ...c,
-        roles: roles.filter((x) => x.category === c.id).map(({ slug, title, eyebrow }) => ({ slug, title, eyebrow })),
+        roles: roles.filter((x) => x.category === c.id && homeRoles.includes(x.slug)).map(({ slug, title, eyebrow }) => ({ slug, title, eyebrow })),
       })),
       people: homePeople(),
       resultScopes: homePreview(),
@@ -396,48 +368,38 @@ export default function Home({ stats, marqueeRows, roleGroups, people, resultSco
           <div className="mx-auto max-w-7xl px-5 md:px-8">
             <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-3xl">
-                <span className="brand-kicker">A dashboard for every role</span>
-                <h2 id="home-roles-title" className="mt-4 text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
-                  {stats.roles} role-based dashboards, on web and mobile.
+                <h2 id="home-roles-title" className="text-3xl font-black tracking-tight text-slate-950 md:text-5xl">
+                  Designed for Everyone in Your Institution
                 </h2>
-                <p className="mt-5 max-w-2xl leading-7 text-slate-600">
-                  Each person sees the work that matters to them the moment they sign in — from the principal&apos;s command center to the teacher&apos;s timetable, the parent&apos;s bus tracker and the driver&apos;s trip list.
+                <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600">
+                  The principal opens approvals, the accountant opens receipts and the parent opens homework. Choose a role and try its screens with sample data.
                 </p>
               </div>
-              <Link href="/roles" className="inline-flex items-center gap-2 font-bold text-orange-600">
-                Compare all role dashboards <ArrowRight size={18} />
+              <Link href="/roles" className="inline-flex min-h-[48px] shrink-0 items-center gap-2 self-start rounded-full bg-slate-950 px-6 font-bold text-white transition hover:bg-orange-600 lg:self-auto">
+                View all {stats.roles} roles <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </Reveal>
 
-            <div className="mt-9 flex flex-wrap gap-2" aria-hidden="true">
+            <div className="mt-10 border-b border-slate-200">
               {roleGroups.map((group) => (
-                <span key={group.id} className={`home-role-tag home-role-tag-${group.id}`}>
-                  {group.label} · {group.roles.length}
-                </span>
+                <div key={group.id} className={`home-role-row home-role-${group.id}`}>
+                  <h3>{group.label}</h3>
+                  <ul>
+                    {group.roles.map((role) => {
+                      const Icon = roleIcons[role.slug];
+                      return (
+                        <li key={role.slug}>
+                          <Link href={`/roles/${role.slug}`} className="home-role-link">
+                            <span className="home-role-icon"><Icon size={19} aria-hidden="true" /></span>
+                            <span className="min-w-0"><b>{role.title}</b><small>{role.eyebrow}</small></span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               ))}
             </div>
-
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {roleGroups.flatMap((group) => group.roles.map((role) => ({ ...role, group }))).map((role, i) => {
-                const Icon = roleIcons[role.slug] || UsersRound;
-                return (
-                  <Reveal as="li" key={role.slug} delay={(i % 3) * 0.06} className="h-full">
-                    <Link href={`/roles/${role.slug}`} className={`home-role-card home-role-${role.group.id} group`}>
-                      <span className="home-role-icon"><Icon size={19} /></span>
-                      <span className="min-w-0 flex-1">
-                        <small className="home-role-cat">{role.group.label}</small>
-                        <b>{role.title}</b>
-                        <span className="home-role-eyebrow">{role.eyebrow}</span>
-                      </span>
-                      <span className="home-role-side">
-                        <em><Smartphone size={11} /> Web + App</em>
-                        <ArrowRight size={16} className="home-role-arrow" />
-                      </span>
-                    </Link>
-                  </Reveal>
-                );
-              })}
-            </ul>
           </div>
         </section>
 

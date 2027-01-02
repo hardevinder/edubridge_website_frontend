@@ -11,7 +11,7 @@ const groups = [
     links: [
       ['All Modules', '/modules'],
       ['Accounts & Fee Management', '/school-fee-management-software'],
-      ['Solutions by Role', '/roles'],
+      ['All Roles', '/roles'],
       ['School Management Software', '/school-management-software'],
       ['School Management System Guide', '/school-management-system'],
       ['College Management Software', '/college-erp'],
@@ -28,8 +28,8 @@ const groups = [
     title: 'Popular',
     wide: true,
     links: [
-      ['Examination Management', '/roles/examination'],
-      ['HOD & Department Management', '/roles/hod'],
+      ['ERP for Exam Controllers', '/roles/examination'],
+      ['ERP for HODs', '/roles/hod'],
       ['Admission CRM for Schools & Colleges', '/admission-crm'],
       ['WhatsApp Marketing for Schools & Colleges', '/whatsapp-admission-marketing'],
       ['AI Chatbot for Schools & Colleges', '/ai-chatbot'],
